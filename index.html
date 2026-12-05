@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UNLOCK Prototype</title>
+<meta name="theme-color" content="#12291f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* UNLOCK design plan (frontend-design skill)
+   IDEA     a greenhouse lab at dusk: the AI lives in the glow, the work happens on sage paper
+   PICTURE  a paper bridge on a dark forest stage, a toy car rolling across, support forces glowing lime
+   COLOUR   Forest night #12291f, Forest #1d4a3a, Fern #2f6b54, Sage paper #f3f7f1,
+            Lime glow #e4eeb2, Gold #a8822c (+ Apricot #c2622f for weight and warnings)
+   TYPE     Bricolage Grotesque for display and numbers, Figtree for reading
+   MOTION   one orchestrated moment: the hero assembles itself on load; everything else is calm
+   RULES    flat paper panels (no shadow kit), dark "night" surfaces only where the AI speaks */
+:root{color-scheme:light;
+--night:#12291f;--night2:#183629;--forest:#1d4a3a;--fern:#2f6b54;
+--bg:#f3f7f1;--mat:#e6f0e5;--lime:#e4eeb2;--gold:#a8822c;--goldlite:#d9bf7a;
+--grid:rgba(29,74,58,.06);--grid2:rgba(29,74,58,.10);
+--ink:#142a23;--muted:#4c6359;--leaf:#2f6b54;--deep:#1d4a3a;--sage:#d6e8d8;
+--card:#fbfdf9;--card2:#eef5ec;--line:#d3e0d3;--sun:#dcb65a;--coral:#c2622f;--paper:#fffefa;
+--onleaf:#ffffff;--r:16px;
+--display:"Bricolage Grotesque",Figtree,system-ui,sans-serif}
+.night{--ink:#eef3e2;--muted:#a9bfb2;--leaf:#8fc79f;--deep:#e4eeb2;--sage:#2c5241;--card:#1b3a2d;--card2:#16322a;
+--line:rgba(228,238,178,.16);--paper:#2b4b3c;--sun:#e2c06a;--coral:#f0a173;--mat:#12291f;
+background:var(--night);color:var(--ink)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);letter-spacing:-.025em;line-height:1.04;margin:0;text-wrap:balance;font-weight:700}
+h1{font-size:clamp(36px,5vw,60px);font-weight:800}
+h2{font-size:clamp(30px,3.6vw,48px)}
+h3{font-size:19px;letter-spacing:-.01em}
+p{margin:0}
+a{color:var(--deep)}
+img{max-width:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.night :focus-visible{outline-color:var(--lime)}
+::selection{background:rgba(217,191,122,.45)}
+.band{padding-block:clamp(48px,7vw,112px);padding-left:max(5vw,18px);padding-right:max(5vw,18px)}
+.wrap{max-width:1200px;margin:0 auto}
+.mat{background-color:var(--mat);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--muted);max-width:58ch}
+.muted{color:var(--muted)}
+.small{font-size:14.5px}
+.note{font-size:13.5px;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;border:1.5px solid var(--forest);background:var(--forest);color:#fff;font-weight:600;text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s;white-space:nowrap}
+.btn:hover{background:var(--night);border-color:var(--night)}
+.btn.ghost{background:transparent;color:var(--forest);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--forest);background:transparent}
+.btn.lime{background:var(--lime);border-color:var(--lime);color:var(--night)}
+.btn.lime:hover{background:#f1f6cf;border-color:#f1f6cf}
+.btn.line{background:transparent;border-color:rgba(228,238,178,.35);color:#eef3e2}
+.btn.line:hover{border-color:var(--lime)}
+.night .btn.ghost{color:var(--lime);border-color:rgba(228,238,178,.3)}
+.btn.small{min-height:40px;padding:0 16px;font-size:14.5px}
+.btn[disabled]{opacity:.4;cursor:not-allowed}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 15px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:14.5px;font-weight:500;transition:border-color .15s,background .15s}
+.chip:hover{border-color:var(--leaf)}
+.chip.on{background:var(--forest);border-color:var(--forest);color:#fff}
+.night .chip.on{background:var(--lime);border-color:var(--lime);color:var(--night)}
+.tag{display:inline-block;padding:3px 11px;border-radius:999px;font-size:13px;font-weight:600;background:var(--sage);color:var(--deep);white-space:nowrap}
+.tag.sun{background:#f3ead0;color:#7a5c14}
+.tag.coral{background:#f7e2d5;color:#9c4a1f}
+.night .tag{background:rgba(228,238,178,.12);color:var(--lime)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.pad{padding:clamp(20px,2.4vw,30px)}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.stack>*+*{margin-top:16px}
+[hidden]{display:none!important}
+.num{font-family:var(--display);font-variant-numeric:tabular-nums}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transition:background .3s,border-color .3s}
+.nav .in{display:flex;align-items:center;gap:20px;min-height:70px;padding:0 max(5vw,18px);max-width:1300px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:21px;text-decoration:none;color:var(--ink);letter-spacing:-.03em}
+.logo svg{width:34px;height:34px}
+.links{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
+.links a{padding:8px 13px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}
+.links a:hover{background:var(--card2)}
+.links a.on{background:var(--forest);color:#fff}
+body[data-view=home] .nav{background:color-mix(in srgb,var(--night) 82%,transparent);border-color:rgba(228,238,178,.1)}
+body[data-view=home] .nav .logo,body[data-view=home] .links a{color:#eef3e2}
+body[data-view=home] .links a:hover{background:rgba(228,238,178,.1)}
+body[data-view=home] .links a.on{background:rgba(228,238,178,.14);color:var(--lime)}
+body[data-view=home] #navStart{background:var(--lime);border-color:var(--lime);color:var(--night)}
+@media(max-width:900px){.links{display:none}.nav .btn{margin-left:auto}}
+
+/* stepper */
+.steps{display:flex;gap:4px;overflow-x:auto;padding:10px max(5vw,18px);border-bottom:1px solid var(--line);background:var(--card);scrollbar-width:none}
+.steps a{flex:none;display:flex;align-items:center;gap:8px;padding:6px 13px 6px 7px;border-radius:999px;text-decoration:none;color:var(--muted);font-size:14.5px;font-weight:600}
+.steps a i{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-style:normal;font-size:12px;background:var(--card)}
+.steps a.done i{background:var(--fern);border-color:var(--fern);color:#fff}
+.steps a.on{background:var(--card2);color:var(--ink)}
+.steps a.on i{border-color:var(--forest);background:var(--forest);color:#fff}
+
+/* hero: the night stage */
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(40px,6vw,84px) max(5vw,18px) 0;
+ background:radial-gradient(60% 70% at 72% 38%,rgba(228,238,178,.22),rgba(228,238,178,0) 70%),radial-gradient(50% 60% at 15% 100%,rgba(47,107,84,.55),rgba(47,107,84,0) 70%),var(--night)}
+#motes{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.hero-copy{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.hero h1{font-size:clamp(46px,7.2vw,104px);line-height:.92;letter-spacing:-.05em;color:#fbfcf4;font-weight:800}
+.hero h1 .w{display:inline-block}
+.hero h1 em{font-style:normal;color:var(--lime);position:relative;display:inline-block}
+.hero h1 em svg{position:absolute;left:2%;right:2%;bottom:-.16em;width:96%;height:.22em;overflow:visible}
+.hero h1 em path{stroke-dasharray:420;stroke-dashoffset:0}
+.hero .lede{font-size:clamp(17px,1.4vw,19px);color:#c6d6cb;max-width:44ch}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.stage{position:relative;margin-top:clamp(28px,4vw,52px)}
+.stage svg{display:block;width:100%;height:auto;overflow:visible}
+.readout{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(228,238,178,.16)}
+.readout div{padding:18px 4px 4px;display:grid;gap:2px}
+.readout div+div{padding-left:clamp(12px,3vw,32px);border-left:1px solid rgba(228,238,178,.12)}
+.readout b{font-family:var(--display);font-size:clamp(26px,3.4vw,46px);font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--lime)}
+.readout div:nth-child(2) b{color:#f0a173}
+.readout span{font-size:14px;color:#a9bfb2}
+.eq{padding:14px 0 clamp(36px,5vw,64px);font-size:14.5px;color:#a9bfb2}
+.paper-edge{display:block;width:100%;height:clamp(28px,4vw,56px);margin-top:-1px;background:var(--night)}
+.paper-edge path{fill:var(--bg)}
+@media(max-width:820px){.hero-copy{grid-template-columns:1fr}}
+@media(max-width:600px){.stage .lbl{display:none}.readout b{font-size:24px}.readout span{font-size:12.5px}}
+
+/* the one orchestrated moment: the hero assembles itself */
+.fx .hero h1 .w{animation:rise .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(.08s + var(--i,0) * .12s)}
+.fx .hero h1 em path{animation:draw .9s cubic-bezier(.6,0,.2,1) 1s both}
+.fx .hero .lede,.fx .hero .cta{animation:fade .8s ease .55s both}
+.fx .stage svg{animation:reveal 1.4s cubic-bezier(.65,0,.25,1) .45s both}
+.fx .readout{animation:fade .8s ease 1.4s both}
+@keyframes rise{from{opacity:0;transform:translateY(.45em)}}
+@keyframes fade{from{opacity:0}}
+@keyframes reveal{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes draw{from{stroke-dashoffset:420}}
+
+/* section heads */
+.shead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:end;margin-bottom:clamp(28px,4vw,48px)}
+@media(max-width:820px){.shead{grid-template-columns:1fr}}
+
+/* film */
+.film{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.player{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:radial-gradient(70% 80% at 70% 30%,rgba(228,238,178,.2),transparent 70%),var(--night)}
+.sc{position:absolute;inset:0;display:grid;place-items:center;padding:7% 6% 9%;opacity:0;transition:opacity .6s}
+.sc.on{opacity:1}
+.sc .ui{width:min(100%,560px);background:#fbfdf9;color:#142a23;border-radius:16px;padding:clamp(12px,2.4vw,24px);--card:#fbfdf9;--card2:#eef5ec;--ink:#142a23;--muted:#4c6359;--line:#d3e0d3;--leaf:#2f6b54;--deep:#1d4a3a;--sage:#d6e8d8;--sun:#dcb65a;--coral:#c2622f}
+.sc .ui h4{margin:0 0 10px;font-family:var(--display);font-size:clamp(14px,1.8vw,19px);letter-spacing:-.01em}
+.fakein{border:1.5px solid var(--leaf);border-radius:12px;padding:10px 12px;font-size:clamp(12px,1.6vw,16px);min-height:44px}
+.fakein .cur{display:inline-block;width:2px;height:1em;background:var(--leaf);vertical-align:-2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.pop{opacity:0}
+.sc.on .pop{animation:pop .5s cubic-bezier(.2,.8,.3,1.2) forwards;animation-delay:var(--d,0s)}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+.sc.on .draw{animation:draw2 2.4s ease forwards;animation-delay:var(--d,0s)}
+@keyframes draw2{to{stroke-dashoffset:0}}
+.sc.on .tilt{animation:tilt 4.2s ease-in-out forwards}
+@keyframes tilt{0%{transform:rotate(9deg)}45%{transform:rotate(9deg)}70%{transform:rotate(-2deg)}85%{transform:rotate(1deg)}100%{transform:rotate(0)}}
+.bub{max-width:85%;padding:8px 12px;border-radius:14px;font-size:clamp(11.5px,1.5vw,15px);margin-top:8px}
+.bub.me{margin-left:auto;background:var(--forest);color:#fff;border-bottom-right-radius:4px}
+.bub.ai{background:var(--card2);border-bottom-left-radius:4px}
+.ctl{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;padding:12px 16px;color:#fff}
+.ctl button.pp{width:42px;height:42px;border-radius:50%;border:0;background:var(--lime);color:var(--night);display:grid;place-items:center;cursor:pointer;flex:none}
+.bar{flex:1;height:5px;border-radius:9px;background:rgba(228,238,178,.22);overflow:hidden;cursor:pointer}
+.bar i{display:block;height:100%;width:0;background:var(--lime)}
+.cap{position:absolute;left:0;right:0;top:16px;text-align:center;font-weight:600;font-size:clamp(12px,1.6vw,15px);color:#eef3e2}
+.chap{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.bigplay{position:absolute;inset:0;display:grid;place-items:center;background:rgba(18,41,31,.35);border:0;cursor:pointer;width:100%}
+.bigplay span{width:88px;height:88px;border-radius:50%;background:var(--lime);display:grid;place-items:center;box-shadow:0 0 0 14px rgba(228,238,178,.14),0 0 60px rgba(228,238,178,.35)}
+.bigplay svg path{fill:var(--night)}
+.drop{border:1.5px dashed #b8ccb9;border-radius:18px;padding:22px;display:grid;gap:8px;place-items:center;text-align:center;min-height:180px;cursor:pointer}
+.drop:hover{border-color:var(--fern)}
+.drop video{width:100%;border-radius:12px;max-height:340px;background:#000}
+@media(max-width:900px){.film{grid-template-columns:1fr}}
+
+/* route: six stages along one line */
+.route{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;counter-reset:st;position:relative}
+.route li{position:relative;padding:58px 18px 0 0;counter-increment:st}
+.route li::before{content:counter(st);position:absolute;top:0;left:0;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:700;background:var(--bg);border:1.5px solid var(--fern);color:var(--forest);z-index:1}
+.route li::after{content:"";position:absolute;top:19px;left:40px;right:0;height:2px;background:repeating-linear-gradient(90deg,var(--fern) 0 8px,transparent 8px 14px)}
+.route li:last-child::after{display:none}
+.route li:last-child::before{background:var(--forest);color:var(--lime);border-color:var(--forest)}
+.route h3{font-size:21px}
+.route p{font-size:14.5px;color:var(--muted);margin-top:4px}
+@media(max-width:900px){.route{grid-template-columns:1fr 1fr;row-gap:28px}.route li::after{display:none}}
+@media(max-width:520px){.route{grid-template-columns:1fr}}
+
+/* help ladder: a staircase, level 1 at the bottom */
+.ladder{display:flex;flex-direction:column-reverse;gap:6px;overflow-x:clip}
+.rung{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:center;padding:12px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);margin-left:calc(var(--i) * 7%)}
+.rung b{font-family:var(--display);font-size:30px;font-weight:700;color:var(--fern);text-align:center}
+.rung:nth-child(1){background:var(--forest);border-color:var(--forest);color:#fff}
+.rung:nth-child(1) b{color:var(--lime)}
+.rung:nth-child(1) span{color:#c6d6cb}
+.rung span{font-size:14.5px;color:var(--muted)}
+@media(max-width:600px){.rung{margin-left:calc(var(--i) * 3%)}}
+
+/* studio teaser */
+.teaser{border-radius:24px;overflow:hidden;position:relative;background:radial-gradient(60% 80% at 50% 40%,rgba(228,238,178,.16),transparent 70%),var(--night)}
+.teaser svg{display:block;width:100%}
+.teaser .scanline{position:absolute;top:0;bottom:0;width:2px;background:var(--lime);box-shadow:0 0 22px 5px rgba(228,238,178,.45);animation:scan 4s ease-in-out infinite alternate;opacity:.7}
+
+/* trust list */
+.trust{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 56px}
+.trust>div{display:grid;grid-template-columns:44px 1fr;gap:16px}
+.trust svg{width:44px;height:44px;padding:9px;border-radius:12px;background:var(--sage);stroke:var(--forest);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.trust h3{margin-bottom:4px}
+@media(max-width:700px){.trust{grid-template-columns:1fr}}
+
+/* class preview */
+.cls{width:100%;border-collapse:collapse;font-size:15px}
+.cls th{text-align:left;font-weight:600;color:var(--muted);font-size:13.5px;padding:8px 10px;border-bottom:1px solid var(--line)}
+.cls td{padding:11px 10px;border-bottom:1px solid var(--line)}
+.cls tr:last-child td{border-bottom:0}
+.meter{height:8px;border-radius:8px;background:var(--sage);overflow:hidden;min-width:60px}
+.meter i{display:block;height:100%;background:var(--fern);border-radius:8px}
+.scroll{overflow-x:auto}
+
+/* closing band + footer */
+.closing{text-align:center;position:relative;overflow:hidden;background:radial-gradient(50% 90% at 50% 100%,rgba(228,238,178,.2),transparent 70%),var(--night);color:#eef3e2}
+.closing h2{font-size:clamp(36px,5.4vw,72px);letter-spacing:-.045em;color:#fbfcf4}
+.closing h2 em{font-style:normal;color:var(--lime)}
+.closing .lead{color:#a9bfb2;margin:16px auto 28px}
+.footer{background:var(--night);color:#c6d6cb;border-top:1px solid rgba(228,238,178,.1)}
+.footer a{color:var(--lime)}
+.footer .stack a{display:block}
+.footer .logo{color:#fbfcf4}
+.footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px}
+.footer b{color:#fbfcf4}
+@media(max-width:700px){.footer .cols{grid-template-columns:1fr}}
+
+/* app shell */
+.view.band:not(#v-home){background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;padding-top:clamp(32px,4vw,56px);min-height:calc(100vh - 130px)}
+.app{max-width:1200px;margin:0 auto}
+.apphead{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:26px}
+.apphead h1{font-size:clamp(32px,4.4vw,52px)}
+.think{display:inline-flex;gap:4px;padding:4px 0}
+.think i{width:7px;height:7px;border-radius:50%;background:var(--leaf);animation:bounce 1s infinite}
+.think i:nth-child(2){animation-delay:.15s}.think i:nth-child(3){animation-delay:.3s}
+@keyframes bounce{0%,80%,100%{transform:translateY(0);opacity:.4}40%{transform:translateY(-5px);opacity:1}}
+textarea,input[type=text],input[type=number],select{width:100%;border:1.5px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;font-size:16px;transition:border-color .15s}
+textarea:focus,input:focus,select:focus{border-color:var(--fern);outline:none;box-shadow:0 0 0 4px rgba(47,107,84,.15)}
+label.f{display:block;font-weight:600;font-size:14.5px;margin-bottom:6px}
+
+/* goal */
+.goalbox{max-width:860px;margin:0 auto}
+.goalbox textarea{min-height:120px;font-size:19px;resize:vertical}
+.chat{display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:12px 16px;border-radius:18px;font-size:15.5px;line-height:1.55;animation:pop .35s ease both}
+.msg.ai{background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px;align-self:flex-start}
+.msg.me{background:var(--forest);color:#fff;border-bottom-right-radius:6px;align-self:flex-end}
+.msg.safety{border-color:var(--goldlite);background:#f7f0dc}
+.msg .who{display:block;font-size:12.5px;font-weight:700;color:var(--fern);margin-bottom:2px}
+.msg.me .who{color:var(--lime)}
+.opts{display:flex;flex-wrap:wrap;gap:8px;align-self:flex-start}
+
+/* diagnostic */
+.qcard{max-width:760px;margin:0 auto}
+.prog{height:6px;border-radius:8px;background:var(--sage);overflow:hidden;margin-bottom:22px}
+.prog i{display:block;height:100%;background:var(--fern);transition:width .4s}
+.choices{display:grid;gap:10px;margin-top:18px}
+.choice{display:flex;align-items:center;gap:12px;text-align:left;min-height:56px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-size:16px;transition:border-color .15s,background .15s}
+.choice:hover{border-color:var(--fern);background:var(--card2)}
+.choice b{width:30px;height:30px;flex:none;border-radius:9px;display:grid;place-items:center;background:var(--sage);color:var(--deep);font-size:13px}
+
+/* path */
+.pathwrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:start}
+.pnode{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;padding:14px 16px;margin-bottom:12px;opacity:0;animation:pop .45s ease forwards}
+.pnode .dot{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:20px;background:var(--card2);color:var(--forest);border:1.5px solid var(--fern)}
+.pnode.skip{opacity:.7}
+.pnode.skip .dot{background:transparent;border-style:dashed;border-color:#b8ccb9;color:var(--muted)}
+.pnode.goal{background:var(--night);border-color:var(--night);color:#eef3e2}
+.pnode.goal p{color:#a9bfb2}
+.pnode.goal .dot{background:var(--lime);border-color:var(--lime);color:var(--night)}
+.pnode p{font-size:14.5px;color:var(--muted)}
+.pnode.skip h3{text-decoration:line-through;text-decoration-color:var(--muted)}
+.cmp{display:flex;gap:6px;flex-wrap:wrap}
+@media(max-width:860px){.pathwrap{grid-template-columns:1fr}}
+
+/* learn */
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px;scrollbar-width:thin}
+.tabs button{flex:none;min-height:42px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;font-size:14.5px;display:flex;gap:8px;align-items:center}
+.tabs button.on{border-color:var(--forest);background:var(--forest);color:#fff}
+.tabs button .ok{color:var(--fern);font-weight:700}
+.tabs button.on .ok{color:var(--lime)}
+.learn{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:start}
+.formula{font-family:var(--display);font-size:clamp(19px,2.2vw,24px);font-weight:700;letter-spacing:-.01em;padding:18px;border-radius:14px;background:var(--mat);text-align:center;color:var(--forest)}
+.box{padding:14px 16px;border-radius:14px;background:var(--card2);border:1px solid var(--line)}
+.box h4{margin:0 0 4px;font-size:15px;font-family:var(--display)}
+.box.warn{background:#fbf0e8;border-color:#efcdb6}
+.box.real{background:#f7f0dc;border-color:#e7d39e}
+.checkq{border:1.5px solid var(--fern);border-radius:16px;padding:18px;background:var(--card2)}
+.ans{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;margin-top:12px;align-items:center}
+.ans .u{font-weight:600;white-space:nowrap}
+.fb{margin-top:10px;font-weight:600;font-size:15px}
+.fb.ok{color:var(--fern)}.fb.no{color:var(--coral)}
+.mentor{position:sticky;top:92px;display:flex;flex-direction:column;max-height:calc(100vh - 116px);min-height:540px;overflow:hidden;border:0}
+.mentor.night{background:radial-gradient(80% 50% at 80% 0%,rgba(228,238,178,.16),transparent 70%),var(--night)}
+.mhead{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.avatar{width:44px;height:44px;border-radius:50%;background:var(--lime);display:grid;place-items:center;flex:none;box-shadow:0 0 0 6px rgba(228,238,178,.12),0 0 28px rgba(228,238,178,.35)}
+.avatar svg{stroke:var(--night)}
+.levels{display:flex;gap:4px;margin-left:auto}
+.levels i{width:18px;height:6px;border-radius:4px;background:rgba(228,238,178,.16);transition:background .3s}
+.levels i.on{background:var(--lime)}
+.mbody{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:10px}
+.mentor .msg.ai{background:rgba(228,238,178,.07);border-color:rgba(228,238,178,.12);color:#eef3e2}
+.mentor .msg.ai .who{color:var(--lime)}
+.mentor .msg.me{background:var(--lime);color:var(--night)}
+.mentor .msg.me .who{color:var(--fern)}
+.mentor .msg.safety{background:rgba(226,192,106,.14);border-color:rgba(226,192,106,.4)}
+.mentor .think i{background:var(--lime)}
+.mfoot{padding:12px;border-top:1px solid var(--line);display:grid;gap:10px}
+.mfoot form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.mentor input[type=text]{background:rgba(228,238,178,.06);border-color:rgba(228,238,178,.18);color:#eef3e2}
+.mentor input::placeholder{color:#8ea597}
+.mentor input:focus{border-color:var(--lime);box-shadow:0 0 0 4px rgba(228,238,178,.12)}
+.mentor .btn{background:var(--lime);border-color:var(--lime);color:var(--night)}
+.quick{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+.quick .chip{flex:none;min-height:34px;font-size:13.5px;background:transparent;border-color:rgba(228,238,178,.2);color:#dfe8d6}
+.quick .chip:hover{border-color:var(--lime)}
+.lvlname{font-size:13px;color:var(--muted);white-space:nowrap}
+@media(max-width:900px){.learn{grid-template-columns:1fr}.mentor{position:static;max-height:none;min-height:0}.mbody{max-height:440px}}
+
+/* lab */
+.labgrid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:24px;align-items:start}
+.fig{position:relative;min-height:380px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.labfig{border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+.ctrl{display:grid;gap:16px}
+.sl{display:grid;gap:6px}
+.sl .top{display:flex;justify-content:space-between;font-size:14.5px;font-weight:600}
+.sl output{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--display)}
+input[type=range]{width:100%;height:28px;accent-color:var(--fern);cursor:pointer}
+.mom{display:grid;gap:8px}
+.mom div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;font-size:15px}
+.mom b{font-variant-numeric:tabular-nums;white-space:nowrap;font-family:var(--display)}
+.mom .net{border-top:1px solid var(--line);padding-top:8px}
+.pred{display:flex;flex-wrap:wrap;gap:8px}
+.verdict{padding:12px 14px;border-radius:12px;font-weight:500}
+.verdict.ok{background:var(--sage)}
+.verdict.no{background:#fbf0e8}
+@media(max-width:900px){.labgrid{grid-template-columns:1fr}}
+
+/* build */
+.buildgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px;align-items:start}
+.designs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.design{display:grid;gap:6px;padding:12px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;text-align:left}
+.design:hover{border-color:var(--fern)}
+.design.on{border-color:var(--forest);background:var(--card2);box-shadow:inset 0 0 0 1px var(--forest)}
+.design svg{width:100%;height:54px}
+.design b{font-size:14.5px}
+.bench{min-height:340px;overflow:hidden}
+.bench .fig{min-height:340px}
+.status{font-family:var(--display);font-weight:700;font-size:20px}
+.checks{list-style:none;padding:0;margin:0;display:grid;gap:9px}
+.checks label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;font-size:15px}
+.checks input{width:20px;height:20px;accent-color:var(--fern);margin-top:2px;flex:none}
+table.log{width:100%;border-collapse:collapse;font-size:14.5px}
+table.log th{text-align:left;font-size:13.5px;color:var(--muted);padding:8px;border-bottom:1px solid var(--line)}
+table.log td{padding:8px;border-bottom:1px solid var(--line)}
+table.log td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.logform{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr) minmax(0,1.5fr) auto;gap:8px;margin-top:12px}
+.photo{display:grid;place-items:center;min-height:140px;border:1.5px dashed #b8ccb9;border-radius:14px;text-align:center;padding:12px;cursor:pointer}
+.photo:hover{border-color:var(--fern)}
+.photo img{max-height:220px;border-radius:10px}
+@media(max-width:900px){.buildgrid{grid-template-columns:1fr}.logform{grid-template-columns:1fr 1fr}}
+@keyframes drop{from{transform:translateY(-120px);opacity:0}to{transform:none;opacity:1}}
+
+/* challenge */
+.lockbar{display:flex;gap:12px;align-items:center;padding:14px 18px;border-radius:14px;background:var(--night);color:#eef3e2;margin-bottom:20px;font-weight:600}
+.lockbar svg{color:var(--lime)}
+.rubric{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.rubric li{display:flex;gap:10px;align-items:flex-start}
+.rubric li i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700;background:var(--sage);color:var(--muted)}
+.rubric li.y i{background:var(--fern);color:#fff}
+
+/* progress */
+.pgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:24px;align-items:start}
+.ring{width:180px;height:180px;margin:0 auto}
+.trow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.trow:last-child{border-bottom:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px}
+.stat{padding:16px 18px;border-radius:14px;background:var(--card2)}
+.stat b{display:block;font-family:var(--display);font-weight:700;letter-spacing:-.02em;font-size:clamp(26px,2.8vw,34px);color:var(--forest)}
+.stat span{font-size:13.5px;color:var(--muted)}
+@media(max-width:860px){.pgrid{grid-template-columns:1fr}}
+
+/* studio */
+.studio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:24px;align-items:start}
+.scan{position:absolute;top:0;bottom:0;width:2px;background:var(--lime);box-shadow:0 0 24px 6px rgba(228,238,178,.5);left:0;animation:scan 1.6s ease-in-out infinite alternate}
+@keyframes scan{from{left:0}to{left:calc(100% - 2px)}}
+#penFig{background:radial-gradient(60% 80% at 50% 40%,rgba(228,238,178,.14),transparent 70%),var(--night)}
+.log2{font-size:14.5px;display:grid;gap:6px}
+.log2 div{display:flex;gap:8px;align-items:center;animation:pop .3s ease both}
+.parts{display:grid;gap:8px}
+.part{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;text-align:left;font-size:14.5px}
+.part:hover{border-color:var(--fern)}
+.part.on{border-color:var(--forest);background:var(--card2)}
+.part .sw{width:14px;height:14px;border-radius:4px}
+.timeline{display:grid;grid-template-columns:auto auto auto minmax(0,1fr);gap:8px;align-items:center}
+.ib{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);display:grid;place-items:center;cursor:pointer}
+.ib:hover{border-color:var(--fern)}
+.ib svg{width:20px;height:20px;fill:var(--ink)}
+.stepcap{font-weight:700;font-family:var(--display);font-size:19px;min-height:1.6em}
+@media(max-width:900px){.studio{grid-template-columns:1fr}}
+
+.modal{position:fixed;inset:0;background:rgba(18,41,31,.55);display:grid;place-items:center;z-index:50;padding:16px}
+.modal .card{max-width:420px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--night);color:var(--lime);padding:11px 20px;border-radius:999px;font-weight:600;z-index:60;animation:pop .3s ease both}
+.sample{font-size:13.5px;color:var(--muted);margin-top:10px}
+@media(max-width:600px){.grid2{grid-template-columns:1fr}.ans{grid-template-columns:minmax(0,1fr) auto}.ans .btn{grid-column:1/-1}}
+
+/* ---------- tracks and motion additions ---------- */
+.hero{background:radial-gradient(36% 46% at var(--mx,72%) var(--my,38%),rgba(228,238,178,.16),rgba(228,238,178,0) 70%),radial-gradient(60% 70% at 72% 38%,rgba(228,238,178,.18),rgba(228,238,178,0) 70%),radial-gradient(50% 60% at 15% 100%,rgba(47,107,84,.55),rgba(47,107,84,0) 70%),var(--night)}
+.htrack{display:inline-flex;gap:4px;margin-top:22px;padding:4px;border-radius:999px;background:rgba(228,238,178,.08);border:1px solid rgba(228,238,178,.14)}
+.htrack button{border:0;background:transparent;color:#c6d6cb;font-weight:600;font-size:14.5px;padding:9px 16px;border-radius:999px;cursor:pointer;transition:background .25s,color .25s}
+.htrack button.on{background:var(--lime);color:var(--night)}
+.htrack button:not(.on):hover{color:#fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.btn.lime,.btn:not(.ghost):not(.line){position:relative;overflow:hidden}
+.btn.lime::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);transition:transform .7s ease}
+.btn.lime:hover::after{transform:translateX(120%)}
+
+/* reveal on scroll */
+[data-rv]{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+[data-rv].in{opacity:1;transform:none}
+.shead[data-rv] h2{clip-path:inset(0 0 100% 0);transition:clip-path 1s cubic-bezier(.65,0,.25,1) .1s}
+.shead[data-rv].in h2{clip-path:inset(0 0 -10% 0)}
+.route[data-rv]{opacity:1;transform:none}
+.route[data-rv] li{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;transition-delay:calc(var(--n) * .14s)}
+.route[data-rv] li::after{transform:scaleX(0);transform-origin:left;transition:transform .5s ease;transition-delay:calc(var(--n) * .14s + .3s)}
+.route[data-rv].in li{opacity:1;transform:none}.route[data-rv].in li::after{transform:none}
+.ladder[data-rv]{opacity:1;transform:none}
+.ladder[data-rv] .rung{opacity:0;transform:translateX(30px);transition:opacity .5s ease,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i) * .12s)}
+.ladder[data-rv].in .rung{opacity:1;transform:none}
+.trust[data-rv]>div{opacity:0;transform:translateY(14px);transition:opacity .6s,transform .6s}
+.trust[data-rv].in>div{opacity:1;transform:none}.trust[data-rv].in>div:nth-child(2){transition-delay:.1s}.trust[data-rv].in>div:nth-child(3){transition-delay:.2s}.trust[data-rv].in>div:nth-child(4){transition-delay:.3s}
+.trust[data-rv]{opacity:1;transform:none}
+.cls .meter i{transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.cls.in .meter i{transform:none}
+
+/* home track cards */
+.trackcards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px}
+.tcard{display:flex;flex-direction:column;gap:14px;padding:clamp(24px,3vw,38px);border-radius:24px;text-decoration:none;color:inherit;background:var(--card2);border:1px solid var(--line);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .2s}
+.tcard:hover{transform:translateY(-4px);border-color:var(--fern)}
+.tcard.night{background:radial-gradient(70% 60% at 90% 0%,rgba(228,238,178,.16),transparent 70%),var(--night);border-color:var(--night)}
+.aitag{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.02em;padding:2px 7px;border-radius:999px;background:#fbe3d3;color:#8a4316;vertical-align:2px;margin-left:4px}
+.tag.aid{background:#fbe3d3;color:#8a4316}.tag.rev{background:var(--lime);color:var(--forest)}
+
+/* ---------- simulation lab ---------- */
+.simtabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:0 0 22px}
+.simtab{position:relative;display:grid;gap:3px;text-align:left;padding:14px 16px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;transition:border-color .2s,transform .25s cubic-bezier(.2,.8,.2,1),background .2s}
+.simtab:hover{transform:translateY(-2px);border-color:var(--fern)}
+.simtab b{font-family:var(--display);font-size:15.5px;letter-spacing:-.01em;line-height:1.15}
+.simtab span{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.simtab.on{background:var(--forest);border-color:var(--forest);color:#fff}.simtab.on span{color:var(--lime)}
+.simtab .ok{position:absolute;top:10px;right:12px;font-style:normal;color:var(--fern);font-weight:800}.simtab.on .ok{color:var(--lime)}
+.simfig{padding:18px 20px 6px}
+.simhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.simhead b{font-family:var(--display);font-size:20px;letter-spacing:-.01em}
+.eqn{font-family:var(--display);font-weight:700;color:var(--lime);background:rgba(228,238,178,.1);padding:5px 12px;border-radius:999px;font-size:14px}
+#simCv{display:block;width:100%;height:auto;aspect-ratio:2/1}
+.simread b{font-size:clamp(20px,2.4vw,30px)}
+.sflow{list-style:none;display:flex;gap:6px;flex-wrap:wrap;margin:0;padding:0}
+.sflow li{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--muted);padding:5px 10px 5px 5px;border-radius:999px;background:var(--card2)}
+.sflow li i{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11px;background:var(--card);border:1px solid var(--line)}
+.sflow li.on{color:var(--forest);background:var(--lime)}.sflow li.on i{background:var(--forest);color:var(--lime);border-color:var(--forest)}
+.sflow li.done i{background:var(--fern);color:#fff;border-color:var(--fern)}
+.sq{font-size:17px;line-height:1.35}
+.helplvl{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:12px;font-size:12.5px;color:var(--muted)}
+.helplvl i{font-style:normal;padding:3px 9px;border-radius:999px;border:1px dashed var(--line)}
+.helplvl i.on{background:#fbe3d3;color:#8a4316;border:1px solid transparent}
+.rng{display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:-4px}
+.pill-ok{display:inline-flex;gap:8px;align-items:center;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-weight:600;font-size:14px;cursor:pointer;align-self:flex-end}
+.pill-ok i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--fern);color:#fff;font-size:12px}
+.simtests{margin:0 0 18px}.simtests h4{margin:0 0 8px}
+.tl{list-style:none;padding:0;margin:0 0 8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px;font-size:14px}
+.tl li{display:flex;gap:8px;align-items:baseline}.tl li i{font-style:normal;font-weight:800;color:var(--fern)}.tl li.no i{color:var(--coral)}
+@media(max-width:1000px){.simtabs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.simtabs{grid-template-columns:repeat(2,minmax(0,1fr))}.tl{grid-template-columns:1fr}.simread b{font-size:19px}}
+.aibadge{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;font-size:12.5px;font-weight:700;padding:5px 11px 5px 9px;border-radius:999px;background:rgba(228,238,178,.14);color:var(--lime);border:1px solid rgba(228,238,178,.25);white-space:nowrap}
+.aibadge::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px rgba(228,238,178,.18)}
+.aibadge.live::before{background:#8fe3a1;animation:aipulse 1.6s ease-in-out infinite}
+.aibadge.offline{color:#d9bf7a}.aibadge.checking{opacity:.8}
+.card:not(.night) .aibadge,.app>.aibadge{background:var(--card2);color:var(--fern);border-color:var(--line)}
+@keyframes aipulse{50%{box-shadow:0 0 0 6px rgba(143,227,161,0)}}
+.msg .lvl{display:block;width:fit-content;font-style:normal;font-size:11px;font-weight:800;letter-spacing:.02em;padding:2px 8px;border-radius:999px;background:var(--lime);color:var(--forest);margin:0 0 6px}
+.buildlog b.warnmark{color:#f0a173;width:18px;text-align:center}
+.tcard.night,.tp.night{color:var(--ink)}
+.tc-art{width:100%;max-width:420px;height:auto;margin:4px 0 0}
+.tcard h3{font-size:clamp(24px,2.4vw,32px);letter-spacing:-.03em}
+.tcard .btn{align-self:flex-start;margin-top:auto}
+.tc-top{display:flex;justify-content:space-between;align-items:center}
+.tc-proj{display:flex;flex-wrap:wrap;gap:6px}
+.tc-proj span{padding:6px 12px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:600}
+.tc-ask{font-family:var(--display);font-size:clamp(20px,2vw,26px);font-weight:700;color:var(--lime);min-height:1.3em;letter-spacing:-.02em}
+.tc-ask::before{content:"I want to build ";color:#a9bfb2;font-weight:500}
+.tc-ask .cur{display:inline-block;width:3px;height:1em;background:var(--lime);vertical-align:-3px;margin-left:2px;animation:blink 1s steps(1) infinite}
+.tc-road{list-style:none;margin:0;padding:0;display:grid;gap:6px;counter-reset:r}
+.tc-road li{counter-increment:r;display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:12px;background:rgba(228,238,178,.06);color:#dfe8d6;font-size:14.5px;opacity:0;transform:translateX(-10px);animation:road .5s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i) * .18s)}
+.tc-road li::before{content:counter(r);flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:700 12px var(--display);background:rgba(228,238,178,.14);color:var(--lime)}
+.tc-road li:first-child::before{background:var(--lime);color:var(--night)}
+@keyframes road{to{opacity:1;transform:none}}
+@media(max-width:860px){.trackcards{grid-template-columns:1fr}}
+
+/* real video player + reel */
+.player video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--night);cursor:pointer}
+.player .cap{top:auto;bottom:62px;pointer-events:none}
+.player .cap span:not(:empty){background:rgba(18,41,31,.75);backdrop-filter:blur(6px);padding:6px 14px;border-radius:999px}
+.ctl{background:linear-gradient(transparent,rgba(18,41,31,.7));transition:opacity .4s}
+.player .cap{display:none}
+.player.on .ctl{opacity:0}.player.on:hover .ctl,.player.on:focus-within .ctl{opacity:1}
+.vtime{font-size:13px;font-variant-numeric:tabular-nums;color:#dfe8d6;white-space:nowrap}
+.reel{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px max(5vw,18px) 18px;scroll-padding-inline:max(5vw,18px);scrollbar-width:thin}
+.reel figure{flex:0 0 min(560px,82vw);margin:0;scroll-snap-align:start;border-radius:20px;overflow:hidden;background:var(--night);color:#eef3e2;position:relative}
+.reel video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:var(--night)}
+.reel figcaption{display:grid;gap:2px;padding:14px 18px 16px}
+.reel figcaption b{font-family:var(--display);font-size:19px;letter-spacing:-.01em}
+.reel figcaption span{font-size:14px;color:#a9bfb2}
+.ib{color:var(--ink)}
+
+/* start: pick a track */
+.trackpick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.tp{display:flex;flex-direction:column;gap:12px;padding:clamp(24px,3vw,40px);border-radius:26px;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.tp:hover{transform:translateY(-6px);box-shadow:0 30px 60px -40px rgba(18,41,31,.6)}
+.tp.night{background:radial-gradient(70% 60% at 80% 0%,rgba(228,238,178,.18),transparent 70%),var(--night);border:0}
+.tp svg{width:100%;max-width:360px;height:auto}
+.tp-age{font-weight:700;color:var(--fern)}.tp.night .tp-age{color:var(--lime)}
+.tp h2{font-size:clamp(26px,3vw,38px)}
+.tp p{color:var(--muted)}
+.tp .btn{align-self:flex-start;margin-top:auto}
+.tp-car{animation:tpcar 5s ease-in-out infinite alternate}
+@keyframes tpcar{from{transform:translateX(-50px)}to{transform:translateX(40px)}}
+.tp-drone{animation:hover 2.6s ease-in-out infinite;transform-origin:160px 70px}
+@keyframes hover{0%,100%{transform:translateY(6px) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+.tp-prop{animation:spin .12s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes spin{50%{transform:scaleX(.25)}}
+@media(max-width:820px){.trackpick{grid-template-columns:1fr}}
+
+/* middle school projects */
+.projgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:18px}
+.proj{display:flex;flex-direction:column;gap:10px;padding:22px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.proj.live{border-color:var(--fern);box-shadow:inset 0 0 0 1px var(--fern)}
+.proj h3{font-size:23px}
+.pico{width:100%;height:120px;border-radius:14px;background:var(--mat);display:block}
+.pmeta{display:flex;gap:8px;font-size:13.5px;color:var(--muted);font-weight:600}
+.pmeta span+span::before{content:"";display:inline-block;width:4px;height:4px;border-radius:50%;background:var(--muted);margin:0 8px 2px 0;vertical-align:middle;opacity:.5}
+.mini{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.mini li{font-size:13px;padding:4px 10px;border-radius:999px;background:var(--card2);color:var(--deep)}
+.proj .row{margin-top:auto}
+.ppath{list-style:none;margin:6px 0 8px;padding:0 0 0 22px;border-left:2px dashed var(--fern);display:grid;gap:10px}
+.ppath li{position:relative;display:grid;opacity:0;animation:road .4s ease forwards;animation-delay:calc(var(--i) * .08s)}
+.ppath li::before{content:"";position:absolute;left:-29px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--fern)}
+.ppath li.end::before{background:var(--forest);border-color:var(--forest)}
+.ppath span{font-size:14px;color:var(--muted)}
+.pk-car{animation:pkcar 3s ease-in-out infinite alternate}@keyframes pkcar{from{transform:translateX(-18px)}to{transform:translateX(18px)}}
+.pk-roll{animation:pkroll 3.4s ease-in-out infinite}@keyframes pkroll{0%{transform:translateX(-10px)}50%{transform:translateX(12px)}100%{transform:translateX(-10px)}}
+.pk-balloon{transform-box:fill-box;transform-origin:right center;animation:pkb 3.4s ease-in-out infinite}@keyframes pkb{50%{transform:scale(.7)}}
+.pk-air{animation:fade 1s ease infinite alternate}
+.pk-flow circle{offset-path:path("M16 22 H104 V66 H16 Z");animation:flow 3s linear infinite}
+.pk-flow circle:nth-child(2){animation-delay:-1s}.pk-flow circle:nth-child(3){animation-delay:-2s}
+@keyframes flow{from{offset-distance:0%}to{offset-distance:100%}}
+.pk-marble{offset-path:path("M10 14 L70 38 L40 54 L104 64");animation:flow 2.6s cubic-bezier(.5,0,.8,1) infinite}
+.pk-fly{animation:pkfly 4s ease-in-out infinite}@keyframes pkfly{0%{transform:translate(-20px,-8px) rotate(-4deg)}50%{transform:translate(14px,4px) rotate(3deg)}100%{transform:translate(-20px,-8px) rotate(-4deg)}}
+.pk-rays{animation:fade 1.6s ease infinite alternate}
+
+/* university: build anything */
+.unihero{border-radius:28px;padding:clamp(26px,4vw,56px);background:radial-gradient(60% 70% at 85% 0%,rgba(228,238,178,.2),transparent 70%),radial-gradient(50% 60% at 0% 100%,rgba(47,107,84,.6),transparent 70%),var(--night)}
+.unihero h1{font-size:clamp(38px,5.4vw,72px);letter-spacing:-.045em;color:#fbfcf4;margin:14px 0 10px}
+.unihero .lead{color:#a9bfb2;margin-bottom:22px}
+.unihero textarea{font-size:clamp(18px,1.8vw,22px);background:rgba(228,238,178,.07);border-color:rgba(228,238,178,.22);color:#fbfcf4;border-radius:18px;padding:16px 18px;resize:vertical}
+.unihero textarea::placeholder{color:#8ea597}
+.unihero textarea:focus{border-color:var(--lime);box-shadow:0 0 0 4px rgba(228,238,178,.12)}
+.unihero select{background:rgba(228,238,178,.07);border-color:rgba(228,238,178,.22);color:#fbfcf4}
+.unihero select option{color:#142a23}
+.unihero .chip{background:transparent;border-color:rgba(228,238,178,.22);color:#dfe8d6}
+.unihero .chip:hover{border-color:var(--lime)}
+.unihero label.chip input{accent-color:#e4eeb2;margin:0}
+.unihero label.chip:has(input:checked){background:rgba(228,238,178,.16);border-color:var(--lime);color:#fff}
+.unihero .f,.unihero span.f{display:block;font-weight:600;font-size:14.5px;margin-bottom:8px;color:#eef3e2}
+.buildlog{max-width:720px;margin:28px auto;padding:22px 26px;border-radius:20px;background:var(--night);color:#eef3e2;font-size:16px}
+.buildlog .think i{background:var(--lime)}
+.buildlog b.ok{color:var(--lime);width:18px;text-align:center}
+.dsum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.dstat{padding:16px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.dstat b{display:block;font-family:var(--display);font-size:clamp(22px,2.4vw,30px);letter-spacing:-.02em;color:var(--forest)}
+.dstat span{font-size:13.5px;color:var(--muted)}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:start}
+.dside{display:grid;gap:16px;position:sticky;top:150px}
+.dmentor{position:static;min-height:0;max-height:420px}
+.dmentor .mbody{min-height:200px}
+.dphase{position:relative;padding-left:44px;padding-bottom:18px}
+.dphase::before{content:"";position:absolute;left:15px;top:34px;bottom:0;width:2px;background:repeating-linear-gradient(180deg,var(--fern) 0 6px,transparent 6px 12px);opacity:.6}
+.dphase:last-child::before{display:none}
+.dphase h3{position:relative;font-size:18px;margin:0 0 10px;display:flex;align-items:center;gap:12px;margin-left:-44px}
+.dphase h3 span{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--forest);color:var(--lime);font-size:14px;flex:none}
+.dnodes{display:grid;gap:8px}
+.dnode{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;align-items:center;text-align:left;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.dnode:hover{border-color:var(--fern);transform:translateX(3px)}
+.dnode i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;border:2px solid var(--line);background:var(--bg);color:var(--forest)}
+.dnode b{display:block;font-size:15.5px}
+.dnode small{font-size:13px;color:var(--muted)}
+.dnode.done i{background:var(--fern);border-color:var(--fern);color:#fff}
+.dnode.known{opacity:.72}.dnode.known i{border-style:dashed;color:var(--fern)}
+.dnode.locked{opacity:.6}
+.dnode.now{border-color:var(--forest);background:var(--card2)}
+.dnode.now i{background:var(--lime);border-color:var(--forest);animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,107,84,.5)}100%{box-shadow:0 0 0 14px rgba(47,107,84,0)}}
+.dnode.sel{border-color:var(--forest);box-shadow:inset 0 0 0 1px var(--forest)}
+.dmap.fresh .dnode{opacity:0;transform:translateY(10px);animation:road .45s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i) * .06s)}
+.dmap.fresh .dnode.known{animation-name:roadk}@keyframes roadk{to{opacity:.72;transform:none}}
+.dmap.fresh .dnode.locked{animation-name:roadl}@keyframes roadl{to{opacity:.6;transform:none}}
+.dtitle{font-size:clamp(24px,2.4vw,32px)}
+.aiplan{border-radius:16px;padding:16px 18px;background:var(--night);color:#eef3e2}
+.aihead{display:flex;gap:10px;align-items:center;margin-bottom:8px}
+.avatar.sm{width:30px;height:30px;box-shadow:0 0 0 4px rgba(228,238,178,.12),0 0 18px rgba(228,238,178,.3)}
+.aiplan ol{margin:0;padding-left:22px;display:grid;gap:8px}
+.aiplan li{font-size:15px;line-height:1.5}
+.aiplan li::marker{color:var(--lime);font-weight:700}
+.choice.picked{border-color:var(--forest);background:var(--card2)}
+@media(max-width:980px){.dgrid{grid-template-columns:1fr}.dside{position:static}}
+@media(max-width:600px){.dsum{grid-template-columns:1fr 1fr}.dsum .dstat:last-child{grid-column:1/-1}}
+
+/* engineering lab */
+.qfig{overflow:hidden;background:radial-gradient(60% 80% at 50% 30%,rgba(228,238,178,.16),transparent 70%),var(--night)}
+.qwrap{padding:18px}
+#cDrone{display:block;width:100%;height:auto;max-height:300px}
+#cDrone .qbody{transform:translateY(36px);transition:transform 1.2s cubic-bezier(.3,1.3,.5,1)}
+#cDrone.fly .qbody{transform:translateY(calc(36px - var(--lift)));animation:qbob 2.4s ease-in-out 1.2s infinite}
+@keyframes qbob{50%{translate:0 -6px}}
+#cDrone:not(.fly) .tp-prop{animation-duration:.6s}
+.big b{display:block;font-family:var(--display);font-size:clamp(48px,6vw,76px);font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--forest)}
+.big span{color:var(--muted)}
+.cv{padding:12px 16px;border-radius:14px;display:grid;gap:2px}
+.cv.ok{background:var(--sage)}.cv.no{background:#fbf0e8}
+.cv b{font-family:var(--display);font-size:19px}
+.cv span{font-size:14.5px}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cgrid div{padding:12px 14px;border-radius:12px;background:var(--card2)}
+.cgrid b{display:block;font-family:var(--display);font-size:clamp(20px,2.2vw,26px);color:var(--forest);white-space:nowrap}
+.cgrid span{font-size:13px;color:var(--muted)}
+.bars{display:grid;gap:8px}
+.bars div{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.bars i{height:12px;border-radius:8px;background:var(--lime);border:1px solid var(--fern);width:var(--w);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.bars .wt i{background:#f0a173;border-color:#c2622f}
+.bars b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.pquad{display:flex;align-items:center;gap:10px}
+.pquad svg{width:90px;height:45px}
+.pquad b{font-family:var(--display);font-size:22px;min-width:3ch;text-align:right;color:var(--forest)}
+#pQuad{transition:transform .05s linear}
+@media(max-width:600px){.cgrid{grid-template-columns:1fr 1fr}.bars div{grid-template-columns:90px minmax(0,1fr) auto}}
+
+/* build guide */
+.bom td{vertical-align:top}
+.ck{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.ck input{width:20px;height:20px;accent-color:var(--fern);margin-top:2px;flex:none}
+.bsteps{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:b}
+.bsteps li{display:grid;gap:8px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--card)}
+.bsteps li.done{background:var(--card2)}
+.bsteps li.done b{text-decoration:line-through;text-decoration-color:var(--fern)}
+.bsteps li>span>span,.bsteps label>span{display:grid}
+.bsteps .tag{justify-self:start;text-decoration:none;white-space:normal}
+
+/* view transition between screens */
+::view-transition-old(root){animation:vtout .25s ease both}
+::view-transition-new(root){animation:vtin .35s cubic-bezier(.2,.8,.2,1) both}
+@keyframes vtout{to{opacity:0}}
+@keyframes vtin{from{opacity:0;transform:translateY(12px)}}
+@media(prefers-reduced-motion:reduce){[data-rv],[data-rv] *{opacity:1!important;transform:none!important;clip-path:none!important}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;transition:none!important}}
+</style>
+</head>
+<body class="fx" data-view="home">
+
+<header class="nav">
+  <div class="in">
+    <a class="logo" href="#home" aria-label="UNLOCK home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="12" fill="#2f6b54"/><path d="M14 18v-4.5a6 6 0 0 1 11.6-2.1" fill="none" stroke="#e4eeb2" stroke-width="3" stroke-linecap="round"/><rect x="10" y="18" width="20" height="14" rx="4" fill="#e4eeb2"/><path d="M14 28c2-3.5 10-3.5 12 0" fill="none" stroke="#2f6b54" stroke-width="2.4" stroke-linecap="round"/></svg>
+      UNLOCK
+    </a>
+    <nav class="links" aria-label="Main">
+      <a href="#home" data-to="home">Home</a>
+      <a href="#explore" data-to="explore">Middle school</a>
+      <a href="#uni" data-to="uni">University</a>
+      <a href="#sims" data-to="sims">Simulations</a>
+      <a href="#reverse" data-to="reverse">Studio</a>
+      <a href="#afterbell" data-to="afterbell">Community</a>
+      <a href="#progress" data-to="progress">Progress</a>
+    </nav>
+    <a class="btn small" href="#start" id="navStart">Start building</a>
+  </div>
+  <div class="steps" id="steps" hidden></div>
+</header>
+
+<main>
+<!-- ========== HOME ========== -->
+<section class="view" id="v-home">
+  <div class="hero night">
+    <canvas id="motes" aria-hidden="true"></canvas>
+    <div class="wrap hero-copy">
+      <h1><span class="w" style="--i:0">Learn physics</span> <span class="w" style="--i:1">by building</span> <em class="w" style="--i:2">real things.<svg viewBox="0 0 200 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 4 Q100 18 197 4" fill="none" stroke="#f0a173" stroke-width="5" stroke-linecap="round"/></svg></em></h1>
+      <div>
+        <p class="lede">UNLOCK is an AI mentor that teaches the science behind whatever you want to make. Middle school students start with easy projects. University students describe any build, and the AI plans every step of what to learn.</p>
+        <div class="cta"><a class="btn lime" href="#start">Start building</a><a class="btn line" href="#film">Watch it work</a></div>
+        <div class="htrack" id="heroTrack" role="group" aria-label="Show an example"><button data-mode="bridge" class="on">Middle school: paper bridge</button><button data-mode="drone">University: a drone, or anything</button></div>
+      </div>
+    </div>
+    <div class="wrap stage" aria-label="A toy car rolls across a paper bridge; the support forces change as it moves">
+      <svg id="heroSvg" viewBox="0 150 1200 290" role="img" aria-label="Paper bridge with live support forces"></svg>
+      <div class="readout" aria-live="off">
+        <div><b id="r1">1.5 N</b><span id="rS1">Left support pushes up</span></div>
+        <div><b id="rW">2.0 N</b><span id="rSW">The toy car's weight</span></div>
+        <div><b id="r2">0.5 N</b><span id="rS2">Right support pushes up</span></div>
+      </div>
+      <p class="eq" id="heq">Moments about the left support: R₂ × 0.40 m = 2.0 N × 0.10 m</p>
+    </div>
+  </div>
+  <svg class="paper-edge" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 56 V30 Q360 0 720 22 T1440 14 V56 Z"/></svg>
+
+  <div class="band" id="tracks">
+    <div class="wrap">
+      <div class="shead" data-rv><h2>One mentor, two kinds of builder</h2><p class="lead">Middle school students start with easy, hands-on projects. University students describe anything they want to build, and the AI plans every step of the learning.</p></div>
+      <div class="trackcards">
+        <a class="tcard" href="#explore" data-rv>
+          <div class="tc-top"><span class="tag">Middle school</span><span class="note">Ages 11 to 14</span></div>
+          <h3>Easy projects, real results</h3>
+          <p class="muted">Short lessons, a quick check that skips what you know, a lab to play with, and something you build with your hands.</p>
+          <svg class="tc-art" viewBox="0 0 320 150" aria-hidden="true"><path d="M20 120h80v24H20zM220 120h80v24H220z" fill="#2f6b54"/><path class="tp-deck" d="M90 120 Q160 136 230 120" stroke="#12291f" stroke-width="5" fill="none"/><g class="tp-car"><rect x="140" y="98" width="44" height="18" rx="6" fill="#d9bf7a"/><circle cx="150" cy="118" r="6" fill="#12291f"/><circle cx="174" cy="118" r="6" fill="#12291f"/></g><circle cx="270" cy="40" r="16" fill="#f0a173" opacity=".9"/></svg>
+          <div class="tc-proj"><span>Paper bridge</span><span>Balloon car</span><span>Buzzer alarm</span><span>Marble run</span><span>Paper glider</span><span>Pinhole camera</span></div>
+          <span class="btn">Explore projects</span>
+        </a>
+        <a class="tcard night" href="#uni" data-rv>
+          <div class="tc-top"><span class="tag">University</span><span class="note">Any build</span></div>
+          <h3>"I want to build…" becomes a plan</h3>
+          <div class="tc-ask"><span class="tc-type" id="tcType">a quadcopter drone</span><span class="cur"></span></div>
+          <ol class="tc-road" id="tcRoad"></ol>
+          <span class="btn lime">Start a build</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="band mat" id="film">
+    <div class="wrap">
+      <div class="shead" data-rv><h2>Watch it work</h2><p class="lead">Real screen recordings of the prototype: a middle school student's paper bridge journey, then a university student's build roadmap.</p></div>
+      <div class="film">
+        <div>
+          <div class="player" id="player">
+            <video id="demoVid" src="media/demo.mp4" poster="media/demo.jpg" playsinline preload="metadata"></video>
+            <div class="cap"><span id="capText"></span></div>
+            <button class="bigplay" id="bigPlay" aria-label="Play the demo video"><span><svg width="30" height="30" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span></button>
+            <div class="ctl"><button class="pp" id="pp" aria-label="Play"><svg width="18" height="18" viewBox="0 0 24 24" id="ppIcon"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button><div class="bar" id="vbar"><i id="vfill"></i></div><span class="vtime" id="vtime">0:00</span></div>
+          </div>
+          <div class="chap" id="chaps"></div>
+        </div>
+        <label class="drop" for="vidFile" id="dropZone">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--fern)" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="5" width="14" height="14" rx="3"/><path d="M17 10l4-2.5v9L17 14"/></svg>
+          <b>Add your team's pitch video</b>
+          <span class="note">Choose an MP4 or WebM to play it here. It stays on this device.</span>
+          <input type="file" id="vidFile" accept="video/mp4,video/webm" hidden>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="band" id="reelBand">
+    <div class="wrap">
+      <div class="shead" data-rv><h2>Every feature, in motion</h2><div class="row" style="justify-content:flex-end;gap:8px"><button class="ib" id="reelPrev" aria-label="Previous clip"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button><button class="ib" id="reelNext" aria-label="Next clip"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></button></div></div>
+    </div>
+    <div class="reel" id="reel" tabindex="0" aria-label="Feature clips">
+      <figure><video src="media/uni.mp4" poster="media/uni.jpg" muted loop playsinline preload="none"></video><figcaption><b>Build anything</b><span>University: a goal becomes a step-by-step roadmap</span></figcaption></figure>
+      <figure><video src="media/pid.mp4" poster="media/pid.jpg" muted loop playsinline preload="none"></video><figcaption><b>PID tuner</b><span>Feel what P, I and D do before you fly</span></figcaption></figure>
+      <figure><video src="media/journey.mp4" poster="media/journey.jpg" muted loop playsinline preload="none"></video><figcaption><b>Goal to path</b><span>Middle school: a quick check skips what you know</span></figcaption></figure>
+      <figure><video src="media/mentor.mp4" poster="media/mentor.jpg" muted loop playsinline preload="none"></video><figcaption><b>A mentor that asks first</b><span>Hints, not answers, and code-marked checks</span></figcaption></figure>
+      <figure><video src="media/lab.mp4" poster="media/lab.jpg" muted loop playsinline preload="none"></video><figcaption><b>Moments lab</b><span>Predict, release, explain</span></figcaption></figure>
+      <figure><video src="media/build.mp4" poster="media/build.jpg" muted loop playsinline preload="none"></video><figcaption><b>Test bench</b><span>Load the bridge until it gives way</span></figcaption></figure>
+      <figure><video src="media/challenge.mp4" poster="media/challenge.jpg" muted loop playsinline preload="none"></video><figcaption><b>Final challenge</b><span>No mentor: prove you can do it alone</span></figcaption></figure>
+      <figure><video src="media/studio.mp4" poster="media/studio.jpg" muted loop playsinline preload="none"></video><figcaption><b>Reverse Engineering Studio</b><span>Take a real object apart, part by part</span></figcaption></figure>
+    </div>
+  </div>
+
+  <div class="band mat">
+    <div class="wrap">
+      <div class="shead" data-rv><h2>Six steps from curious to capable</h2><p class="lead">Every journey ends with something you can explain, show and build on your own.</p></div>
+      <ol class="route" data-rv>
+        <li style="--n:0"><h3>Discover</h3><p>Start from a goal or a question</p></li>
+        <li style="--n:1"><h3>Learn</h3><p>A path built on what you already know</p></li>
+        <li style="--n:2"><h3>Experiment</h3><p>Predict, change, observe</p></li>
+        <li style="--n:3"><h3>Apply</h3><p>See it in real objects</p></li>
+        <li style="--n:4"><h3>Create</h3><p>Plan and build a project</p></li>
+        <li style="--n:5"><h3>Reflect</h3><p>Prove it without help</p></li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap grid2" style="align-items:center">
+      <div class="stack">
+        <h2>A mentor that won't just give you the answer</h2>
+        <p class="lead">General chatbots hand over solutions. UNLOCK's mentor starts with a hint and only gives more help when you've had a real go, then checks you can do the next one alone.</p>
+        <a class="btn ghost" href="#learn">Try the mentor</a>
+      </div>
+      <div class="ladder" data-rv aria-label="Five levels of help, from a hint up to a full explanation">
+        <div class="rung" style="--i:0"><b>1</b><div><h3>Hint</h3><span>A guiding question</span></div></div>
+        <div class="rung" style="--i:1"><b>2</b><div><h3>Direction</h3><span>An approach, without solving it</span></div></div>
+        <div class="rung" style="--i:2"><b>3</b><div><h3>Concept</h3><span>The principle, and your mix-up fixed</span></div></div>
+        <div class="rung" style="--i:3"><b>4</b><div><h3>Example</h3><span>A similar worked example or simulation</span></div></div>
+        <div class="rung" style="--i:4"><b>5</b><div><h3>Full explanation</h3><span>Then a new question to solve alone</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band mat">
+    <div class="wrap grid2" style="grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);align-items:center">
+      <div class="stack">
+        <h2>Take real things apart, safely, on screen</h2>
+        <p class="lead">Snap a photo of an everyday object and the Studio maps its parts, animates how it comes apart and links each part to the physics inside.</p>
+        <div class="row"><a class="btn" href="#reverse">Open the Studio</a><span class="tag sun">Beta concept</span></div>
+      </div>
+      <div class="teaser night">
+        <svg viewBox="0 0 600 220" aria-label="Exploded view of a retractable pen"><g transform="translate(0 10)" id="miniPen"></g></svg>
+        <div class="scanline" aria-hidden="true"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band">
+    <div class="wrap">
+      <div class="shead" data-rv><h2>Built to be used in school</h2><p class="lead">Designed around the AIMS rule that technology must be used responsibly with school data.</p></div>
+      <div class="trust" data-rv>
+        <div><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><div><h3>Minimal data</h3><p class="muted">Students sign in with a nickname. Names, emails and school details are never sent to the AI.</p></div></div>
+        <div><svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg><div><h3>Safe builds</h3><p class="muted">Low-risk materials only. Heat, sharp tools, mains power or chemicals always mean: with a teacher.</p></div></div>
+        <div><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="18" cy="16" r="3"/></svg><div><h3>Teacher-reviewed content</h3><p class="muted">The mentor teaches from topics a physics teacher has checked, and says when it isn't sure.</p></div></div>
+        <div><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><div><h3>Honest progress</h3><p class="muted">A topic only counts as learned after you pass a check, and the final challenge has no AI help at all.</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="band mat">
+    <div class="wrap grid2" style="grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);align-items:center">
+      <div class="stack">
+        <h2>Teachers see who can apply it, not just who logged in</h2>
+        <p class="lead">A class view shows topics passed, how much help each student needed and who finished the unassisted challenge.</p>
+        <p class="note">We're looking for pilot schools for the AIMS Entrepreneurship Challenge. Ask your AIMS coordinator to connect with team UNLOCK.</p>
+      </div>
+      <div class="card pad">
+        <div class="row" style="justify-content:space-between;margin-bottom:6px"><h3>Year 10 Physics: forces</h3><span class="tag">6 students</span></div>
+        <div class="scroll"><table class="cls"><thead><tr><th>Student</th><th>Topics passed</th><th>Help needed</th><th>Challenge</th></tr></thead><tbody id="clsBody"></tbody></table></div>
+        <p class="sample">Sample class with made-up nicknames.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="band closing">
+    <div class="wrap" style="max-width:820px">
+      <h2>Pick a goal. <em>We'll take it from there.</em></h2>
+      <p class="lead">The paper bridge journey takes about two weeks of short sessions.</p>
+      <a class="btn lime" href="#goal">Start a journey</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ========== GOAL ========== -->
+<section class="view band" id="v-goal" hidden>
+  <div class="app goalbox">
+    <div class="apphead"><div><h1>What do you want to build or understand?</h1><p class="lead" style="margin-top:10px">Describe it in your own words. UNLOCK finds the physics you'll need.</p></div></div>
+    <form id="goalForm" class="card pad stack">
+      <label class="f" for="goalIn">Your goal</label>
+      <textarea id="goalIn" placeholder="e.g. I want to build a paper bridge that can hold my textbook"></textarea>
+      <div class="row" id="goalChips"></div>
+      <div class="row" style="justify-content:space-between"><span class="note">Don't include your name or school.</span><button class="btn" type="submit">Find my journey</button></div>
+    </form>
+    <div class="chat" id="goalChat" style="margin-top:22px"></div>
+  </div>
+</section>
+
+<!-- ========== DIAGNOSTIC ========== -->
+<section class="view band" id="v-diagnostic" hidden>
+  <div class="app qcard">
+    <div class="apphead"><div><h1>Quick check</h1><p class="lead" style="margin-top:10px">Six questions, about two minutes. "Not sure" is a fine answer: it just means we'll teach it.</p></div></div>
+    <div class="card pad" id="diagCard"></div>
+  </div>
+</section>
+
+<!-- ========== PATH ========== -->
+<section class="view band" id="v-path" hidden>
+  <div class="app">
+    <div class="apphead"><div><h1>Your path to the paper bridge</h1><p class="lead" style="margin-top:10px" id="pathLead"></p></div>
+      <div class="cmp" role="group" aria-label="Compare paths"><button class="chip on" data-cmp="mine">My path</button><button class="chip" data-cmp="beginner">A beginner's path</button></div></div>
+    <div class="pathwrap">
+      <div id="pathList"></div>
+      <aside class="card pad stack" style="position:sticky;top:96px">
+        <h3>Why this order?</h3>
+        <p class="muted small">Topics are ordered by what each one needs first. Anything you showed you already know is skipped; you can still open it.</p>
+        <div class="stats"><div class="stat"><b id="pathCount">0</b><span>topics to learn</span></div><div class="stat"><b id="pathMins">0</b><span>minutes, about</span></div></div>
+        <a class="btn" href="#learn" id="pathGo">Start learning</a>
+        <button class="btn ghost small" id="redoDiag">Retake the quick check</button>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ========== LEARN ========== -->
+<section class="view band" id="v-learn" hidden>
+  <div class="app">
+    <div class="tabs" id="topicTabs" role="tablist"></div>
+    <div class="learn">
+      <article class="card pad stack" id="lesson"></article>
+      <aside class="card mentor night" aria-label="AI mentor">
+        <div class="mhead">
+          <div class="avatar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 3a7 7 0 0 1 7 7c0 3-2 5-3 6v3H8v-3c-1-1-3-3-3-6a7 7 0 0 1 7-7z"/><path d="M10 21h4"/></svg></div>
+          <div><b>Mentor</b><div class="lvlname" id="lvlName">Help level 1: Hint</div></div>
+          <div class="levels" id="lvlBars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="mbody" id="mBody" aria-live="polite"></div>
+        <div class="mfoot">
+          <div class="quick" id="quick"></div>
+          <form id="mForm"><input type="text" id="mIn" placeholder="Type your answer or question" autocomplete="off"><button class="btn" type="submit" aria-label="Send">Send</button></form>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ========== LAB ========== -->
+<section class="view band" id="v-lab" hidden>
+  <div class="app">
+    <div class="apphead"><div><h1>Moments lab</h1><p class="lead" style="margin-top:10px">Predict what the beam will do, release it, then explain what happened.</p></div>
+      <div class="row" id="presets"></div></div>
+    <div class="labgrid">
+      <div class="stack">
+        <div class="labfig mat"><div class="fig" id="labFig"><svg id="labSvg" aria-label="Beam balanced on a pivot with two loads"></svg></div></div>
+        <div class="card pad stack">
+          <div id="labGoal" class="box real" hidden></div>
+          <div class="row" style="justify-content:space-between"><b>Your prediction</b><span class="note">Drag the loads along the beam, or use the sliders.</span></div>
+          <div class="pred" id="pred"><button class="chip" data-p="left">Tips left</button><button class="chip" data-p="bal">Balances</button><button class="chip" data-p="right">Tips right</button><button class="btn small" id="release" disabled>Release</button></div>
+          <div id="verdict" class="verdict" hidden></div>
+        </div>
+      </div>
+      <aside class="card pad ctrl">
+        <h3>Load A (left)</h3>
+        <div class="sl"><div class="top"><label for="fa">Force</label><output id="faO"></output></div><input type="range" id="fa" min="1" max="10" step="1"></div>
+        <div class="sl"><div class="top"><label for="da">Distance from pivot</label><output id="daO"></output></div><input type="range" id="da" min="0.05" max="0.5" step="0.05"></div>
+        <h3>Load B (right)</h3>
+        <div class="sl"><div class="top"><label for="fb">Force</label><output id="fbO"></output></div><input type="range" id="fb" min="1" max="10" step="1"></div>
+        <div class="sl"><div class="top"><label for="db">Distance from pivot</label><output id="dbO"></output></div><input type="range" id="db" min="0.05" max="0.5" step="0.05"></div>
+        <div class="mom" id="mom"></div>
+        <details class="note"><summary>Model assumptions</summary><p style="margin-top:6px">Rigid beam with no weight of its own, pivot at the centre, loads act straight down. Real beams bend and have weight, so results differ slightly.</p></details>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ========== BUILD ========== -->
+<section class="view band" id="v-build" hidden>
+  <div class="app">
+    <div class="apphead"><div><h1>Build: a paper bridge</h1><p class="lead" style="margin-top:10px">One A4 sheet, a 20 cm gap between two book stacks. How much can your design hold?</p></div><span class="tag sun">Project</span></div>
+    <div class="buildgrid">
+      <div class="stack">
+        <div class="card pad stack"><h3>Choose a deck design</h3><div class="designs" id="designs"></div></div>
+        <div class="card pad stack"><h3>You'll need</h3><ul class="checks" id="mats"></ul></div>
+        <div class="card pad stack"><h3>Safety</h3><p class="small muted">Use scissors carefully and only for cutting paper. Stack test masses slowly and keep fingers clear of falling weights. No hot glue or craft knives without a teacher.</p></div>
+      </div>
+      <div class="stack">
+        <div class="card bench"><div class="fig mat" id="benchFig" style="border-radius:var(--r) var(--r) 0 0"><svg id="benchSvg" aria-label="Test bench with paper bridge"></svg></div>
+          <div class="pad stack">
+            <div class="row" style="justify-content:space-between"><div><div class="status" id="bStatus">Holding</div><div class="note" id="bNote"></div></div>
+              <div class="row"><button class="btn small ghost" id="bRemove">Remove 50 g</button><button class="btn small" id="bAdd">Add 50 g</button><button class="btn small ghost" id="bReset">Reset</button></div></div>
+            <div class="stats"><div class="stat"><b id="bLoad">0 g</b><span>load on the deck</span></div><div class="stat"><b id="bN">0.00 N</b><span>weight it holds</span></div><div class="stat"><b id="bSag">0 mm</b><span>sag at the middle</span></div></div>
+            <p class="note">Simulated estimates for one sheet of 80 gsm paper. Real paper, folds and tape vary, so test your own.</p>
+          </div></div>
+        <div class="card pad stack"><h3>Steps</h3><ul class="checks" id="bsteps"></ul></div>
+        <div class="card pad stack"><h3>Test log</h3><p class="small muted">Record what your real bridges held. Weight in newtons is worked out for you.</p>
+          <div class="scroll"><table class="log"><thead><tr><th>Design</th><th style="text-align:right">Max load</th><th style="text-align:right">Weight</th><th>What happened</th><th></th></tr></thead><tbody id="logBody"></tbody></table></div>
+          <form class="logform" id="logForm"><select id="lgD" aria-label="Design"></select><input type="number" id="lgM" min="0" step="10" placeholder="grams" aria-label="Max load in grams"><input type="text" id="lgN" placeholder="e.g. buckled at the middle fold" aria-label="What happened"><button class="btn small" type="submit">Add</button></form>
+        </div>
+        <div class="grid2">
+          <div class="card pad stack"><h3>Reflect</h3><label class="f" for="refl">Which fold made the biggest difference, and why?</label><textarea id="refl" rows="4" placeholder="Use the words stiffness, moment or support force"></textarea></div>
+          <div class="card pad stack"><h3>Photo of your bridge</h3><label class="photo" for="photoIn" id="photoBox"><span class="note">Add a photo of the bridge (no people in it). It stays on this device.</span></label><input type="file" id="photoIn" accept="image/*" hidden></div>
+        </div>
+        <div style="text-align:right"><a class="btn" href="#challenge">I'm ready for the challenge</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CHALLENGE ========== -->
+<section class="view band" id="v-challenge" hidden>
+  <div class="app" style="max-width:900px">
+    <div class="apphead"><div><h1>Unassisted challenge</h1><p class="lead" style="margin-top:10px">A new problem, no mentor. This is how you show what you can do on your own.</p></div></div>
+    <div class="lockbar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>The mentor is switched off for this challenge.</div>
+    <div class="card pad stack">
+      <p>A paper bridge deck is <b>0.40 m</b> long and rests on a support at each end. A <b>2.0 N</b> toy car stops <b>0.10 m</b> from the left support. Ignore the weight of the deck.</p>
+      <div class="mat" style="border-radius:14px;border:1px solid var(--line)"><svg viewBox="0 0 800 250" style="width:100%;display:block" aria-label="Bridge deck with a toy car 0.10 m from the left support">
+        <path d="M100 150 L80 200 H120 Z M700 150 L680 200 H720 Z" fill="var(--leaf)"/><rect x="90" y="140" width="620" height="12" rx="4" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/>
+        <g transform="translate(250 0)"><rect x="-38" y="104" width="76" height="28" rx="9" fill="var(--sun)"/><circle cx="-20" cy="134" r="8" fill="var(--ink)"/><circle cx="20" cy="134" r="8" fill="var(--ink)"/><path d="M0 160 V222" stroke="var(--coral)" stroke-width="5"/><path d="M-9 210 L0 228 L9 210 Z" fill="var(--coral)"/><text x="16" y="215" font-size="24" fill="var(--ink)" font-family="Figtree" font-weight="600">2.0 N</text></g>
+        <path d="M100 80 V92 M100 86 H250 M250 80 V92" stroke="var(--ink)" stroke-width="2" fill="none"/><text x="175" y="72" text-anchor="middle" font-size="22" fill="var(--ink)" font-family="Figtree">0.10 m</text>
+        <path d="M100 236 H700 M100 230 V242 M700 230 V242" stroke="var(--muted)" stroke-width="2" fill="none"/><text x="400" y="230" text-anchor="middle" font-size="22" fill="var(--muted)" font-family="Figtree">0.40 m</text>
+        <text x="40" y="190" font-size="22" fill="var(--deep)" font-family="Figtree" font-weight="600">R₁</text><text x="735" y="190" font-size="22" fill="var(--deep)" font-family="Figtree" font-weight="600">R₂ = ?</text></svg></div>
+      <div class="checkq">
+        <label class="f" for="chIn">What upward force does the right support provide?</label>
+        <div class="ans"><input type="number" id="chIn" step="0.01" placeholder="Your answer"><span class="u">N</span><span></span></div>
+        <label class="f" for="chEx" style="margin-top:14px">Explain how you worked it out</label>
+        <textarea id="chEx" rows="4" placeholder="Which point did you take moments about, and why?"></textarea>
+        <div class="row" style="margin-top:12px"><button class="btn" id="chGo">Submit</button><span class="note">Your number is checked by code. Your explanation gets AI feedback against a teacher's rubric.</span></div>
+      </div>
+      <div id="chOut" hidden></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PROGRESS ========== -->
+<section class="view band" id="v-progress" hidden>
+  <div class="app">
+    <div class="apphead"><div><h1 id="pgTitle">Your progress</h1><p class="lead" style="margin-top:10px" id="pgGoal"></p></div>
+      <div class="row"><button class="btn ghost small" id="copySum">Copy summary</button><button class="btn ghost small" id="resetAll">Start over</button></div></div>
+    <div class="pgrid">
+      <div class="card pad stack" style="text-align:center"><svg class="ring" id="ring" viewBox="0 0 180 180"></svg><h3 id="ringTxt"></h3><p class="muted small">Topics count only after a passed check.</p></div>
+      <div class="stack">
+        <div class="stats" id="pgStats"></div>
+        <div class="card pad"><h3 style="margin-bottom:6px">Topics and help used</h3><div id="pgRows"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== STUDIO ========== -->
+<section class="view band" id="v-studio" hidden>
+  <div class="app">
+    <div class="apphead"><div><h1>Reverse Engineering Studio</h1><p class="lead" style="margin-top:10px">See how everyday objects come apart, and the physics that makes each part work.</p></div><span class="tag sun">Beta concept</span></div>
+    <div class="studio">
+      <div class="stack">
+        <div class="card pad stack">
+          <h3>1. Choose an object</h3>
+          <label class="photo" for="objIn" id="objBox"><span class="note">Upload a photo of a small object</span></label><input type="file" id="objIn" accept="image/*" hidden>
+          <button class="btn" id="usePen">Analyse the sample: retractable pen</button>
+          <p class="note">In this prototype, analysis is shown for the sample pen. Supported first: pens and simple click mechanisms.</p>
+        </div>
+        <div class="card pad stack" id="anaCard" hidden><h3>2. What the AI found</h3><div class="log2" id="anaLog"></div></div>
+        <div class="card pad stack" id="partCard" hidden><h3>Parts</h3><div class="row note" style="gap:8px"><span class="tag">observed</span>seen in the photo <span class="tag sun">documented</span>from a source <span class="tag coral">inferred</span>a best guess</div><div class="parts" id="partList"></div></div>
+      </div>
+      <div class="stack">
+        <div class="card"><div class="fig night" id="penFig" style="min-height:360px;border-radius:var(--r) var(--r) 0 0"><svg id="penSvg" viewBox="0 0 900 360" preserveAspectRatio="xMidYMid meet" aria-label="Retractable pen, exploded view"></svg><div class="scan" id="scanBar" hidden></div></div>
+          <div class="pad stack">
+            <div class="stepcap" id="stepCap">Upload a photo or try the sample pen.</div>
+            <div class="timeline"><button class="ib" id="tPrev" aria-label="Previous step"><svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM9.5 12L18 18V6z"/></svg></button><button class="ib" id="tPlay" aria-label="Play"><svg viewBox="0 0 24 24" id="tIcon"><path d="M8 5v14l11-7z"/></svg></button><button class="ib" id="tNext" aria-label="Next step"><svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6zM16 6h2v12h-2z"/></svg></button><input type="range" id="tScrub" min="0" max="4" step="0.01" value="0" aria-label="Disassembly progress"></div>
+          </div></div>
+        <div class="card pad stack" id="partInfo"><h3>Click a part to learn about it</h3><p class="muted small">Each part links to a topic in your journey.</p></div>
+        <div class="box warn"><h4>Safety check</h4><p class="small">No hazards found for the sample pen. The Studio flags batteries, mains power, strong springs, sharp edges and glued joints as "teacher only" or "do not take apart".</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== START: pick a track ========== -->
+<section class="view band" id="v-start" hidden>
+  <div class="app">
+    <div class="apphead"><div><h1>Who's building today?</h1><p class="lead" style="margin-top:10px">Pick your track. You can switch at any time.</p></div></div>
+    <div class="trackpick">
+      <a class="tp middle" href="#explore" data-track="middle">
+        <svg viewBox="0 0 320 150" aria-hidden="true"><path d="M20 120h80v24H20zM220 120h80v24H220z" fill="#2f6b54"/><path class="tp-deck" d="M90 120 Q160 136 230 120" stroke="#12291f" stroke-width="5" fill="none"/><g class="tp-car"><rect x="140" y="98" width="44" height="18" rx="6" fill="#d9bf7a"/><circle cx="150" cy="118" r="6" fill="#12291f"/><circle cx="174" cy="118" r="6" fill="#12291f"/></g><circle cx="270" cy="40" r="16" fill="#f0a173" opacity=".9"/></svg>
+        <span class="tp-age">Middle school, ages 11 to 14</span>
+        <h2>Easy, hands-on projects</h2>
+        <p>Paper bridges, balloon cars, buzzer alarms and more. Short lessons, a friendly mentor and a real thing to build at the end.</p>
+        <span class="btn">Explore projects</span>
+      </a>
+      <a class="tp uni night" href="#uni" data-track="university">
+        <svg viewBox="0 0 320 150" aria-hidden="true"><g class="tp-drone"><path d="M70 70h180" stroke="#5d8a73" stroke-width="8" stroke-linecap="round"/><rect x="125" y="58" width="70" height="26" rx="9" fill="#2f6b54" stroke="#e4eeb2" stroke-opacity=".5"/><ellipse class="tp-prop" cx="70" cy="56" rx="40" ry="3" fill="#e4eeb2"/><ellipse class="tp-prop" cx="250" cy="56" rx="40" ry="3" fill="#e4eeb2"/><rect x="62" y="58" width="16" height="12" rx="3" fill="#d9bf7a"/><rect x="242" y="58" width="16" height="12" rx="3" fill="#d9bf7a"/></g><ellipse cx="160" cy="138" rx="70" ry="6" fill="#e4eeb2" opacity=".12"/></svg>
+        <span class="tp-age">University</span>
+        <h2>Build anything. The AI plans every step.</h2>
+        <p>Drones, robot arms, rockets, smart gadgets: describe it and get a step-by-step roadmap of exactly what to learn, with checks, simulators and a parts list.</p>
+        <span class="btn lime">Start a build</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== MIDDLE SCHOOL: projects ========== -->
+<section class="view band" id="v-explore" hidden>
+  <div class="app">
+    <div class="apphead"><div><span class="tag">Middle school</span><h1 style="margin-top:12px">Pick a project to build</h1><p class="lead" style="margin-top:10px">Each project comes with its own learning path: short lessons in the order you need them, then a build and a challenge.</p></div>
+      <a class="btn ghost small" href="#uni">I'm at university</a></div>
+    <div class="projgrid" id="projGrid"></div>
+  </div>
+</section>
+
+<!-- ========== UNIVERSITY: build anything ========== -->
+<section class="view band" id="v-uni" hidden>
+  <div class="app">
+    <div id="dSetupCard">
+      <div class="unihero night">
+        <span class="tag">University</span>
+        <h1>What do you want to build?</h1>
+        <p class="lead">Describe anything. The AI mentor turns it into a step-by-step roadmap: what to learn, in what order, how to check you've got it, and what to buy.</p>
+        <form id="dSetup" class="stack">
+          <label class="f sr" for="dGoal">Your build</label>
+          <textarea id="dGoal" rows="2" placeholder="e.g. A quadcopter drone that I can fly and film with"></textarea>
+          <div><span class="note">Examples other students asked for</span><div class="row" id="dEx" style="gap:8px;margin-top:8px"></div></div>
+          <div class="grid2" style="gap:18px">
+            <div><span class="f">What do you already know?</span><div class="row" id="dExp" style="gap:8px"></div></div>
+            <div><label class="f" for="dWeeks">How long do you have?</label><select id="dWeeks"><option value="4">4 weeks</option><option value="8" selected>8 weeks</option><option value="12">12 weeks</option><option value="16">A semester (16 weeks)</option></select></div>
+          </div>
+          <div class="row" style="justify-content:space-between"><span class="note">Don't include personal details. Builds with mains power, heat or chemicals always need a supervisor.</span><button class="btn lime" type="submit">Make my roadmap</button></div>
+        </form>
+      </div>
+    </div>
+    <div class="log2 buildlog" id="dBuild" hidden></div>
+    <div id="dMain" hidden>
+      <div class="apphead"><div><span class="tag">Your roadmap</span><h1 id="dName" style="margin-top:12px"></h1><p class="lead" id="dGoalTxt" style="margin-top:8px"></p></div>
+        <div class="row"><a class="btn ghost small" href="#uni-build">Parts and build guide</a><a class="btn ghost small" href="#uni-lab">Engineering lab</a><button class="btn ghost small" id="dReset">Start a new build</button></div></div>
+      <div class="dsum" id="dSum"></div>
+      <div class="prog" id="dBar"><i></i></div>
+      <div class="dgrid">
+        <div class="dmap" id="dMap"></div>
+        <aside class="dside">
+          <div class="card pad stack" id="dPane"></div>
+          <div class="card mentor night dmentor" aria-label="AI mentor">
+            <div class="mhead"><div class="avatar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 3a7 7 0 0 1 7 7c0 3-2 5-3 6v3H8v-3c-1-1-3-3-3-6a7 7 0 0 1 7-7z"/><path d="M10 21h4"/></svg></div><div><b>Build mentor</b><div class="lvlname">Plans your next step</div></div></div>
+            <div class="mbody" id="dChat" aria-live="polite"></div>
+            <div class="mfoot"><div class="quick" id="dQuick"></div><form id="dForm"><input type="text" id="dIn" placeholder="Ask about any step" autocomplete="off" aria-label="Ask the mentor"><button class="btn" type="submit">Send</button></form></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== UNIVERSITY: engineering lab ========== -->
+<section class="view band" id="v-uni-lab" hidden>
+  <div class="app">
+    <div class="apphead"><div><span class="tag">University</span><h1 style="margin-top:12px">Engineering lab</h1><p class="lead" style="margin-top:10px">Try the maths before you buy parts or risk a crash.</p></div>
+      <div class="cmp" id="labTabs" role="group" aria-label="Choose a tool"><button class="chip on" data-tab="thrust">Thrust and flight time</button><button class="chip" data-tab="pid">PID tuner</button></div></div>
+    <div id="tabThrust" class="labgrid">
+      <div class="stack">
+        <div class="card qfig night"><div class="qwrap"><svg id="cDrone" viewBox="0 0 400 200" aria-label="Drone lifting off when thrust beats weight"><ellipse cx="200" cy="186" rx="110" ry="8" fill="#e4eeb2" opacity=".1"/><g class="qbody"><path d="M70 100h260" stroke="#5d8a73" stroke-width="8" stroke-linecap="round"/><rect x="160" y="86" width="80" height="28" rx="9" fill="#2f6b54" stroke="#e4eeb2" stroke-opacity=".5"/><ellipse class="tp-prop" cx="70" cy="84" rx="46" ry="3" fill="#e4eeb2"/><ellipse class="tp-prop" cx="330" cy="84" rx="46" ry="3" fill="#e4eeb2"/><rect x="61" y="88" width="18" height="12" rx="3" fill="#d9bf7a"/><rect x="321" y="88" width="18" height="12" rx="3" fill="#d9bf7a"/><path d="M120 106 L106 150 M280 106 L294 150" stroke="#5d8a73" stroke-width="4" stroke-linecap="round"/></g></svg></div></div>
+        <div class="card pad stack" id="cOut"></div>
+      </div>
+      <aside class="card pad ctrl">
+        <div class="row" id="cPresets" style="gap:6px"><button class="chip" data-p="race">Racing quad</button><button class="chip" data-p="cam">Camera quad</button><button class="chip" data-p="heavy">Too heavy</button></div>
+        <div id="cSliders" class="ctrl"></div>
+        <details class="note"><summary>Model assumptions</summary><p style="margin-top:6px">Thrust grows with the square of throttle, and current with thrust to the power 1.5. Uses 80% of the battery. Real results vary with props, air and flying style.</p></details>
+      </aside>
+    </div>
+    <div id="tabPid" class="labgrid" hidden>
+      <div class="stack">
+        <div class="card pad stack">
+          <div class="row" style="justify-content:space-between"><h3>Roll angle: target 30°, then a gust at 2.2 s</h3><div class="pquad"><svg viewBox="-60 -30 120 60" aria-hidden="true"><g id="pQuad"><path d="M-50 0h100" stroke="#2f6b54" stroke-width="6" stroke-linecap="round"/><rect x="-16" y="-9" width="32" height="18" rx="5" fill="#1d4a3a"/><ellipse cx="-50" cy="-8" rx="18" ry="2" fill="#a8822c"/><ellipse cx="50" cy="-8" rx="18" ry="2" fill="#a8822c"/></g></svg><b id="pAng">0°</b></div></div>
+          <div class="fig" id="pFig" style="min-height:320px"><svg id="pSvg" aria-label="Simulated roll angle over four seconds"></svg></div>
+        </div>
+        <div class="card pad stack" id="pOut"></div>
+      </div>
+      <aside class="card pad ctrl">
+        <div class="row" id="pPresets" style="gap:6px"><button class="chip" data-p="low">P too low</button><button class="chip" data-p="osc">Oscillating</button><button class="chip" data-p="good">Well tuned</button></div>
+        <div id="pSliders" class="ctrl"></div>
+        <div class="box"><h4>What each term does</h4><p class="small"><b>P</b> pushes towards the target, harder the further away. <b>I</b> builds up over time to remove a steady lean. <b>D</b> resists fast changes, calming wobbles.</p></div>
+        <details class="note"><summary>Model assumptions</summary><p style="margin-top:6px">One axis, a rigid body with some air damping and a 35 ms motor delay. Real drones and robots add noise and vibration.</p></details>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ========== UNIVERSITY: build guide ========== -->
+<section class="view band" id="v-uni-build" hidden>
+  <div class="app">
+    <div id="bNone" class="card pad stack" hidden><h2>No build yet</h2><p class="muted">Tell the mentor what you want to build first, and your parts list and build steps appear here.</p><a class="btn" href="#uni">Start a build</a></div>
+    <div id="bHas">
+      <div class="apphead"><div><span class="tag">University</span><h1 id="bTitle" style="margin-top:12px">Build guide</h1><p class="lead" style="margin-top:10px" id="bProg"></p></div><a class="btn ghost small" href="#uni">Back to my roadmap</a></div>
+      <div class="buildgrid">
+        <div class="stack">
+          <div class="card pad stack"><h3>Parts list</h3><div class="scroll"><table class="cls bom"><thead><tr><th>Part</th><th>What to look for</th><th>Learn it in</th></tr></thead><tbody id="bom"></tbody></table></div><p class="note">Match the specs, then compare prices with your supervisor.</p></div>
+          <div class="box warn"><h4>Safety</h4><p class="small">Batteries, soldering, spinning parts, heat and mains power are real hazards. Work with a supervisor, use a fuse for every first power-up, and stop at once if anything gets hot or smells.</p></div>
+        </div>
+        <div class="stack">
+          <div class="card pad stack"><h3>Build steps</h3><ol class="bsteps" id="dsteps"></ol></div>
+          <div class="card pad stack"><h3>Before every test</h3><ul class="checks" id="prefl"></ul></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer band">
+  <div class="wrap cols">
+    <div class="stack"><div class="logo">UNLOCK</div><p style="max-width:44ch">An AI mentor that turns science into things students can build, from middle school to university. An AIMS Entrepreneurship Challenge project.</p><p class="small" style="opacity:.75">Prototype. Opened in Claude, the mentor, roadmaps and Studio use live Claude on your own account; elsewhere a built-in offline engine answers and says so. Community members, rooms and some figures are sample data. Sign-in stays on this device.</p></div>
+    <div class="stack small"><b>Explore</b><a href="#goal">Start a journey</a><a href="#explore">Middle school projects</a><a href="#uni">Build anything</a><a href="#sims">Simulation lab</a><a href="#uni-lab">Engineering lab</a><a href="#reverse">Reverse Engineering Studio</a><a href="#studio">Pen design demo</a><a href="#afterbell">AfterBell community</a><a href="#join">Sign in</a></div>
+    <div class="stack small"><b>Contact</b><p>Team UNLOCK, through your school's AIMS Entrepreneurship Challenge coordinator.</p></div>
+  </div>
+</footer>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const sleep=ms=>new Promise(r=>setTimeout(r,RM?0:ms));
+const css=v=>getComputedStyle(document.body).getPropertyValue(v).trim();
+const fmt=(n,d=2)=>Number(n).toFixed(d);
+
+/* ---------- content ---------- */
+const TOPICS=[
+{id:'forces',title:'Resultant force',mins:10,needs:[],why:'Every bridge problem starts with balanced forces.',
+ obj:'Combine forces acting along one line into a single resultant force.',
+ explain:'Forces are pushes or pulls, measured in newtons (N). When forces act along the same line, add the ones pointing the same way and subtract the ones pointing the opposite way. What is left is the resultant force. If it is zero, the forces are balanced: the object stays still or keeps moving at a steady speed.',
+ formula:'resultant = forces one way − forces the other way',
+ example:'A box has 12 N pulling right and 5 N pulling left. Resultant = 12 N − 5 N = 7 N to the right.',
+ mix:'Adding every force together, even when they point in opposite directions.',
+ real:'Your bridge stays still because the supports push up exactly as hard as the load pushes down: the resultant is zero.',
+ q:'In a tug-of-war, Team A pulls left with 340 N and Team B pulls right with 310 N. What is the size of the resultant force?',a:30,unit:'N',tol:0.5,
+ mis:[{v:650,r:'It looks like you added both pulls. They point in opposite directions, so do they help each other or fight each other?'}],
+ opener:'Let\'s start with forces along one line. Look at the tug-of-war in the check question. Before any maths: which team is winning, and roughly by how much?',
+ hints:['Picture the rope. Which way will it move, and how much stronger is the winning side?','Decide which way each force points first. Forces in opposite directions work against each other.','The resultant is the single force that has the same effect as all of them together. Opposite forces are subtracted: the bigger one wins by the difference.','A worked example: 12 N right and 5 N left gives 12 − 5 = 7 N to the right. Use the same idea for the two teams.','Full working: 340 N left and 310 N right. Resultant = 340 − 310 = 30 N, towards Team A. Now one for you alone: a lift has 25 N up and 40 N down. What is the resultant, and which way?'],
+ transfer:'Try this one alone: a lift has 25 N up and 40 N down on it. What is the resultant, and which way does it point?'},
+{id:'weight',title:'Mass and weight',mins:10,needs:['forces'],why:'You\'ll add masses in grams; the bridge feels their weight in newtons.',
+ obj:'Tell mass and weight apart, and calculate weight with W = mg.',
+ explain:'Mass is how much matter something has, measured in kilograms (kg). Weight is the force of gravity on that mass, measured in newtons (N). On Earth each kilogram is pulled down with about 9.8 N, so weight = mass × gravitational field strength, with g = 9.8 N/kg.',
+ formula:'W = m × g',
+ example:'A 0.25 kg bag of coins: W = 0.25 kg × 9.8 N/kg = 2.45 N.',
+ mix:'Giving weight in kilograms. Kilograms measure mass; weight is a force, so it is in newtons.',
+ real:'When you test your bridge you add masses in grams. Convert to kilograms, then multiply by 9.8 to find the force the deck is holding.',
+ q:'Your physics textbook has a mass of 0.80 kg. What is its weight? Use g = 9.8 N/kg.',a:7.84,unit:'N',tol:0.05,
+ mis:[{v:0.8,r:'0.8 is the mass in kilograms. Weight is a force. What do you need to multiply the mass by to get newtons?'},{v:0.0816,r:'It looks like you divided by g. Should a heavier book have a bigger or a smaller weight?'},{v:8,r:'Close: that\'s using g = 10. Your question says g = 9.8 N/kg, so try again with that.'}],
+ opener:'Quick one to start: if you took your textbook to the Moon, would its mass change, its weight change, or both?',
+ hints:['Mass is the amount of stuff. Weight is how hard gravity pulls on it. Which one would a force meter measure?','You know the mass and you know g. Which formula links mass, g and weight?','Weight is a force, so it is in newtons. Every kilogram on Earth is pulled with 9.8 N, so you multiply the mass by 9.8.','Example: 0.25 kg × 9.8 N/kg = 2.45 N. Do the same with 0.80 kg.','Full working: W = m × g = 0.80 kg × 9.8 N/kg = 7.84 N. Now alone: what is the weight of a 50 g stack of coins? Watch the units.'],
+ transfer:'One for you alone: what is the weight of a 50 g stack of coins? Careful with the grams.'},
+{id:'moments',title:'Moments',mins:15,needs:['forces'],why:'Loads turn about the supports. Moments measure that turning.',lab:1,
+ obj:'Calculate the turning effect of a force about a pivot.',
+ explain:'A moment is the turning effect of a force. It depends on how big the force is and how far from the pivot it acts. A bigger force, or the same force further away, turns things more. Use the perpendicular distance from the pivot to the line of the force, in metres, and the moment comes out in newton metres (N m).',
+ formula:'moment = force × perpendicular distance from the pivot',
+ example:'A 20 N push on a spanner, 0.25 m from the bolt: moment = 20 N × 0.25 m = 5 N m.',
+ mix:'Adding force and distance instead of multiplying, or using centimetres where metres are needed.',
+ real:'A toy car near the middle of your bridge makes bigger moments about the supports than one parked near an end.',
+ q:'You push a door with 15 N, 0.60 m from the hinge, at right angles to the door. What is the moment?',a:9,unit:'N m',tol:0.05,
+ mis:[{v:15.6,r:'It looks like you added 15 and 0.6. If you push twice as far from the hinge, does the door get easier or harder to turn? What does that tell you about the operation?'},{v:900,r:'Check the distance units: 0.60 m, not 60 cm. Moments in N m need metres.'},{v:25,r:'Did you divide? Pushing further from the hinge makes turning easier, so the moment should grow with distance.'}],
+ opener:'Think about a door. Why is the handle on the side far from the hinges, not next to them?',
+ hints:['Try it in your head: push a door right next to the hinge, then at the handle. Which needs less force?','A moment depends on two things: the force and the distance from the pivot. How might you combine them?','A moment grows with both force and distance, so you multiply them: moment = force × distance. Mixing that up with adding is the most common slip.','Example: 20 N on a spanner 0.25 m from the bolt gives 20 × 0.25 = 5 N m. Try the same with the door. You can also test it in the lab.','Full working: moment = 15 N × 0.60 m = 9 N m. Now alone: a 4 N weight hangs 0.35 m from a pivot. What is its moment?'],
+ transfer:'Your turn, no help: a 4 N weight hangs 0.35 m from a pivot. What is its moment?'},
+{id:'equilibrium',title:'Principle of moments',mins:15,needs:['moments','weight'],why:'Lets you work out how hard each support pushes up.',lab:1,
+ obj:'Use balanced moments to find an unknown force or distance.',
+ explain:'When something is balanced (in equilibrium), the total clockwise moment about any pivot equals the total anticlockwise moment. That means you can find a missing force or distance. Engineers use exactly this to work out how much each support of a bridge must push.',
+ formula:'total clockwise moment = total anticlockwise moment',
+ example:'A 6 N weight sits 0.20 m left of a pivot. To balance it with 4 N on the right: 4 N × d = 6 N × 0.20 m, so d = 0.30 m.',
+ mix:'Thinking balance means equal forces on each side. A small force far away can balance a big force close in.',
+ real:'This is how you find the force each book stack pushes up on your bridge.',
+ q:'A 5 N weight hangs 0.30 m left of a pivot. How far right of the pivot must a 3 N weight hang to balance it? Give the distance in metres.',a:0.5,unit:'m',tol:0.01,
+ mis:[{v:0.3,r:'The same distance only works for equal weights. The 3 N weight is lighter. Should it be closer to the pivot or further away?'},{v:0.18,r:'It looks like you did 3 × 0.3 ÷ 5. Which side\'s moment do you know completely? Start from 5 N × 0.30 m.'}],
+ opener:'Imagine a seesaw with a big adult and a small child. Can they balance? What would they need to do?',
+ hints:['On a seesaw, where does the lighter person need to sit to balance a heavier one?','Work out the moment on the side you know fully. The other side must match it.','In balance, clockwise moment = anticlockwise moment. Here 5 N × 0.30 m on the left must equal 3 N × d on the right.','Example: 6 N at 0.20 m balances 4 N at 0.30 m, because 6 × 0.20 = 4 × 0.30 = 1.2 N m. Try it in the lab with the "Find the balance" preset.','Full working: 5 × 0.30 = 1.5 N m, so 3 × d = 1.5 and d = 0.50 m. Now alone: 8 N sits 0.15 m left of a pivot. What force at 0.40 m on the right balances it?'],
+ transfer:'Alone this time: 8 N sits 0.15 m left of a pivot. What force at 0.40 m on the right balances it?'},
+{id:'stability',title:'Centre of gravity and stability',mins:10,needs:['equilibrium'],why:'Stops your bridge twisting or tipping sideways.',
+ obj:'Find the centre of gravity of simple shapes and explain what makes objects stable.',
+ explain:'The centre of gravity is the point where the whole weight of an object seems to act. For a uniform beam it is exactly in the middle. An object is stable when its centre of gravity is low and its base is wide. It topples when its centre of gravity moves outside its base.',
+ formula:'uniform beam: centre of gravity = length ÷ 2 from either end',
+ example:'A uniform 30 cm ruler, 0.30 m long, has its centre of gravity 0.15 m from either end.',
+ mix:'Thinking heavier always means more stable. How low the centre of gravity is, and how wide the base is, matter more.',
+ real:'A tall, narrow paper deck can twist and tip. Folding the edges down lowers it and widens its base.',
+ q:'A uniform bridge deck is 0.44 m long. How far from one end is its centre of gravity, in metres?',a:0.22,unit:'m',tol:0.005,
+ mis:[{v:0.44,r:'That\'s the whole length. For a uniform deck, where along its length would you balance it on one finger?'},{v:0.11,r:'That\'s a quarter of the length. Try balancing a ruler on your finger: where does it balance?'}],
+ opener:'Try balancing a ruler on one finger. Where does it balance, and why there?',
+ hints:['Where would you put one finger to balance the deck?','If the deck is the same all along, its weight is spread evenly either side of the balance point.','For a uniform object the centre of gravity is at its middle, so halve the length.','Example: a 0.30 m ruler balances at 0.15 m. Do the same for 0.44 m.','Full working: 0.44 m ÷ 2 = 0.22 m from either end. Now explain alone: why does a bus with passengers only on the top deck tip more easily on a slope?'],
+ transfer:'Explain this one alone: why does a bus with people only on the top deck tip more easily on a slope?'},
+{id:'deformation',title:'Forces and deformation',mins:15,needs:['forces'],why:'Explains how and when the paper bends and fails.',
+ obj:'Use Hooke\'s law and describe how materials stretch, bend and break.',
+ explain:'Forces can change an object\'s shape. For a spring, and many materials up to a point, the extension is proportional to the force: double the force, double the extension. This is Hooke\'s law, F = k × x, where k is the spring constant in N/m. Past the limit of proportionality the material stops behaving like this, and may stay bent or break.',
+ formula:'F = k × x',
+ example:'A spring stretches 0.05 m with 2 N. k = F ÷ x = 2 N ÷ 0.05 m = 40 N/m.',
+ mix:'Using the total length of the spring instead of its extension, the increase in length.',
+ real:'Your deck bends a little under small loads and springs back. Past its limit it creases and collapses: that is your failure load.',
+ q:'A spring stretches 0.04 m when you hang 6 N on it. What is its spring constant?',a:150,unit:'N/m',tol:1,
+ mis:[{v:0.24,r:'It looks like you multiplied. The spring constant is newtons per metre of stretch. Which goes on top?'},{v:0.00667,r:'Flip it over: k is newtons per metre, so the force goes on top.'}],
+ opener:'If you hang twice as much on a spring, what do you think happens to how far it stretches?',
+ hints:['Look at the units of k: N/m. What does "newtons per metre" tell you to do?','Hooke\'s law links force, spring constant and extension. Rearrange it to find k.','F = k × x, so k = F ÷ x: how many newtons for each metre of stretch.','Example: 2 N stretching 0.05 m gives k = 2 ÷ 0.05 = 40 N/m. Do the same with 6 N and 0.04 m.','Full working: k = 6 N ÷ 0.04 m = 150 N/m. Now alone: with k = 150 N/m, how far would 9 N stretch it?'],
+ transfer:'Your turn alone: with k = 150 N/m, how far would 9 N stretch the spring?'}];
+const T=Object.fromEntries(TOPICS.map(t=>[t.id,t]));
+const ORDER=TOPICS.map(t=>t.id);
+const LVL=['Hint','Direction','Concept','Example','Full explanation'];
+
+const DIAG=[
+{t:'forces',q:'Two forces act on a box: 8 N to the right and 3 N to the left. What is the resultant force?',o:['11 N to the right','5 N to the right','5 N to the left'],a:1},
+{t:'weight',q:'A bag has a mass of 2 kg. What is its weight on Earth? (g = 9.8 N/kg)',o:['2 kg','19.6 N','9.8 N'],a:1},
+{t:'moments',q:'You push a door with 10 N, 0.8 m from the hinge. What is the moment?',o:['10.8 N m','8 N m','12.5 N m'],a:1},
+{t:'equilibrium',q:'A seesaw is balanced. Which must be true?',o:['Both people weigh the same','Clockwise moments equal anticlockwise moments','Both sit the same distance from the middle'],a:1},
+{t:'stability',q:'Which makes a model bridge less likely to tip over sideways?',o:['A high centre of gravity and a narrow base','A low centre of gravity and a wide base','Extra weight on the top'],a:1},
+{t:'deformation',q:'A spring stretches 4 cm with 2 N. Within its limit, how far does it stretch with 4 N?',o:['2 cm','6 cm','8 cm'],a:2}];
+
+const DESIGNS={flat:{name:'Flat sheet',fail:40,note:'Bends straight away: a flat sheet has almost no stiffness.',d:'M10 34 H110'},
+ u:{name:'Folded U channel',fail:350,note:'The folded sides act like walls that resist bending.',d:'M18 14 V40 H102 V14'},
+ zig:{name:'Zigzag deck',fail:600,note:'Many small folds make the deck far stiffer.',d:'M10 40 L22 16 L34 40 L46 16 L58 40 L70 16 L82 40 L94 16 L106 40'},
+ tube:{name:'Rolled tubes',fail:450,note:'Tubes resist bending in every direction.',d:'M30 28 m-14 0 a14 14 0 1 0 28 0 a14 14 0 1 0 -28 0 M90 28 m-14 0 a14 14 0 1 0 28 0 a14 14 0 1 0 -28 0'}};
+const MATS=['2 sheets of A4 paper (80 gsm)','Sticky tape','Two equal stacks of books, 20 cm apart','A ruler','Small masses or coins, about 50 g each','A cup or tray to hold the masses'];
+const BSTEPS=['Measure the gap: the deck must overlap each book stack by at least 2 cm.','Fold your chosen design. Crease every fold firmly with a ruler.','Tape the ends so the folds can\'t spring open.','Predict how much it will hold, and write it down.','Add masses one at a time to the middle until it fails.','Record the maximum load in the test log, then improve one thing and test again.'];
+
+/* ---------- state ---------- */
+const KEY='unlock-proto-v1';
+const BLANK={goal:'',clar:{},diag:{},diagDone:false,cur:null,mastered:{},help:{},att:{},chats:{},design:'zig',load:0,log:[],steps:{},mats:{},refl:'',ch:null,labPred:0};
+let S;
+try{S=Object.assign(JSON.parse(JSON.stringify(BLANK)),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=JSON.parse(JSON.stringify(BLANK))}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const known=id=>S.diagDone&&S.diag[id]===true;
+const pathIds=()=>{const l=ORDER.filter(id=>!known(id));return l.length?l:['equilibrium']};
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+
+/* ---------- routing ---------- */
+const VIEWS=['home','start','explore','goal','diagnostic','path','learn','lab','build','challenge','progress','studio','uni','uni-lab','uni-build','sims','join','afterbell','reverse'];
+const USTEPS=[['uni','Roadmap'],['uni-lab','Engineering lab'],['uni-build','Parts and build']];
+const extraDone={};
+const STEPS=[['goal','Goal'],['diagnostic','Quick check'],['path','Path'],['learn','Learn'],['lab','Lab'],['build','Build'],['challenge','Challenge'],['progress','Progress']];
+const doneStep=v=>({goal:!!S.goal,diagnostic:S.diagDone,path:S.diagDone,learn:pathIds().every(id=>S.mastered[id]),lab:S.labPred>0,build:S.log.length>0,challenge:!!(S.ch&&S.ch.ok),progress:false})[v];
+const inits={};
+function updSteps(v){v=v||location.hash.slice(1);const st=$('#steps');const SET=[STEPS,USTEPS].find(x=>x.some(s=>s[0]===v));st.hidden=!SET;
+  const dn=id=>extraDone[id]?extraDone[id]():doneStep(id);
+  if(SET)st.innerHTML=SET.map(([id,n],i)=>`<a href="#${id}" class="${id===v?'on':''} ${dn(id)?'done':''}"><i>${dn(id)?'✓':i+1}</i>${n}</a>`).join('')}
+function route(){
+  let v=location.hash.slice(1);if(!VIEWS.includes(v))v='home';
+  $$('.view').forEach(e=>e.hidden=e.id!=='v-'+v);document.body.dataset.view=v;
+  const NAV={explore:'explore',goal:'explore',diagnostic:'explore',path:'explore',learn:'explore',build:'explore',challenge:'explore',uni:'uni','uni-build':'uni','uni-lab':'sims',lab:'sims',sims:'sims',afterbell:'afterbell',reverse:'reverse',studio:'reverse'};$$('.links a').forEach(a=>a.classList.toggle('on',a.dataset.to===(NAV[v]||v)));
+  updSteps(v);
+  window.scrollTo(0,0);
+  inits[v]&&inits[v]();
+  window.U&&U.afterRoute&&U.afterRoute(v);
+}
+addEventListener('hashchange',()=>{if(document.startViewTransition&&!RM)document.startViewTransition(route);else route()});
+
+/* ---------- HOME: hero bridge ---------- */
+const hero=$('#heroSvg');
+hero.innerHTML=`<defs><pattern id="hz" width="14" height="14" patternUnits="userSpaceOnUse"><path d="M0 14 L7 0 L14 14" fill="none" stroke="rgba(228,238,178,.28)" stroke-width="1.4"/></pattern>
+<filter id="glow" filterUnits="userSpaceOnUse" x="0" y="100" width="1200" height="400"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f0a173"/></marker>
+<marker id="ag" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e4eeb2"/></marker></defs>
+<g opacity=".32">${Array.from({length:59},(_,i)=>`<line x1="${30+i*20}" y1="440" x2="${30+i*20}" y2="${i%5?430:418}" stroke="#e4eeb2" stroke-width="1.4"/>`).join('')}</g>
+<ellipse cx="600" cy="418" rx="560" ry="16" fill="#e4eeb2" opacity=".06"/>
+<g id="bridgeG">${[[150,340,250,'#2f6b54'],[170,290,220,'#d9bf7a'],[160,250,240,'#3d5f4f']].map(([x,y,w,c])=>`<rect x="${x}" y="${y}" width="${w}" height="${y===340?76:y===290?50:40}" rx="7" fill="${c}"/><rect x="${x+12}" y="${y+8}" width="${w-24}" height="4" rx="2" fill="#fbfcf4" opacity=".28"/>`).join('')}
+${[[790,340,250,'#3d5f4f'],[800,290,230,'#2f6b54'],[795,250,245,'#c98a5e']].map(([x,y,w,c])=>`<rect x="${x}" y="${y}" width="${w}" height="${y===340?76:y===290?50:40}" rx="7" fill="${c}"/><rect x="${x+12}" y="${y+8}" width="${w-24}" height="4" rx="2" fill="#fbfcf4" opacity=".28"/>`).join('')}
+<path id="deckB" fill="url(#hz)" stroke="#fbfcf4" stroke-opacity=".5" stroke-width="1.5"/>
+<path id="deckT" fill="none" stroke="#fbfcf4" stroke-width="3.5" stroke-linecap="round"/>
+<g filter="url(#glow)"><line id="aL" stroke="#e4eeb2" stroke-width="7" marker-end="url(#ag)"/><line id="aR" stroke="#e4eeb2" stroke-width="7" marker-end="url(#ag)"/></g>
+<g id="car"><rect x="-46" y="-44" width="92" height="30" rx="10" fill="#e2c06a"/><path d="M-26 -44 L-16 -62 H18 L30 -44 Z" fill="#e2c06a"/><path d="M-18 -46 L-11 -58 H0 V-46 Z M5 -46 V-58 H15 L23 -46 Z" fill="#12291f" opacity=".8"/><circle cx="-24" cy="-12" r="11" fill="#0c1d16"/><circle cx="24" cy="-12" r="11" fill="#0c1d16"/><circle cx="-24" cy="-12" r="4" fill="#e4eeb2"/><circle cx="24" cy="-12" r="4" fill="#e4eeb2"/></g>
+<g filter="url(#glow)"><line id="aW" stroke="#f0a173" stroke-width="7" marker-end="url(#ah)"/></g>
+<text class="lbl" id="tW" font-size="22" font-family="Figtree" font-weight="700" fill="#f0a173">W</text>
+<text class="lbl" id="tL" font-size="22" font-family="Figtree" font-weight="700" fill="#e4eeb2">R₁</text>
+<text class="lbl" id="tR" font-size="22" font-family="Figtree" font-weight="700" fill="#e4eeb2">R₂</text></g>`;
+const X0=380,X1=820,DY=248;
+function heroFrame(t){
+  if(window.U&&U.heroMode==="drone"){U.droneFrame(t);return}
+  const u=RM?0.25:(Math.sin(t/2600)+1)/2*0.86+0.07;
+  const x=X0+u*(X1-X0);const d=u*0.40;const R2=2*d/0.40,R1=2-R2;
+  const sag=26*Math.sin(Math.PI*u)+4;
+  const yAt=xx=>DY+sag*Math.sin(Math.PI*Math.min(1,Math.max(0,(xx-X0)/(X1-X0))))*(1-Math.abs(((xx-X0)/(X1-X0))-u)*0.6);
+  let top='',bot='';for(let i=0;i<=40;i++){const xx=340+i*13;const y=xx<X0||xx>X1?DY:yAt(xx);top+=(i?'L':'M')+xx+' '+y.toFixed(1)+' ';bot=`L${xx} ${(y+14).toFixed(1)} `+bot}
+  $('#deckT',hero).setAttribute('d',top);
+  $('#deckB',hero).setAttribute('d',top+bot.replace(/^L/,'L')+'Z');
+  const cy=yAt(x)-1;const tilt=Math.atan2(yAt(x+20)-yAt(x-20),40)*57.3;
+  $('#car',hero).setAttribute('transform',`translate(${x} ${cy}) rotate(${tilt})`);
+  const aw=$('#aW',hero);aw.setAttribute('x1',x);aw.setAttribute('y1',cy+18);aw.setAttribute('x2',x);aw.setAttribute('y2',cy+18+70);
+  const tw=$('#tW',hero);tw.setAttribute('x',x+12);tw.setAttribute('y',cy+80);
+  const sL=40*R1,sR=40*R2;
+  const al=$('#aL',hero);al.setAttribute('x1',X0-4);al.setAttribute('x2',X0-4);al.setAttribute('y1',DY+24+sL+10);al.setAttribute('y2',DY+20);
+  const ar=$('#aR',hero);ar.setAttribute('x1',X1+4);ar.setAttribute('x2',X1+4);ar.setAttribute('y1',DY+24+sR+10);ar.setAttribute('y2',DY+20);
+  al.style.opacity=R1>0.05?1:0;ar.style.opacity=R2>0.05?1:0;
+  const tl=$('#tL',hero);tl.setAttribute('x',X0-40);tl.setAttribute('y',DY+50);
+  const tr=$('#tR',hero);tr.setAttribute('x',X1+16);tr.setAttribute('y',DY+50);
+  $('#r1').textContent=fmt(R1,1)+' N';$('#r2').textContent=fmt(R2,1)+' N';
+  $('#heq').textContent=`Moments about the left support: R₂ × 0.40 m = 2.0 N × ${fmt(d)} m, so R₂ = ${fmt(R2,1)} N and R₁ = ${fmt(R1,1)} N`;
+}
+let heroRaf=0;
+function heroLoop(t){heroFrame(t);if(!RM&&!$('#v-home').hidden)heroRaf=requestAnimationFrame(heroLoop)}
+
+/* sample class */
+$('#clsBody').innerHTML=[['Kestrel',6,1.4,1],['Maple',5,2.1,1],['Orbit',4,2.8,0],['Pebble',6,1.1,1],['Quasar',3,3.6,0],['Rowan',2,4.2,0]].map(([n,p,h,c])=>`<tr><td>${n}</td><td><div class="row" style="gap:8px;flex-wrap:nowrap"><div class="meter" style="flex:1"><i style="width:${p/6*100}%"></i></div><span style="white-space:nowrap">${p}/6</span></div></td><td style="white-space:nowrap">level ${h.toFixed(1)}</td><td>${c?'<span class="tag">Passed</span>':'<span class="note">Not yet</span>'}</td></tr>`).join('');
+
+
+inits.home=()=>{cancelAnimationFrame(heroRaf);heroRaf=requestAnimationFrame(heroLoop);heroFrame(0)};
+
+/* ---------- HOME: drifting motes in the glow ---------- */
+{const cv=$('#motes'),cx=cv.getContext('2d');let W=0,H=0,P=[],raf=0;
+ const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
+  P=Array.from({length:Math.round(Math.min(160,W/8))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.4,v:Math.random()*.25+.06,a:Math.random()*.6+.15,p:Math.random()*6.28}))};
+ const frame=t=>{cx.clearRect(0,0,W,H);for(const m of P){if(!RM){m.y-=m.v;m.x+=Math.sin(t/2400+m.p)*.18;if(m.y<-4){m.y=H+4;m.x=Math.random()*W}}
+  const near=1-Math.min(1,Math.hypot(m.x-W*.7,m.y-H*.38)/(W*.55));cx.globalAlpha=m.a*(.35+near*.9)*(.75+.25*Math.sin(t/700+m.p));cx.fillStyle='#e4eeb2';cx.beginPath();cx.arc(m.x,m.y,m.r,0,6.283);cx.fill()}
+  if(!RM&&!$('#v-home').hidden)raf=requestAnimationFrame(frame)};
+ new ResizeObserver(()=>{if(!cv.getBoundingClientRect().width)return;size();frame(performance.now())}).observe(cv);
+ const prevHome=inits.home;inits.home=()=>{prevHome&&prevHome();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)};}
+setTimeout(()=>document.body.classList.remove('fx'),3600);
+
+
+/* ---------- PEN (shared by home + studio) ---------- */
+const PARTS=[
+{id:'clicker',name:'Push button',src:'observed',col:'var(--sun)',step:4,dx:-120,dy:0,info:'The part you press. It pushes the cam, which rotates and locks the refill in or out.',topic:'forces',link:'Forces: your thumb\'s push is passed along the pen.'},
+{id:'upper',name:'Upper barrel',src:'observed',col:'var(--leaf)',step:0,dx:0,dy:0,info:'The main grip. It holds the click mechanism and the clip.',topic:'stability',link:'Stability: the clip keeps the pen from rolling off a desk.'},
+{id:'cam',name:'Cam and catch',src:'inferred',col:'var(--coral)',step:4,dx:-60,dy:-80,info:'Hidden inside. Ridges rotate a little each click so the refill locks down, then releases. Shape inferred from similar pens.',topic:'moments',link:'Moments: the angled ridges turn a straight push into a small rotation.'},
+{id:'spring',name:'Spring',src:'documented',col:'var(--deep)',step:2,dx:60,dy:-90,info:'Squashed when the tip is out. It stores elastic energy and pushes the refill back when you click again.',topic:'deformation',link:'Hooke\'s law: the more it is compressed, the harder it pushes back (F = kx).'},
+{id:'refill',name:'Ink refill',src:'documented',col:'var(--muted)',step:3,dx:40,dy:-150,info:'A thin tube of ink with a ball at the tip. Replaceable on most models.',topic:'weight',link:'Mass and weight: light enough that the spring can lift it easily.'},
+{id:'lower',name:'Lower barrel and tip',src:'observed',col:'var(--sage)',step:1,dx:150,dy:70,info:'Unscrews from the upper barrel. The narrow tip guides the refill.',topic:'forces',link:'Forces: the threads hold the halves together when you press on the tip.'}];
+const PSTEPS=['Assembled pen','Step 1: unscrew the lower barrel','Step 2: slide off the spring','Step 3: pull out the ink refill','Step 4: push out the button and cam'];
+function penSVG(sel){
+  const g=p=>`data-part="${p.id}" style="cursor:pointer"`;
+  return `<g ${g(PARTS[4])} data-p="refill" opacity="${PARTS[4].src==='inferred'?.6:1}"><rect x="200" y="172" width="520" height="12" rx="5" fill="var(--paper)" stroke="var(--ink)" stroke-width="2"/><rect x="200" y="172" width="330" height="12" rx="5" fill="#5b7cc4" opacity=".55"/><path d="M720 172 L748 178 L720 184 Z" fill="var(--ink)"/></g>
+  <g ${g(PARTS[3])} data-p="spring"><path d="M560 178 ${Array.from({length:10},(_,i)=>`L${566+i*10} ${i%2?166:190}`).join(' ')} L668 178" fill="none" stroke="var(--deep)" stroke-width="4" stroke-linejoin="round"/></g>
+  <g ${g(PARTS[5])} data-p="lower" opacity=".92"><path d="M440 154 H690 Q740 160 770 178 Q740 196 690 202 H440 Z" fill="var(--sage)" fill-opacity=".72" stroke="var(--ink)" stroke-width="2.5"/><path d="M440 160 H690" stroke="#fff" stroke-width="3" opacity=".6"/></g>
+  <g ${g(PARTS[2])} data-p="cam" opacity=".7"><rect x="150" y="160" width="60" height="36" rx="6" fill="var(--coral)" stroke="var(--ink)" stroke-width="2" stroke-dasharray="5 4"/><path d="M160 160 l8 -8 8 8 8 -8 8 8 8 -8" fill="none" stroke="var(--ink)" stroke-width="2"/></g>
+  <g ${g(PARTS[1])} data-p="upper"><rect x="120" y="150" width="330" height="56" rx="20" fill="var(--leaf)" fill-opacity=".8" stroke="var(--ink)" stroke-width="2.5"/><path d="M140 158 H430" stroke="#fff" stroke-width="3" opacity=".55"/><path d="M170 150 V120 Q170 112 180 112 H330 Q340 112 340 122 V150" fill="none" stroke="var(--ink)" stroke-width="5" stroke-linecap="round"/></g>
+  <g ${g(PARTS[0])} data-p="clicker"><rect x="70" y="160" width="60" height="36" rx="10" fill="var(--sun)" stroke="var(--ink)" stroke-width="2.5"/></g>`;
+}
+const ease=x=>x<0?0:x>1?1:x<.5?4*x*x*x:1-(-2*x+2)**3/2;
+function penPose(svg,t){for(const p of PARTS){const el=svg.querySelector(`[data-p="${p.id}"]`);if(!el)continue;const k=p.step?ease(t-(p.step-1)):0;el.setAttribute('transform',`translate(${(p.dx*k).toFixed(1)} ${(p.dy*k).toFixed(1)})`)}}
+{const m=$('#miniPen');m.innerHTML=`<g transform="translate(40 40) scale(.58)">${penSVG()}</g>`;let st=0;const loop=now=>{if(!$('#v-home').hidden){const t=RM?4:((Math.sin(now/1800)+1)/2)*4.2-0.1;penPose(m,Math.max(0,Math.min(4,t)))}requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+
+/* ---------- GOAL ---------- */
+const SUGG=['A paper bridge that holds my textbook','Why does a seesaw balance?','A model glider that flies far','A simple circuit with a buzzer'];
+$('#goalChips').innerHTML=SUGG.map(s=>`<button type="button" class="chip">${esc(s)}</button>`).join('');
+$('#goalChips').onclick=e=>{const b=e.target.closest('.chip');if(b){$('#goalIn').value=b.textContent;$('#goalIn').focus()}};
+const chatBox=$('#goalChat');
+function aiMsg(box,text,cls=''){const d=document.createElement('div');d.className='msg ai '+cls;d.innerHTML='<span class="who">UNLOCK</span><span class="t"></span>';box.appendChild(d);return streamInto($('.t',d),text).then(()=>d)}
+function meMsg(box,text){const d=document.createElement('div');d.className='msg me';d.innerHTML='<span class="who">You</span>';d.append(document.createTextNode(text));box.appendChild(d);return d}
+async function thinking(box,ms=900){const d=document.createElement('div');d.className='msg ai';d.innerHTML='<span class="think"><i></i><i></i><i></i></span>';box.appendChild(d);d.scrollIntoView({block:'nearest',behavior:RM?'auto':'smooth'});await sleep(ms);d.remove()}
+function streamInto(el,text){return new Promise(res=>{if(RM){el.textContent=text;return res()}let i=0;const iv=setInterval(()=>{i+=2;el.textContent=text.slice(0,i);if(i%20===0)el.closest('.msg').scrollIntoView({block:'nearest'});if(i>=text.length){clearInterval(iv);res()}},14)})}
+function optsRow(box,list,cb){const r=document.createElement('div');r.className='opts';r.innerHTML=list.map(o=>`<button class="chip">${esc(o)}</button>`).join('');box.appendChild(r);r.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;r.remove();cb(b.textContent)}}
+const CLAR=[['moments','Have you learned about moments in class yet?',['Yes','A little','Not yet']],['time','How much time do you have for this?',['About a week','Two weeks','A month']],['materials','What can you get hold of?',['Paper and tape','Card too','Not sure']]];
+$('#goalForm').onsubmit=async e=>{
+  e.preventDefault();const g=$('#goalIn').value.trim();if(!g){$('#goalIn').focus();return}
+  chatBox.innerHTML='';meMsg(chatBox,g);await thinking(chatBox,1100);
+  if(/drone|quad|robot|rocket|skateboard|greenhouse|arduino|engine|motor/i.test(g)){await aiMsg(chatBox,'That\'s a brilliant build, and a big one. The university track plans projects like that step by step. Want to open it with your idea?');const r=document.createElement('div');r.className='opts';r.innerHTML='<a class="btn small" href="#uni">Plan it on the university track</a>';chatBox.appendChild(r);r.querySelector('a').onclick=()=>{setTimeout(()=>{const x=document.getElementById('dGoal');if(x)x.value=g},60)};return}
+  const ok=/bridge|seesaw|balanc|moment|force|lever|beam|shelf|crane|spring|weight/i.test(g);
+  if(!ok){await aiMsg(chatBox,'That sounds like a great project, but its journey isn\'t ready yet. The closest one I can guide you through now is building a paper bridge, which uses forces, moments and how materials bend. Want to try that instead?');optsRow(chatBox,['Yes, the paper bridge','I\'ll wait'],a=>{if(a.startsWith('Yes')){$('#goalIn').value=SUGG[0];$('#goalForm').requestSubmit()}});return}
+  S.goal=g;S.clar={};save();
+  await aiMsg(chatBox,'Great goal. To hold a textbook, your bridge needs to resist forces, turning effects and bending. Three quick questions so I can plan this around you.');
+  let i=0;const next=async()=>{if(i>=CLAR.length){await thinking(chatBox,800);await aiMsg(chatBox,`Thanks. With ${S.clar.time.toLowerCase()} I\'ll keep sessions short. Next, a two-minute check so we skip what you already know.`);const r=document.createElement('div');r.className='opts';r.innerHTML='<a class="btn" href="#diagnostic">Take the quick check</a>';chatBox.appendChild(r);updSteps();return}
+    const [k,q,o]=CLAR[i++];await thinking(chatBox,500);await aiMsg(chatBox,q);optsRow(chatBox,o,a=>{meMsg(chatBox,a);S.clar[k]=a;save();next()})};
+  next();
+};
+inits.goal=()=>{if(S.goal&&!$('#goalIn').value)$('#goalIn').value=S.goal};
+
+/* ---------- DIAGNOSTIC ---------- */
+let dq=0;
+function drawDiag(){
+  const c=$('#diagCard');
+  if(dq>=DIAG.length){S.diagDone=true;save();
+    const k=ORDER.filter(known);
+    c.innerHTML=`<h2>All done</h2><p class="lead" style="margin-top:8px">You already know <b>${k.length}</b> of 6 topics. Your path skips them, so you start where it matters.</p><div class="choices">${TOPICS.map(t=>`<div class="choice" style="cursor:default"><b>${known(t.id)?'✓':'·'}</b><span style="flex:1">${t.title}</span><span class="tag ${known(t.id)?'':'sun'}">${known(t.id)?'Known':'To learn'}</span></div>`).join('')}</div><div style="margin-top:20px"><a class="btn" href="#path">See my path</a></div>`;updSteps();return}
+  const d=DIAG[dq];
+  c.innerHTML=`<div class="prog"><i style="width:${dq/DIAG.length*100}%"></i></div><p class="note">Question ${dq+1} of ${DIAG.length}: ${T[d.t].title}</p><h2 style="font-size:clamp(22px,2.6vw,28px);margin-top:8px">${esc(d.q)}</h2><div class="choices">${d.o.map((o,i)=>`<button class="choice" data-i="${i}"><b>${'ABC'[i]}</b>${esc(o)}</button>`).join('')}<button class="choice" data-i="-1"><b>?</b>Not sure</button></div>`;
+}
+$('#diagCard').onclick=e=>{const b=e.target.closest('.choice[data-i]');if(!b)return;const d=DIAG[dq];S.diag[d.t]=(+b.dataset.i===d.a);b.style.borderColor='var(--leaf)';b.style.background='var(--sage)';save();setTimeout(()=>{dq++;drawDiag()},RM?0:260)};
+inits.diagnostic=()=>{if(!S.diagDone){dq=Math.min(dq,DIAG.length-1);drawDiag()}else{dq=DIAG.length;drawDiag()}};
+
+/* ---------- PATH ---------- */
+let cmp='mine';
+function drawPath(){
+  const ids=cmp==='mine'?pathIds():ORDER;
+  const list=ORDER.map(id=>({t:T[id],skip:cmp==='mine'?!ids.includes(id):false}));
+  $('#pathLead').textContent=S.goal?`Goal: "${S.goal}"`:'Goal: build a paper bridge that holds a textbook.';
+  let n=0;
+  $('#pathList').innerHTML=list.map(({t,skip},i)=>`<a class="card pnode ${skip?'skip':''}" style="animation-delay:${i*90}ms;text-decoration:none;color:inherit" href="#learn" data-go="${t.id}"><div class="dot">${skip?'✓':++n}</div><div><h3>${t.title}</h3><p>${skip?'Skipped: you showed you know this.':esc(t.why)}</p></div><span class="tag ${S.mastered[t.id]?'':skip?'':'sun'}">${S.mastered[t.id]?'Passed':skip?'Skip':t.mins+' min'}</span></a>`).join('')+
+  `<a class="card pnode" style="animation-delay:${6*90}ms;text-decoration:none;color:inherit" href="#lab"><div class="dot">${++n}</div><div><h3>Moments lab</h3><p>Test your predictions on a beam before you build.</p></div><span class="tag sun">10 min</span></a>
+   <a class="card pnode goal" style="animation-delay:${7*90}ms;text-decoration:none;color:inherit" href="#build"><div class="dot">${++n}</div><div><h3>Build the paper bridge</h3><p>Design, test and improve a real bridge.</p></div><span class="tag sun">2 sessions</span></a>
+   <a class="card pnode" style="animation-delay:${8*90}ms;text-decoration:none;color:inherit" href="#challenge"><div class="dot">${++n}</div><div><h3>Unassisted challenge</h3><p>A new problem, solved without the mentor.</p></div><span class="tag">${S.ch&&S.ch.ok?'Passed':'15 min'}</span></a>`;
+  $('#pathCount').textContent=ids.length;$('#pathMins').textContent=ids.reduce((s,id)=>s+T[id].mins,0)+35;
+}
+$('#pathList').onclick=e=>{const a=e.target.closest('[data-go]');if(a){S.cur=a.dataset.go;save()}};
+$$('[data-cmp]').forEach(b=>b.onclick=()=>{cmp=b.dataset.cmp;$$('[data-cmp]').forEach(x=>x.classList.toggle('on',x===b));drawPath()});
+$('#redoDiag').onclick=()=>{S.diag={};S.diagDone=false;dq=0;save();location.hash='diagnostic'};
+inits.path=drawPath;
+
+/* ---------- LEARN + MENTOR ---------- */
+const QUICK=['I\'m stuck','Give me a hint','Just tell me the answer','Show me an example'];
+function curTopic(){const ids=pathIds();if(!S.cur||!T[S.cur])S.cur=ids.find(id=>!S.mastered[id])||ids[0];return T[S.cur]}
+function drawTabs(){const ids=pathIds();$('#topicTabs').innerHTML=ids.map(id=>`<button role="tab" class="${id===S.cur?'on':''}" data-t="${id}">${S.mastered[id]?'<span class="ok">✓</span>':''}${T[id].title}</button>`).join('')}
+$('#topicTabs').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;S.cur=b.dataset.t;save();drawLearn()};
+function drawLesson(t){
+  const m=S.mastered[t.id];
+  $('#lesson').innerHTML=`<div class="row" style="justify-content:space-between"><span class="tag">${t.mins} minutes, middle school physics</span>${t.lab?'<a class="btn small ghost" href="#lab">Open in the lab</a>':''}</div>
+  <h1 style="font-size:clamp(28px,3.4vw,38px)">${t.title}</h1><p class="muted"><b>You'll be able to:</b> ${esc(t.obj)}</p>
+  <p>${esc(t.explain)}</p><div class="formula">${esc(t.formula)}</div>
+  <div class="box"><h4>Worked example</h4><p>${esc(t.example)}</p></div>
+  <div class="grid2" style="gap:14px"><div class="box warn"><h4>Common mix-up</h4><p class="small">${esc(t.mix)}</p></div><div class="box real"><h4>On your bridge</h4><p class="small">${esc(t.real)}</p></div></div>
+  <div class="checkq"><label class="f" for="ckIn">Check: ${esc(t.q)}</label>
+   <div class="ans"><input type="number" step="any" id="ckIn" placeholder="Your answer" ${m?'disabled':''} value="${m?t.a:''}"><span class="u">${t.unit}</span><button class="btn" id="ckGo" ${m?'disabled':''}>Check</button></div>
+   <div class="fb ${m?'ok':''}" id="ckFb">${m?'Passed. This topic counts towards your progress.':''}</div></div>
+  ${m?`<div class="row" style="justify-content:flex-end"><button class="btn" id="nextT">Next topic</button></div>`:''}`;
+  $('#ckGo')&&($('#ckGo').onclick=()=>checkAns(t));
+  $('#ckIn')&&($('#ckIn').onkeydown=e=>{if(e.key==='Enter')checkAns(t)});
+  $('#nextT')&&($('#nextT').onclick=nextTopic);
+}
+function nextTopic(){const ids=pathIds();const n=ids.find(id=>!S.mastered[id]);if(n){S.cur=n;save();drawLearn();scrollTo(0,0)}else location.hash='lab'}
+function checkAns(t){
+  const v=parseFloat($('#ckIn').value);const fb=$('#ckFb');const a=S.att[t.id]||(S.att[t.id]={n:0,lvl:1,asked:0,checks:0});a.checks++;
+  if(isNaN(v)){fb.className='fb no';fb.textContent='Type a number first. The unit is already there.';return}
+  if(Math.abs(v-t.a)<=t.tol){S.mastered[t.id]=true;S.help[t.id]=S.help[t.id]||0;save();drawLesson(t);drawTabs();toast('Topic passed');
+    mentorSay(t,`Spot on, ${t.a} ${t.unit}. That's locked in. ${t.transfer}`);return}
+  const mis=t.mis.find(x=>Math.abs(v-x.v)<=Math.max(0.01,Math.abs(x.v)*0.02));
+  fb.className='fb no';fb.textContent=mis?'Not quite. Your mentor spotted something.':'Not quite. Have another go, or ask your mentor.';save();
+  mentorSay(t,mis?mis.r:'That\'s not it yet, but good that you tried. '+t.hints[Math.min(a.lvl,5)-1]);
+}
+function setLvl(n){$$('#lvlBars i').forEach((b,i)=>b.classList.toggle('on',i<n));$('#lvlName').textContent=`Help level ${n}: ${LVL[n-1]}`}
+function pushChat(t,who,text,cls=''){(S.chats[t.id]||(S.chats[t.id]=[])).push([who,text,cls]);if(S.chats[t.id].length>40)S.chats[t.id].shift();save()}
+function renderMsg(who,text,cls){const d=document.createElement('div');d.className=`msg ${who} ${cls}`;d.innerHTML=`<span class="who">${who==='ai'?'Mentor':'You'}</span>`;const s=document.createElement('span');s.textContent=text;d.appendChild(s);$('#mBody').appendChild(d);return{d,s}}
+let busy=false;
+async function mentorSay(t,text,cls=''){busy=true;const box=$('#mBody');const th=document.createElement('div');th.className='msg ai';th.innerHTML='<span class="think"><i></i><i></i><i></i></span>';box.appendChild(th);box.scrollTop=box.scrollHeight;await sleep(650+Math.random()*500);th.remove();const {s}=renderMsg('ai','',cls);await new Promise(res=>{if(RM){s.textContent=text;return res()}let i=0;const iv=setInterval(()=>{i+=3;s.textContent=text.slice(0,i);box.scrollTop=box.scrollHeight;if(i>=text.length){clearInterval(iv);res()}},16)});pushChat(t,'ai',text,cls);box.scrollTop=box.scrollHeight;setLvl((S.att[t.id]||{lvl:1}).lvl);busy=false}
+function bump(t,a,to){a.lvl=Math.min(5,Math.max(a.lvl,to));S.help[t.id]=Math.max(S.help[t.id]||0,a.lvl);save()}
+function reply(t,msg){
+  const a=S.att[t.id]||(S.att[t.id]={n:0,lvl:1,asked:0,checks:0});const low=msg.toLowerCase();
+  if(/glue gun|hot glue|mains|plug|socket|knife|blade|scalpel|fire|lighter|candle|battery|chemical|drill|saw\b/.test(low))return['Good question to ask first. Anything with heat, sharp blades, mains power or chemicals is teacher-only: ask your teacher to supervise. For the paper bridge you only need paper, tape, scissors for paper and small masses.','safety'];
+  if(/my name is|i live|my school|phone number|my address|instagram|@/.test(low))return['Thanks, but I don\'t need personal details, so I won\'t keep them. Your nickname is enough. Back to '+t.title.toLowerCase()+': '+t.opener,''];
+  if(/football|fortnite|minecraft|tiktok|movie|song|anime|weather|joke/.test(low))return['Ha, maybe after the bridge holds. Back to '+t.title.toLowerCase()+': '+t.hints[a.lvl-1],''];
+  if(/useless|stupid|hate physics|can.?t do|give up|never get/.test(low))return['Everyone finds this tricky at first, and getting stuck is part of learning it. You\'re closer than you think. Let\'s take it one small step: '+t.hints[0]+' If you\'re feeling really low, talk to a teacher or someone you trust.',''];
+  const num=low.match(/-?\d+(\.\d+)?/);
+  if(num&&!/example|level/.test(low)){a.n++;const v=parseFloat(num[0]);
+    if(Math.abs(v-t.a)<=t.tol){save();return[`Yes, ${t.a} ${t.unit}. Nicely reasoned. Put it in the check box to lock it in. Then: ${t.transfer}`,'']}
+    const mis=t.mis.find(x=>Math.abs(v-x.v)<=Math.max(0.01,Math.abs(x.v)*0.02));
+    if(mis){bump(t,a,3);return[mis.r,'']}
+    bump(t,a,a.lvl+1);return['Not quite, but thanks for trying it. '+t.hints[a.lvl-1],'']}
+  if(/answer|tell me|just give|solve it|what is it|do it for me/.test(low)){
+    if(a.n===0){a.asked++;save();return['I\'ll get you there, but have a go first, even a rough guess helps me see your thinking. '+t.hints[Math.max(0,a.lvl-1)],'']}
+    bump(t,a,a.lvl+1);if(a.lvl<4)return['Not the answer yet: you\'re closer than you think. '+t.hints[a.lvl-1],''];return[t.hints[a.lvl-1],'']}
+  if(/example|show me|explain|how do/.test(low)){bump(t,a,a.n?4:3);return[t.hints[a.lvl-1],'']}
+  if(/stuck|help|hint|confus|don.?t get|dont know|no idea|\?\s*$/.test(low)){if(a.n===0&&a.asked===0){a.asked++;save();return['What have you tried so far? Tell me your first idea, even if you\'re unsure. '+t.hints[0],'']}bump(t,a,a.lvl+1);return[t.hints[a.lvl-1],'']}
+  return['Interesting. Can you say that as a number, or tell me which quantity you think matters most here? '+t.hints[a.lvl-1],''];
+}
+$('#mForm').onsubmit=e=>{e.preventDefault();if(busy)return;const v=$('#mIn').value.trim();if(!v)return;const t=curTopic();renderMsg('me',v);pushChat(t,'me',v);$('#mIn').value='';const [r,c]=reply(t,v);mentorSay(t,r,c)};
+$('#quick').innerHTML=QUICK.map(q=>`<button class="chip" type="button">${esc(q)}</button>`).join('');
+$('#quick').onclick=e=>{const b=e.target.closest('.chip');if(!b||busy)return;$('#mIn').value=b.textContent;$('#mForm').requestSubmit()};
+function drawLearn(){const t=curTopic();drawTabs();drawLesson(t);const box=$('#mBody');box.innerHTML='';const h=S.chats[t.id]||[];h.forEach(([w,x,c])=>renderMsg(w,x,c));setLvl((S.att[t.id]||{lvl:1}).lvl);if(!h.length)mentorSay(t,`Hi! We're on ${t.title.toLowerCase()}. ${t.opener}`);box.scrollTop=box.scrollHeight}
+inits.learn=drawLearn;
+
+/* ---------- LAB ---------- */
+const L={fa:6,da:0.2,fb:4,db:0.3,locked:true,pred:null,th:0,om:0,goal:null};
+const PRE=[['Seesaw',{fa:6,da:0.3,fb:6,db:0.3,goal:null}],['Small and far',{fa:6,da:0.2,fb:3,db:0.4,goal:null}],['Find the balance',{fa:6,da:0.2,fb:4,db:0.1,goal:'Move load B until the beam balances. What distance did you need, and why?'}],['Bridge support',{fa:8,da:0.15,fb:3,db:0.45,goal:'Like a bridge support: which side wins, and by how many N m?'}]];
+$('#presets').innerHTML=PRE.map((p,i)=>`<button class="chip" data-pre="${i}">${p[0]}</button>`).join('');
+$('#presets').onclick=e=>{const b=e.target.closest('[data-pre]');if(!b)return;Object.assign(L,PRE[+b.dataset.pre][1]);syncSliders();relock();$$('#presets .chip').forEach(c=>c.classList.toggle('on',c===b))};
+const sv=$('#labSvg');let geo={};
+function syncSliders(){['fa','da','fb','db'].forEach(k=>{$('#'+k).value=L[k]});outs()}
+function outs(){$('#faO').textContent=L.fa+' N';$('#fbO').textContent=L.fb+' N';$('#daO').textContent=fmt(L.da)+' m';$('#dbO').textContent=fmt(L.db)+' m';
+  const ma=L.fa*L.da,mb=L.fb*L.db,net=mb-ma;
+  $('#mom').innerHTML=`<div><span>Anticlockwise (A): ${L.fa} N × ${fmt(L.da)} m</span><b>${fmt(ma)} N m</b></div><div><span>Clockwise (B): ${L.fb} N × ${fmt(L.db)} m</span><b>${fmt(mb)} N m</b></div><div class="net"><span>${Math.abs(net)<0.001?'Balanced':'Net turning effect'}</span><b>${Math.abs(net)<0.001?'0.00 N m':fmt(Math.abs(net))+' N m '+(net>0?'clockwise':'anticlockwise')}</b></div>`;
+  const g=$('#labGoal');g.hidden=!L.goal;if(L.goal)g.innerHTML=`<h4>Challenge</h4><p class="small">${esc(L.goal)}</p>`;drawLab()}
+function relock(){L.locked=true;L.pred=null;L.th=0;L.om=0;$$('#pred .chip').forEach(c=>c.classList.remove('on'));$('#release').disabled=true;$('#verdict').hidden=true;drawLab()}
+['fa','da','fb','db'].forEach(k=>$('#'+k).oninput=e=>{L[k]=+e.target.value;relock();outs()});
+$('#pred').onclick=e=>{const b=e.target.closest('[data-p]');if(!b)return;L.pred=b.dataset.p;$$('#pred .chip').forEach(c=>c.classList.toggle('on',c===b));$('#release').disabled=false};
+$('#release').onclick=()=>{L.locked=false;S.labPred++;save();const net=L.fb*L.db-L.fa*L.da;const act=Math.abs(net)<0.001?'bal':net>0?'right':'left';const names={left:'tip left',bal:'balance',right:'tip right'};const ok=act===L.pred;
+  const v=$('#verdict');v.hidden=false;v.className='verdict '+(ok?'ok':'no');
+  v.textContent=(ok?'Your prediction was right: ':'Not what you predicted: ')+`it should ${names[act]}. `+(act==='bal'?`Both sides make ${fmt(L.fa*L.da)} N m, so the moments cancel.`:`The ${net>0?'clockwise':'anticlockwise'} side makes ${fmt(Math.max(L.fa*L.da,L.fb*L.db))} N m against ${fmt(Math.min(L.fa*L.da,L.fb*L.db))} N m.`)+(L.goal&&act==='bal'&&L.goal.startsWith('Move')?' Challenge solved: 6 N × 0.20 m = 4 N × 0.30 m.':'');
+  $('#release').disabled=true;labAnim()};
+function drawLab(){
+  const W=sv.clientWidth||700,H=sv.clientHeight||380;const cx=W/2,py=H*0.62;const half=Math.min(W*0.42,340);const ph=Math.min(70,H*0.2);geo={cx,py,half,W,H};
+  const maxA=Math.asin(Math.min(0.9,(ph-6)/half))*57.3;geo.maxA=maxA;
+  const pos=d=>half*d/0.5;
+  const ticks=Array.from({length:11},(_,i)=>{const d=(i-5)/10;const x=cx+pos(d);return `<line x1="${x}" y1="${py-6}" x2="${x}" y2="${py+6}" stroke="#fff" stroke-width="2" opacity=".8"/>${W>520&&i%1===0&&i!==5?`<text x="${x}" y="${py+26}" font-size="12.5" text-anchor="middle" fill="var(--ink)" stroke="var(--mat)" stroke-width="3" paint-order="stroke" font-family="Figtree">${Math.abs(d).toFixed(1)}</text>`:''}`}).join('');
+  const load=(f,x,c,lab)=>{const h=16+f*6.5;return `<g class="ld" data-l="${lab}" style="cursor:grab"><line x1="${x}" y1="${py-9}" x2="${x}" y2="${py-9-12}" stroke="var(--ink)" stroke-width="2"/><rect x="${x-24}" y="${py-21-h}" width="48" height="${h}" rx="8" fill="${c}" stroke="var(--ink)" stroke-width="2"/>${Array.from({length:Math.floor(f/2)},(_,i)=>`<line x1="${x-24}" x2="${x+24}" y1="${py-21-h+ (i+1)*h/(Math.floor(f/2)+1)}" y2="${py-21-h+(i+1)*h/(Math.floor(f/2)+1)}" stroke="var(--ink)" stroke-opacity=".25"/>`).join('')}<text x="${x}" y="${py-30-h}" text-anchor="middle" font-size="15" font-weight="600" fill="var(--ink)" font-family="Figtree">${lab} · ${f} N</text></g>`};
+  const xa=cx-pos(L.da),xb=cx+pos(L.db);
+  sv.innerHTML=`<rect x="0" y="${py+ph}" width="${W}" height="${H-py-ph}" fill="var(--deep)" opacity=".12"/>
+   <path d="M${cx} ${py+6} L${cx-ph*0.7} ${py+ph} H${cx+ph*0.7} Z" fill="var(--leaf)" stroke="var(--ink)" stroke-width="2"/>
+   ${L.locked?`<rect x="${cx-half+10}" y="${py+8}" width="34" height="${ph-8}" rx="4" fill="var(--sun)" opacity=".9"/><rect x="${cx+half-44}" y="${py+8}" width="34" height="${ph-8}" rx="4" fill="var(--sun)" opacity=".9"/>`:''}
+   <g id="beam" transform="rotate(${L.th} ${cx} ${py})"><rect x="${cx-half}" y="${py-9}" width="${half*2}" height="18" rx="9" fill="var(--deep)"/>${ticks}${load(L.fa,xa,'var(--coral)','A')}${load(L.fb,xb,'var(--sun)','B')}</g>
+   <text x="16" y="28" font-size="14" fill="var(--muted)" font-family="Figtree">${L.locked?'Beam held by blocks. Predict, then release.':'Released'}</text>`;
+}
+function labAnim(){let last=performance.now();const step=now=>{const dt=Math.min(.033,(now-last)/1000);last=now;const net=L.fb*L.db-L.fa*L.da;
+  if(Math.abs(net)<0.001){L.om+=(-L.th*30-L.om*6)*dt}else L.om+=(net*120-L.om*1.2)*dt;
+  L.th+=L.om*dt;if(Math.abs(L.th)>geo.maxA){L.th=Math.sign(L.th)*geo.maxA;L.om=-L.om*0.25}
+  const b=$('#beam',sv);if(b)b.setAttribute('transform',`rotate(${L.th.toFixed(2)} ${geo.cx} ${geo.py})`);
+  if(!L.locked&&(Math.abs(L.om)>0.05||Math.abs(net)<0.001&&Math.abs(L.th)>0.05))requestAnimationFrame(step)};
+  if(RM){const net=L.fb*L.db-L.fa*L.da;L.th=Math.abs(net)<0.001?0:Math.sign(net)*geo.maxA;drawLab();return}requestAnimationFrame(step)}
+let drag=null;
+sv.addEventListener('pointerdown',e=>{const g=e.target.closest('.ld');if(!g)return;drag=g.dataset.l;sv.setPointerCapture(e.pointerId)});
+sv.addEventListener('pointermove',e=>{if(!drag)return;const r=sv.getBoundingClientRect();const x=e.clientX-r.left;let d=Math.round(Math.abs(x-geo.cx)/geo.half*0.5/0.05)*0.05;d=Math.min(0.5,Math.max(0.05,d));const k=drag==='A'?'da':'db';if(L[k]!==d){L[k]=+d.toFixed(2);$('#'+k).value=L[k];relock();outs()}});
+sv.addEventListener('pointerup',()=>drag=null);
+const labRO=new ResizeObserver(()=>drawLab());labRO.observe($('#labFig'));
+inits.lab=()=>{syncSliders()};
+
+/* ---------- BUILD ---------- */
+const bsv=$('#benchSvg');let bFailed=false;
+$('#designs').innerHTML=Object.entries(DESIGNS).map(([k,d])=>`<button class="design" data-d="${k}"><svg viewBox="0 0 120 56"><path d="${d.d}" fill="none" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/></svg><b>${d.name}</b><span class="note">${esc(d.note)}</span></button>`).join('');
+$('#designs').onclick=e=>{const b=e.target.closest('[data-d]');if(!b)return;S.design=b.dataset.d;S.load=0;bFailed=false;save();drawBuild()};
+$('#mats').innerHTML=MATS.map((m,i)=>`<li><label><input type="checkbox" data-m="${i}">${esc(m)}</label></li>`).join('');
+$('#bsteps').innerHTML=BSTEPS.map((m,i)=>`<li><label><input type="checkbox" data-s="${i}">${esc(m)}</label></li>`).join('');
+$('#mats').onchange=e=>{S.mats[e.target.dataset.m]=e.target.checked;save()};
+$('#bsteps').onchange=e=>{S.steps[e.target.dataset.s]=e.target.checked;save()};
+$('#lgD').innerHTML=Object.entries(DESIGNS).map(([k,d])=>`<option value="${k}">${d.name}</option>`).join('');
+function drawBench(anim){
+  const W=bsv.clientWidth||700,H=bsv.clientHeight||340;const d=DESIGNS[S.design];const gap=Math.min(W*0.5,420);const x0=W/2-gap/2,x1=W/2+gap/2;const y=H*0.5;
+  const ratio=S.load/d.fail;const sag=bFailed?H*0.22:Math.min(1,ratio)*(18+(S.design==='flat'?30:0))+(S.load?2:0);
+  const books=(x,dir)=>[0,1,2].map(i=>`<rect x="${dir<0?x-150+i*6:x-i*6}" y="${y+i*42}" width="150" height="40" rx="6" fill="${['var(--leaf)','var(--sage)','var(--sun)'][i]}" stroke="var(--ink)" stroke-opacity=".2"/>`).join('');
+  const mid=W/2;const deck=bFailed?`M${x0-30} ${y} L${mid-8} ${y+sag} M${mid+8} ${y+sag} L${x1+30} ${y}`:`M${x0-30} ${y} L${x0} ${y} Q${mid} ${y+sag*2} ${x1} ${y} L${x1+30} ${y}`;
+  const n=Math.round(S.load/50);const top=bFailed?y+sag-6:y+sag-4;
+  const discs=Array.from({length:Math.min(n,14)},(_,i)=>`<rect x="${mid-26}" y="${top-(i+1)*11}" width="52" height="10" rx="4" fill="var(--coral)" stroke="var(--ink)" stroke-width="1.5" style="${anim&&i===n-1?'animation:drop .45s cubic-bezier(.3,1.4,.5,1) both':''}"/>`).join('');
+  bsv.innerHTML=`${books(x0,-1)}${books(x1,1)}<path d="${deck}" fill="none" stroke="var(--paper)" stroke-width="10" stroke-linecap="round"/><path d="${deck}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-dasharray="${S.design==='zig'?'6 4':S.design==='tube'?'14 3':'none'}"/>${discs}${n>14?`<text x="${mid+34}" y="${top-150}" font-size="14" fill="var(--ink)" font-family="Figtree">+${n-14} more</text>`:''}${bFailed?`<text x="${mid}" y="${y-40}" text-anchor="middle" font-size="22" font-weight="700" fill="var(--coral)" font-family="Sora">Collapsed!</text>`:''}`;
+  $('#bLoad').textContent=S.load+' g';$('#bN').textContent=fmt(S.load/1000*9.8)+' N';$('#bSag').textContent=(bFailed?'–':Math.round(sag*0.6))+' mm';
+  $('#bStatus').textContent=bFailed?`Failed above ${S.load-50} g`:S.load?`Holding ${S.load} g`:'Ready to test';$('#bStatus').style.color=bFailed?'var(--coral)':'';
+  $('#bNote').textContent=d.name+': '+d.note;
+  $$('#designs .design').forEach(b=>b.classList.toggle('on',b.dataset.d===S.design));
+}
+$('#bAdd').onclick=()=>{if(bFailed)return;S.load+=50;if(S.load>DESIGNS[S.design].fail){bFailed=true;toast('The deck gave way')}save();drawBench(true)};
+$('#bRemove').onclick=()=>{if(S.load>=50){S.load-=50;bFailed=false;save();drawBench()}};
+$('#bReset').onclick=()=>{S.load=0;bFailed=false;save();drawBench()};
+const benchRO=new ResizeObserver(()=>drawBench());benchRO.observe($('#benchFig'));
+function drawLog(){$('#logBody').innerHTML=S.log.length?S.log.map((r,i)=>`<tr><td>${esc(DESIGNS[r.d]?.name||r.d)}</td><td class="n">${esc(r.m)} g</td><td class="n">${fmt(r.m/1000*9.8)} N</td><td>${esc(r.n)}</td><td><button class="btn small ghost" data-del="${i}" aria-label="Delete row">Delete</button></td></tr>`).join(''):`<tr><td colspan="5" class="note">No tests yet. Build one, test it, and record it here.</td></tr>`}
+$('#logForm').onsubmit=e=>{e.preventDefault();const m=parseFloat($('#lgM').value);if(isNaN(m)||m<0){$('#lgM').focus();return}S.log.push({d:$('#lgD').value,m,n:$('#lgN').value.trim()});$('#lgM').value='';$('#lgN').value='';save();drawLog()};
+$('#logBody').onclick=e=>{const b=e.target.closest('[data-del]');if(!b)return;S.log.splice(+b.dataset.del,1);save();drawLog()};
+$('#refl').oninput=e=>{S.refl=e.target.value;save()};
+$('#photoIn').onchange=e=>{const f=e.target.files[0];if(!f)return;const b=$('#photoBox');b.innerHTML='';const im=document.createElement('img');im.alt='Your bridge';im.src=URL.createObjectURL(f);b.appendChild(im)};
+function drawBuild(){drawBench();drawLog();$$('#mats input').forEach(i=>i.checked=!!S.mats[i.dataset.m]);$$('#bsteps input').forEach(i=>i.checked=!!S.steps[i.dataset.s]);$('#refl').value=S.refl||''}
+inits.build=drawBuild;
+
+/* ---------- CHALLENGE ---------- */
+const RUB=[['Uses moments (turning effect)',/moment|turning/i],['Takes moments about the left support',/left support|about the left|pivot|about r1|about a/i],['Uses both distances, 0.40 m and 0.10 m',/0?\.4|40 ?cm/i,/0?\.1\b|0?\.10|10 ?cm/i],['States that the moments balance',/balanc|equilibri|clockwise|equal/i]];
+$('#chGo').onclick=async()=>{
+  const v=parseFloat($('#chIn').value),ex=$('#chEx').value.trim();const out=$('#chOut');
+  if(isNaN(v)){$('#chIn').focus();return}
+  out.hidden=false;out.innerHTML='<div class="row"><span class="think"><i></i><i></i><i></i></span><span class="note">Checking your answer and reading your explanation…</span></div>';
+  await sleep(1300);
+  const ok=Math.abs(v-0.5)<=0.02;const hits=RUB.map(([n,...rs])=>rs.every(r=>r.test(ex)));const sc=hits.filter(Boolean).length;
+  S.ch={ok,v,sc,at:(S.ch?.at||0)+1};save();
+  out.innerHTML=`<div class="box ${ok?'':'warn'}"><h4>${ok?'Correct: 0.50 N':'Not quite'}</h4><p class="small">${ok?'Taking moments about the left support: R₂ × 0.40 m = 2.0 N × 0.10 m, so R₂ = 0.50 N. The left support provides the other 1.5 N.':'Hint for your next attempt: take moments about the left support, so R₁ has no turning effect there.'}</p></div>
+  <div class="box"><h4>AI feedback on your explanation: ${sc} of 4</h4><ul class="rubric">${RUB.map(([n],i)=>`<li class="${hits[i]?'y':''}"><i>${hits[i]?'✓':''}</i><span>${n}</span></li>`).join('')}</ul><p class="note" style="margin-top:8px">${ex?'AI feedback: check it with your teacher.':'Add an explanation to get feedback on your reasoning.'}</p></div>
+  <div class="row" style="justify-content:flex-end"><a class="btn" href="#progress">See my progress</a></div>`;
+};
+inits.challenge=()=>{if(S.ch){$('#chIn').value=S.ch.v}};
+
+/* ---------- PROGRESS ---------- */
+function drawProgress(){
+  const ids=pathIds();const done=ORDER.filter(id=>S.mastered[id]||known(id)).length;
+  const r=70,c=2*Math.PI*r;const f=done/6;
+  $('#ring').innerHTML=`<circle cx="90" cy="90" r="${r}" fill="none" stroke="var(--sage)" stroke-width="16"/><circle cx="90" cy="90" r="${r}" fill="none" stroke="var(--leaf)" stroke-width="16" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c*(1-f)}" transform="rotate(-90 90 90)" style="transition:stroke-dashoffset 1s"/><text x="90" y="100" text-anchor="middle" font-size="34" font-weight="700" font-family="Sora" fill="var(--ink)">${done}/6</text>`;
+  $('#ringTxt').textContent=done===6?'Every topic passed':'Topics passed or already known';
+  $('#pgGoal').textContent=S.goal?`Goal: "${S.goal}"`:'No goal set yet. Start a journey to fill this in.';
+  const used=ids.filter(id=>S.mastered[id]).map(id=>S.help[id]||0);const avg=used.length?used.reduce((a,b)=>a+b,0)/used.length:0;
+  const best=S.log.length?Math.max(...S.log.map(r=>r.m)):0;
+  $('#pgStats').innerHTML=`<div class="stat"><b>${used.length?avg.toFixed(1):'–'}</b><span>average help level (of 5)</span></div><div class="stat"><b>${S.ch?(S.ch.ok?'Passed':'Try again'):'Not yet'}</b><span>unassisted challenge</span></div><div class="stat"><b>${best?best+' g':'–'}</b><span>best bridge in your log</span></div><div class="stat"><b>${S.labPred}</b><span>lab predictions tested</span></div>`;
+  $('#pgRows').innerHTML=TOPICS.map(t=>{const k=known(t.id),m=S.mastered[t.id],h=S.help[t.id]||0;return `<div class="trow"><div><b>${t.title}</b><div class="note">${k?'Known from the quick check':m?'Passed the check':'Not passed yet'}</div></div><div><div class="meter"><i style="width:${m?Math.max(6,h/5*100):0}%;background:${h>=4?'var(--sun)':'var(--leaf)'}"></i></div><div class="note">${m?(h?'help level '+h:'no help needed'):'–'}</div></div><span class="tag ${m||k?'':'sun'}">${k?'Known':m?'Passed':'To do'}</span></div>`}).join('');
+}
+$('#copySum').onclick=async()=>{const ids=ORDER.filter(id=>S.mastered[id]);const txt=`UNLOCK progress\nGoal: ${S.goal||'-'}\nTopics passed: ${ids.map(id=>T[id].title).join(', ')||'none yet'}\nChallenge: ${S.ch?(S.ch.ok?'passed':'not yet'):'not attempted'}\nBest bridge: ${S.log.length?Math.max(...S.log.map(r=>r.m))+' g':'-'}`;try{await navigator.clipboard.writeText(txt);toast('Summary copied')}catch(e){toast('Copy is not available here')}};
+$('#resetAll').onclick=()=>{const m=document.createElement('div');m.className='modal';m.innerHTML='<div class="card pad stack"><h3>Start over?</h3><p class="muted">This clears your goal, answers, chats and test log on this device.</p><div class="row" style="justify-content:flex-end"><button class="btn ghost small" data-x="0">Cancel</button><button class="btn small" data-x="1">Start over</button></div></div>';document.body.appendChild(m);m.onclick=e=>{const b=e.target.closest('[data-x]');if(e.target===m||b){if(b&&b.dataset.x==='1'){S=JSON.parse(JSON.stringify(BLANK));dq=0;save();location.hash='goal';toast('Fresh start')}m.remove()}}};
+inits.progress=drawProgress;
+
+/* ---------- STUDIO ---------- */
+const psv=$('#penSvg');let pT=0,pPlay=false,pRaf=0,pReady=false,selPart=null;
+function penDraw(){psv.innerHTML=`<g transform="translate(20 0)">${penSVG()}</g>`;penPose(psv,pT);$$('[data-p]',psv).forEach(g=>g.style.outline='none');markSel()}
+function markSel(){$$('[data-p]',psv).forEach(g=>{g.style.filter=selPart&&g.dataset.p===selPart?'drop-shadow(0 0 6px var(--leaf))':''})}
+function setT(t){pT=Math.max(0,Math.min(4,t));$('#tScrub').value=pT;penPose(psv,pT);$('#stepCap').textContent=pReady?PSTEPS[Math.min(4,Math.round(pT))]:'Upload a photo or try the sample pen.'}
+function pLoop(){let last=performance.now();const f=now=>{if(!pPlay)return;setT(pT+(now-last)/1400);last=now;if(pT>=4){pPlay=false;$('#tIcon').innerHTML='<path d="M8 5v14l11-7z"/>';return}pRaf=requestAnimationFrame(f)};pRaf=requestAnimationFrame(f)}
+$('#tPlay').onclick=()=>{if(!pReady)return;pPlay=!pPlay;if(pPlay){if(pT>=4)setT(0);$('#tIcon').innerHTML='<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>';pLoop()}else $('#tIcon').innerHTML='<path d="M8 5v14l11-7z"/>'};
+$('#tNext').onclick=()=>{if(pReady){pPlay=false;animTo(Math.min(4,Math.floor(pT+1e-6)+1))}};
+$('#tPrev').onclick=()=>{if(pReady){pPlay=false;animTo(Math.max(0,Math.ceil(pT-1e-6)-1))}};
+$('#tScrub').oninput=e=>{if(pReady){pPlay=false;setT(+e.target.value)}else e.target.value=0};
+function animTo(to){const from=pT,s=performance.now();const f=now=>{const k=Math.min(1,(now-s)/700);setT(from+(to-from)*ease(k));if(k<1)requestAnimationFrame(f)};RM?setT(to):requestAnimationFrame(f)}
+psv.addEventListener('click',e=>{const g=e.target.closest('[data-p]');if(!g||!pReady)return;showPart(g.dataset.p)});
+function showPart(id){const p=PARTS.find(x=>x.id===id);selPart=id;markSel();$$('#partList .part').forEach(b=>b.classList.toggle('on',b.dataset.id===id));
+  $('#partInfo').innerHTML=`<div class="row" style="justify-content:space-between"><h3>${p.name}</h3><span class="tag ${p.src==='observed'?'':p.src==='documented'?'sun':'coral'}">${p.src}</span></div><p>${esc(p.info)}</p><div class="box real"><h4>The physics inside</h4><p class="small">${esc(p.link)}</p></div><a class="btn small ghost" href="#learn" data-go="${p.topic}">Learn: ${T[p.topic].title}</a>`;
+  $('#partInfo a').onclick=()=>{S.cur=p.topic;save()}}
+$('#partList').onclick=e=>{const b=e.target.closest('.part');if(b)showPart(b.dataset.id)};
+async function analyse(){
+  pReady=false;$('#anaCard').hidden=false;$('#partCard').hidden=true;const lg=$('#anaLog');lg.innerHTML='';$('#scanBar').hidden=false;setT(0);$('#stepCap').textContent='Scanning…';
+  const lines=[['Identifying the object…','Retractable ballpoint pen, 92% confident'],['Looking for manuals and teardowns…','2 sources found: manufacturer refill guide, a teardown article'],['Mapping parts and connections…','6 parts, 1 hidden part inferred'],['Checking disassembly steps…','4 reversible steps, no hazards found']];
+  for(const [a,b] of lines){const d=document.createElement('div');d.innerHTML='<span class="think"><i></i><i></i><i></i></span>';const s=document.createElement('span');s.textContent=a;d.appendChild(s);lg.appendChild(d);await sleep(850);d.innerHTML='<span class="tag">✓</span>';const s2=document.createElement('span');s2.textContent=b;d.appendChild(s2)}
+  $('#scanBar').hidden=true;pReady=true;$('#partCard').hidden=false;
+  $('#partList').innerHTML=PARTS.map(p=>`<button class="part" data-id="${p.id}"><span class="sw" style="background:${p.col}"></span><span>${p.name}</span><span class="tag ${p.src==='observed'?'':p.src==='documented'?'sun':'coral'}">${p.src}</span></button>`).join('');
+  setT(0);pPlay=true;$('#tIcon').innerHTML='<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>';pLoop();
+}
+$('#usePen').onclick=analyse;
+$('#objIn').onchange=e=>{const f=e.target.files[0];if(!f)return;const b=$('#objBox');b.innerHTML='';const im=document.createElement('img');im.alt='Your object';im.src=URL.createObjectURL(f);const n=document.createElement('span');n.className='note';n.textContent='Photo added. In this prototype, the sample pen is analysed.';b.append(im,n);analyse()};
+inits.studio=()=>{penDraw();setT(pT)};
+
+window.U={$,$$,esc,toast,RM,sleep,inits,extraDone,route,heroFrame,ready:()=>route()};
+}
+</script>
+<script>window.CHAPTERS=[[0, "Intro", "UNLOCK: learn physics by building real things"], [6.4, "Goal to path", "Tell it your goal; a quick check skips what you know"], [24.5, "Mentor", "Hints, not answers, and code-marked checks"], [37.03, "Lab", "Predict, release, explain"], [43.13, "Test bench", "Load the bridge until it gives way"], [51.73, "Studio", "Take a real object apart"], [64.03, "Challenge", "Prove it alone"], [70.43, "Build anything", "University: any goal becomes a roadmap"], [83.57, "PID tuner", "Tune a drone before it flies"]];</script>
+<script src="sims.js"></script>
+<script src="community.js"></script>
+<script src="ai.js"></script>
+<script type="module" src="studio3d.js"></script>
+<script src="tracks.js"></script>
+</body>
+</html>
