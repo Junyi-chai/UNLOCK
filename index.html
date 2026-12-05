@@ -81,8 +81,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 .nav .in{display:flex;align-items:center;gap:20px;min-height:70px;padding:0 max(5vw,18px);max-width:1300px;margin:0 auto}
 .logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:800;font-size:21px;text-decoration:none;color:var(--ink);letter-spacing:-.03em}
 .logo svg{width:34px;height:34px}
-.links{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
-.links a{padding:8px 13px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}
+.links{display:flex;gap:2px;margin-left:auto;flex-wrap:nowrap}
+.links a{padding:8px 12px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;white-space:nowrap}
+@media(max-width:1360px){.links a{padding:8px 9px;font-size:14px}}
+@media(max-width:1240px){.links a{padding:8px 7px;font-size:13.5px}}
 .links a:hover{background:var(--card2)}
 .links a.on{background:var(--forest);color:#fff}
 body[data-view=home] .nav{background:color-mix(in srgb,var(--night) 82%,transparent);border-color:rgba(228,238,178,.1)}
@@ -90,7 +92,7 @@ body[data-view=home] .nav .logo,body[data-view=home] .links a{color:#eef3e2}
 body[data-view=home] .links a:hover{background:rgba(228,238,178,.1)}
 body[data-view=home] .links a.on{background:rgba(228,238,178,.14);color:var(--lime)}
 body[data-view=home] #navStart{background:var(--lime);border-color:var(--lime);color:var(--night)}
-@media(max-width:900px){.links{display:none}.nav .btn{margin-left:auto}}
+@media(max-width:1100px){.links{display:none}.nav .btn{margin-left:auto}}
 
 /* stepper */
 .steps{display:flex;gap:4px;overflow-x:auto;padding:10px max(5vw,18px);border-bottom:1px solid var(--line);background:var(--card);scrollbar-width:none}
@@ -693,7 +695,7 @@ body[data-view=home] .nav .logo .lk,.footer .logo .lk{fill:var(--lime)}
 .menu[aria-expanded=true] path:nth-child(2){opacity:0}
 .menu[aria-expanded=true] path:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 body[data-view=home] .menu{color:#eef3e2;border-color:rgba(228,238,178,.25)}
-@media(max-width:900px){.menu{display:grid}.nav .in{position:relative}
+@media(max-width:1100px){.menu{display:grid}.nav .in{position:relative}
 .links.open{display:flex;position:absolute;left:12px;right:12px;top:calc(100% + 8px);flex-direction:column;flex-wrap:nowrap;gap:2px;padding:8px;margin:0;border-radius:18px;border:1px solid var(--line);background:#fbfdf9;box-shadow:0 18px 40px -18px rgba(18,41,31,.45)}
 .links.open a{padding:12px 16px;font-size:16px}
 body[data-view=home] .links.open{background:var(--night);border-color:rgba(228,238,178,.18)}}
@@ -739,6 +741,7 @@ body.intro-on .hero *{animation-play-state:paused!important}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="eng.css">
 </head>
 <body class="fx" data-view="home">
 
@@ -780,6 +783,7 @@ play(false);
       <a href="#home" data-to="home">Home</a>
       <a href="#explore" data-to="explore">Middle school</a>
       <a href="#uni" data-to="uni">University</a>
+      <a href="#eng" data-to="eng">Engineering</a>
       <a href="#sims" data-to="sims">Simulations</a>
       <a href="#reverse" data-to="reverse">Studio</a>
       <a href="#afterbell" data-to="afterbell">Community</a>
@@ -834,6 +838,19 @@ play(false);
           <span class="btn lime">Start a build</span>
         </a>
       </div>
+    </div>
+  </div>
+
+  <div class="band" id="beyond">
+    <div class="wrap gobeyond">
+      <div class="stack" data-rv>
+        <span class="tag">Go beyond school</span>
+        <h2>Engineering, at university level</h2>
+        <p class="lead">School projects follow your passion: you pick what to build and the mentor helps you get there. If you want more, the Engineering courses teach the full theory behind it, the way a first-year engineering degree would. Start with Foundations, then open aerospace, robotics, biomedical or any field you like.</p>
+        <div class="gb-list"><a class="chip" href="#eng/mechanical">Mechanical</a><a class="chip" href="#eng/electrical">Electrical</a><a class="chip" href="#eng/aerospace">Aerospace</a><a class="chip" href="#eng/civil">Civil</a><a class="chip" href="#eng/robotics">Robotics</a><a class="chip" href="#eng/computer">Computer</a><a class="chip" href="#eng/materials">Materials</a><a class="chip" href="#eng/energy">Energy</a><a class="chip" href="#eng/biomedical">Biomedical</a></div>
+        <div class="row"><a class="btn" href="#eng">Open Engineering</a><a class="btn ghost" href="#eng/foundations">Start with Foundations</a></div>
+      </div>
+      <a class="gb-art" href="#eng" aria-label="Open Engineering" data-rv><svg viewBox="0 0 800 480" aria-hidden="true"><path class="gbflow" d="M400 240 L400 60" stroke="#4f9a6e" stroke-width="2" fill="none" style="animation-delay:-0.0s"/><path class="gbflow" d="M400 240 L593 102" stroke="#4f9a6e" stroke-width="2" fill="none" style="animation-delay:-0.3s"/><path class="gbflow" d="M400 240 L695 209" stroke="#4f9a6e" stroke-width="2" fill="none" style="animation-delay:-0.6s"/><path class="gbflow" d="M400 240 L660 330" stroke="#4f9a6e" stroke-width="2" fill="none" style="animation-delay:-0.9s"/><path class="gbflow" d="M400 240 L503 409" stroke="#4f9a6e" stroke-width="2" fill="none" style="animation-delay:-1.2s"/><path class="gbflow" d="M400 240 L297 409" stroke="#4f9a6e" stroke-width="2" fill="none" style="animation-delay:-1.5s"/><path class="gbflow" d="M400 240 L140 330" stroke="#4f9a6e" stroke-width="2" fill="none" style="animation-delay:-1.8s"/><path class="gbflow" d="M400 240 L105 209" stroke="#4f9a6e" stroke-width="2" fill="none" style="animation-delay:-2.1s"/><path class="gbflow" d="M400 240 L207 102" stroke="#4f9a6e" stroke-width="2" fill="none" style="animation-delay:-2.4s"/><circle cx="400" cy="240" r="64" fill="#1d4a3a" stroke="#e4eeb2" stroke-width="2.5"/><text x="400" y="236" text-anchor="middle" font-size="17" font-weight="700" fill="#e4eeb2">Foundations</text><text x="400" y="257" text-anchor="middle" font-size="13" fill="#a9bfb2">start here</text><g transform="translate(400 60)"><circle r="34" fill="#16322a" stroke="#a9bfb2" stroke-width="1.6"/><circle r="12" fill="none" stroke="#e4eeb2" stroke-width="7" stroke-dasharray="4.7 4.7"/><circle r="9" fill="none" stroke="#e4eeb2" stroke-width="3"/><circle r="3" fill="#e4eeb2"/><text y="54" text-anchor="middle" font-size="15" font-weight="600" fill="#eef3e2">Mechanical</text></g><g transform="translate(593 102)"><circle r="34" fill="#16322a" stroke="#a9bfb2" stroke-width="1.6"/><path d="M3 -15 L-8 2 H1 L-3 15 L9 -3 H0 Z" fill="#e4eeb2"/><text y="54" text-anchor="middle" font-size="15" font-weight="600" fill="#eef3e2">Electrical</text></g><g transform="translate(695 209)"><circle r="34" fill="#16322a" stroke="#a9bfb2" stroke-width="1.6"/><path d="M-15 3 L15 -10 L4 13 L1 4 Z" fill="none" stroke="#e4eeb2" stroke-width="2.6" stroke-linejoin="round"/><path d="M1 4 L15 -10" stroke="#e4eeb2" stroke-width="2.6"/><text y="54" text-anchor="middle" font-size="15" font-weight="600" fill="#eef3e2">Aerospace</text></g><g transform="translate(660 330)"><circle r="34" fill="#16322a" stroke="#a9bfb2" stroke-width="1.6"/><path d="M-16 10 H16 M-13 10 Q0 -16 13 10 M-6 10 V-1 M6 10 V-1 M0 10 V-4" fill="none" stroke="#e4eeb2" stroke-width="2.6" stroke-linecap="round"/><text y="54" text-anchor="middle" font-size="15" font-weight="600" fill="#eef3e2">Civil</text></g><g transform="translate(503 409)"><circle r="34" fill="#16322a" stroke="#a9bfb2" stroke-width="1.6"/><path d="M-14 13 H2 M-6 13 L-6 0 L8 -9 L14 -3 M8 -9 L12 -15" fill="none" stroke="#e4eeb2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="-6" cy="0" r="3" fill="#e4eeb2"/><circle cx="8" cy="-9" r="3" fill="#e4eeb2"/><text y="54" text-anchor="middle" font-size="15" font-weight="600" fill="#eef3e2">Robotics</text></g><g transform="translate(297 409)"><circle r="34" fill="#16322a" stroke="#a9bfb2" stroke-width="1.6"/><rect x="-9" y="-9" width="18" height="18" rx="3" fill="none" stroke="#e4eeb2" stroke-width="2.6"/><path d="M-4 -9V-14M4 -9V-14M-4 9V14M4 9V14M-9 -4H-14M-9 4H-14M9 -4H14M9 4H14" stroke="#e4eeb2" stroke-width="2.2" stroke-linecap="round"/><text y="54" text-anchor="middle" font-size="15" font-weight="600" fill="#eef3e2">Computer</text></g><g transform="translate(140 330)"><circle r="34" fill="#16322a" stroke="#a9bfb2" stroke-width="1.6"/><path d="M-10 -10 L10 -10 L10 10 L-10 10 Z M-10 -10 L10 10 M10 -10 L-10 10" fill="none" stroke="#a9bfb2" stroke-width="1.6"/><circle cx="-10" cy="-10" r="3.5" fill="#e4eeb2"/><circle cx="10" cy="-10" r="3.5" fill="#e4eeb2"/><circle cx="10" cy="10" r="3.5" fill="#e4eeb2"/><circle cx="-10" cy="10" r="3.5" fill="#e4eeb2"/><circle r="3.5" fill="#f0a173"/><text y="54" text-anchor="middle" font-size="15" font-weight="600" fill="#eef3e2">Materials</text></g><g transform="translate(105 209)"><circle r="34" fill="#16322a" stroke="#a9bfb2" stroke-width="1.6"/><path d="M0 15 V0" stroke="#e4eeb2" stroke-width="2.6" stroke-linecap="round"/><g class="spin"><path d="M0 0 L-2 -14 L2 -14 Z M0 0 L13 6 L11 9 Z M0 0 L-11 9 L-13 6 Z" fill="#e4eeb2"/><circle r="2.6" fill="#12291f"/></g><text y="54" text-anchor="middle" font-size="15" font-weight="600" fill="#eef3e2">Energy</text></g><g transform="translate(207 102)"><circle r="34" fill="#16322a" stroke="#a9bfb2" stroke-width="1.6"/><path d="M-16 1 H-8 L-4 -10 L2 12 L6 1 H16" fill="none" stroke="#e4eeb2" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><text y="54" text-anchor="middle" font-size="15" font-weight="600" fill="#eef3e2">Biomedical</text></g></svg></a>
     </div>
   </div>
 
@@ -1110,6 +1127,8 @@ play(false);
 </section>
 
 <!-- ========== PROGRESS ========== -->
+<section class="view" id="v-eng" hidden><div id="engRoot"></div></section>
+
 <section class="view band" id="v-progress" hidden>
   <div class="app">
     <div class="apphead"><div><h1 id="pgTitle">Your progress</h1><p class="lead" style="margin-top:10px" id="pgGoal"></p></div>
@@ -1170,6 +1189,12 @@ play(false);
         <h2>Build anything. The AI plans every step.</h2>
         <p>Drones, robot arms, rockets, smart gadgets: describe it and get a step-by-step roadmap of exactly what to learn, with checks, simulators and a parts list.</p>
         <span class="btn lime">Start a build</span>
+      </a>
+      <a class="tp eng" href="#eng" data-track="eng">
+        <span class="tp-age">Want to go further?</span>
+        <h2>Engineering: the full theory, at university level</h2>
+        <p>Ten courses from Foundations to aerospace, robotics and biomedical engineering. Long lessons with derivations, worked examples, live labs and marked questions. Each lesson opens when you have mastered the ones before it.</p>
+        <span class="btn ghost">Open Engineering</span>
       </a>
     </div>
   </div>
@@ -1283,7 +1308,7 @@ play(false);
 <footer class="footer band">
   <div class="wrap cols">
     <div class="stack"><div class="logo"><svg viewBox="0 0 472 100" role="img" aria-label="UNLOCK"><g fill="none" stroke="currentColor" stroke-width="26"><path d="M13 0V65A22 22 0 0 0 57 65V0"/><path d="M377 40V35A22 22 0 0 0 333 35V65A22 22 0 0 0 377 65V60"/></g><g fill="currentColor"><path d="M82 0H112L126 38V0H152V100H122L108 62V100H82Z"/><path d="M164 0H190V74H222V100H164Z"/><path d="M402 0H428V34L442 0H472L448 50L472 100H442L428 66V100H402Z"/></g><path class="lk" fill-rule="evenodd" d="M230 39A39 39 0 0 1 308 39V61A39 39 0 0 1 230 61ZM262.5 51.2A11 11 0 1 1 275.5 51.2L281 76H257Z"/></svg></div><p style="max-width:44ch">An AI mentor that turns science into things students can build, from middle school to university. An AIMS Entrepreneurship Challenge project.</p><p class="small" style="opacity:.75">Prototype. Opened in Claude, the mentor, roadmaps and Studio use live Claude on your own account; elsewhere a built-in offline engine answers and says so. Community members, rooms and some figures are sample data. Sign-in stays on this device.</p></div>
-    <div class="stack small"><b>Explore</b><a href="#goal">Start a journey</a><a href="#explore">Middle school projects</a><a href="#uni">Build anything</a><a href="#sims">Simulation lab</a><a href="#uni-lab">Engineering lab</a><a href="#reverse">Reverse Engineering Studio</a><a href="#studio">Pen design demo</a><a href="#afterbell">AfterBell community</a><a href="#join">Sign in</a></div>
+    <div class="stack small"><b>Explore</b><a href="#goal">Start a journey</a><a href="#explore">Middle school projects</a><a href="#uni">Build anything</a><a href="#eng">Engineering courses</a><a href="#sims">Simulation lab</a><a href="#uni-lab">Engineering lab</a><a href="#reverse">Reverse Engineering Studio</a><a href="#studio">Pen design demo</a><a href="#afterbell">AfterBell community</a><a href="#join">Sign in</a></div>
     <div class="stack small"><b>Contact</b><p>Team UNLOCK, through your school's AIMS Entrepreneurship Challenge coordinator.</p><a href="#home" data-replay>Replay the opening film</a></div>
   </div>
 </footer>
@@ -1402,7 +1427,7 @@ const pathIds=()=>{const l=ORDER.filter(id=>!known(id));return l.length?l:['equi
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
 
 /* ---------- routing ---------- */
-const VIEWS=['home','start','explore','goal','diagnostic','path','learn','lab','build','challenge','progress','studio','uni','uni-lab','uni-build','sims','join','afterbell','reverse'];
+const VIEWS=['eng','home','start','explore','goal','diagnostic','path','learn','lab','build','challenge','progress','studio','uni','uni-lab','uni-build','sims','join','afterbell','reverse'];
 const USTEPS=[['uni','Roadmap'],['uni-lab','Engineering lab'],['uni-build','Parts and build']];
 const extraDone={};
 const STEPS=[['goal','Goal'],['diagnostic','Quick check'],['path','Path'],['learn','Learn'],['lab','Lab'],['build','Build'],['challenge','Challenge'],['progress','Progress']];
@@ -1412,7 +1437,7 @@ function updSteps(v){v=v||location.hash.slice(1);const st=$('#steps');const SET=
   const dn=id=>extraDone[id]?extraDone[id]():doneStep(id);
   if(SET)st.innerHTML=SET.map(([id,n],i)=>`<a href="#${id}" class="${id===v?'on':''} ${dn(id)?'done':''}"><i>${dn(id)?'✓':i+1}</i>${n}</a>`).join('')}
 function route(){
-  let v=location.hash.slice(1);if(!VIEWS.includes(v))v='home';
+  let v=location.hash.slice(1);if(/^eng\//.test(v))v='eng';if(!VIEWS.includes(v))v='home';
   $$('.view').forEach(e=>e.hidden=e.id!=='v-'+v);document.body.dataset.view=v;
   const NAV={explore:'explore',goal:'explore',diagnostic:'explore',path:'explore',learn:'explore',build:'explore',challenge:'explore',uni:'uni','uni-build':'uni','uni-lab':'sims',lab:'sims',sims:'sims',afterbell:'afterbell',reverse:'reverse',studio:'reverse'};$$('.links a').forEach(a=>a.classList.toggle('on',a.dataset.to===(NAV[v]||v)));
   updSteps(v);
@@ -1777,6 +1802,8 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
 <script type="module" src="studio3d.js"></script>
 <script type="module" src="intro3d.js"></script>
 <script type="module" src="hero3d.js"></script>
+<script src="eng-expr.js"></script>
+<script src="eng.js"></script>
 <script src="tracks.js"></script>
 </body>
 </html>

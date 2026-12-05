@@ -34,7 +34,7 @@ st.textContent=`
 .cm-av.lg{width:64px;height:64px;font-size:27px}.cm-av.sm{width:28px;height:28px;font-size:12.5px;border:2px solid var(--card)}
 .cm-pf{position:relative;display:flex;align-items:center}
 .cm-in,.cm-pbtn{display:inline-flex;align-items:center;gap:8px;min-height:40px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:15px;text-decoration:none;cursor:pointer}
-.cm-in{padding:0 15px 0 10px}.cm-in svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+.cm-in{padding:0 15px 0 10px;white-space:nowrap}.cm-in svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
 .cm-pbtn{padding:3px 14px 3px 3px}.cm-pbtn:hover,.cm-in:hover{border-color:var(--fern)}
 body[data-view=home] .cm-in,body[data-view=home] .cm-pbtn{background:rgba(228,238,178,.08);border-color:rgba(228,238,178,.22);color:#eef3e2}
 .cm-pn{max-width:12ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

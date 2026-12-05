@@ -447,6 +447,7 @@ async function openNode(id,scroll){
    <div class="checkq" id="dCheck"><b>Check: ${esc(t.c.q)}</b>
     ${t.c.o?`<div class="choices">${t.c.o.map((o,i)=>`<button class="choice" data-o="${i}"><b>${'ABC'[i]}</b>${esc(o)}</button>`).join('')}</div>`:`<div class="ans"><input type="number" step="any" id="dAns" placeholder="Your answer" aria-label="Your answer">${t.c.u?`<span class="u">${esc(t.c.u)}</span>`:'<span></span>'}<button class="btn" id="dGo">Check</button></div>`}
     <p class="fb" id="dFb" aria-live="polite">${isDone(t)?(isKnown(t)?'Skipped because you said you know this. Try the check anyway if you like.':'Passed. This step counts towards your build.'):''}</p></div>`;
+  if(U.engDeeper)U.engDeeper(t.t+' '+t.what+' '+(t.why||''),pane);
   const ol=$('#dSteps');
   if(D.seen[id]||RM){ol.innerHTML=t.steps.map(x=>`<li>${esc(x)}</li>`).join('')}
   else{D.seen[id]=1;dsave();for(const x of t.steps){const li=document.createElement('li');ol.appendChild(li);await typeInto(li,x)}}
@@ -500,6 +501,7 @@ function dreply(q){const n=nowNode(),p=proj();
   if(/next|what.*learn|where.*start|what now|stuck/i.test(q))return[n?`Next up: ${n.t}. 1) ${n.steps[0]} 2) ${n.steps[1]} 3) ${n.steps[2]}`:'You\'ve finished the roadmap. Head to the build guide.'];
   return[n?`Good question. For your ${p.name.toLowerCase()}, it connects to ${n.t.toLowerCase()}, your next step. Start here: ${n.steps[0]}`:'Good question. Check the build guide, then ask me about any step.']}
 $('#dForm').onsubmit=async e=>{e.preventDefault();const q=$('#dIn').value.trim();if(!q)return;$('#dIn').value='';const b=$('#dChat');b.appendChild(msgEl('me',q));D.chat.push(['me',q]);b.scrollTop=b.scrollHeight;
+  if(U.engSuggest)U.engSuggest(q,b,proj()?proj().name:'');
   if(U.ai.state()==='live'){const d=msgEl('ai','');b.appendChild(d);d.lastChild.textContent='Thinking…';b.scrollTop=b.scrollHeight;$('#dForm button').disabled=true;
     try{const {text}=await U.ai.text(mentorTurns(q),{cache:false,modelTier:'quick',onText:({text})=>{renderAiMsg(d,text);b.scrollTop=b.scrollHeight}});renderAiMsg(d,text);D.chat.push(['ai',text]);if(D.chat.length>30)D.chat.shift();dsave();$('#dForm button').disabled=false;return}
     catch(err){d.remove();$('#dForm button').disabled=false;if(err&&err.code==='rate_limited'){mentor(U.ai.why(err));return}}}
