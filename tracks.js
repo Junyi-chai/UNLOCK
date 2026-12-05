@@ -22,15 +22,15 @@ ${prop(-190)}${prop(190)}
 <rect x="-80" y="-30" width="160" height="34" rx="12" fill="#1d4a3a" stroke="#e4eeb2" stroke-opacity=".45" stroke-width="1.5"/>
 <rect x="-56" y="4" width="112" height="16" rx="5" fill="#d9bf7a"/><text x="0" y="16" text-anchor="middle" font-size="10" font-family="Figtree" font-weight="700" fill="#12291f">4S 1500 mAh</text>
 <circle cx="64" cy="-13" r="9" fill="#12291f" stroke="#e4eeb2" stroke-width="2"/><circle cx="64" cy="-13" r="3.5" fill="#e4eeb2"/>
-<circle cx="-50" cy="-13" r="3" fill="#f0a173"><animate attributeName="opacity" values="1;.2;1" dur="1s" repeatCount="indefinite"/></circle>
+<circle cx="-50" cy="-13" r="3" fill="#f0a173"/>
 <path d="M-120 -8 L-140 36 M120 -8 L140 36" stroke="#3d5f4f" stroke-width="5" stroke-linecap="round"/>
-<g filter="url(#glow)"><line id="dTL" x1="-190" x2="-190" y1="-50" stroke="#e4eeb2" stroke-width="7" marker-end="url(#ag)"/><line id="dTR" x1="190" x2="190" y1="-50" stroke="#e4eeb2" stroke-width="7" marker-end="url(#ag)"/></g>
+<g><line id="dTL" x1="-190" x2="-190" y1="-50" stroke="#e4eeb2" stroke-width="7" marker-end="url(#ag)"/><line id="dTR" x1="190" x2="190" y1="-50" stroke="#e4eeb2" stroke-width="7" marker-end="url(#ag)"/></g>
 <text class="lbl" id="dLL" x="-250" y="-90" font-size="22" font-family="Figtree" font-weight="700" fill="#e4eeb2">T₁</text><text class="lbl" id="dLR" x="222" y="-90" font-size="22" font-family="Figtree" font-weight="700" fill="#e4eeb2">T₂</text></g>
-<g filter="url(#glow)"><line id="dW" stroke="#f0a173" stroke-width="7" marker-end="url(#ah)"/></g>
+<g><line id="dW" stroke="#f0a173" stroke-width="7" marker-end="url(#ah)"/></g>
 <text class="lbl" id="dWl" font-size="22" font-family="Figtree" font-weight="700" fill="#f0a173">W</text>`;
 hero.appendChild(dg);
 U.heroMode='bridge';
-const RD={bridge:['Left support pushes up',"The toy car's weight",'Right support pushes up','2.0 N'],drone:['Left motor pair pushes up','The drone\'s weight (1.0 kg)','Right motor pair pushes up','9.8 N']};
+const RD={bridge:['Left support pushes up',"Weight of the 200 g load",'Right support pushes up','2.0 N'],drone:['Left motor pair pushes up','The drone\'s weight (1.0 kg)','Right motor pair pushes up','9.8 N']};
 function setHero(m,user){U.heroMode=m;$('#bridgeG').style.display=m==='bridge'?'':'none';dg.style.display=m==='drone'?'':'none';
   const r=RD[m];$('#rS1').textContent=r[0];$('#rSW').textContent=r[1];$('#rS2').textContent=r[2];$('#rW').textContent=r[3];
   $$('#heroTrack button').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));$('#heroTrack').dataset.mode=m;
@@ -608,7 +608,6 @@ const revIO=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){e
 function watchReveals(){$$('[data-rv]:not(.in)').forEach(el=>revIO.observe(el))}
 watchReveals();
 const heroEl=$('.hero');
-heroEl.addEventListener('pointermove',e=>{const r=heroEl.getBoundingClientRect();heroEl.style.setProperty('--mx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');heroEl.style.setProperty('--my',((e.clientY-r.top)/r.height*100).toFixed(1)+'%')});
 /* count up numbers in the class table once visible */
 const cntIO=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;cntIO.unobserve(en.target);en.target.classList.add('in')}),{threshold:.3});
 $$('.cls,.trackcards').forEach(el=>cntIO.observe(el));

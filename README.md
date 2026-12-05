@@ -8,7 +8,7 @@ This is a working prototype: a static website with no build step and no server c
 
 | Area | Route | What it does |
 |---|---|---|
-| Home | `#home` | Introduction, demo videos, the Discover → Learn → Experiment → Apply → Create → Reflect journey |
+| Home | `#home` | Opening film, introduction, demo videos, the Discover → Learn → Experiment → Apply → Create → Reflect journey |
 | Middle school track | `#explore`, `#goal`, `#path`, `#learn`, `#build`, `#challenge` | Guided projects with a learning path, mentor and challenges |
 | University track | `#uni`, `#uni-build` | "Build anything": type a goal, get a step-by-step roadmap with topics, parts and build steps |
 | Simulations | `#sims` | Six physics simulations using predict → change → observe → explain → new problem |
@@ -46,5 +46,8 @@ When the page is opened as a Claude artifact, the mentor, the university roadmap
 - `ai.js`: the single place that talks to Claude, plus validation helpers
 - `community.js`: sign-in, onboarding and AfterBell
 - `studio3d.js`, `studio-models.js`: Reverse Engineering Studio and its sample models
+- `intro3d.js`: the opening film (shown once per tab, skippable, off for reduced motion)
+- `hero3d.js`: the live exploded drone on the home page
+- `drone.js`: the drone's parts, shared by the film and the home page
 - `vendor/`: Three.js 0.170.0 (MIT licence, see `vendor/THREE-LICENSE.txt`)
 - `media/`: demo videos and posters

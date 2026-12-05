@@ -155,7 +155,7 @@ const css=document.createElement('style');css.textContent=`
 .re-parts li:hover{background:var(--card2)}.re-parts li.sel{background:#eaf3ff;border-color:#3d8bfd}.re-parts li.cur{box-shadow:inset 3px 0 0 #3d8bfd}
 .re-parts li small{display:block;color:var(--muted);font-size:11.5px}.re-parts button{border:0;background:none;cursor:pointer;font-size:14px;opacity:.7}
 .re-view{display:grid;gap:12px;min-width:0}
-.re-vp{position:relative;height:min(62vh,600px);border-radius:20px;overflow:hidden;background:radial-gradient(120% 100% at 50% 10%,#335a4a 0%,#1a3128 55%,#10201a 100%);touch-action:none}
+.re-vp{position:relative;height:min(62vh,600px);border-radius:20px;overflow:hidden;background:#1b3a2d;touch-action:none}
 .re-vp canvas{display:block}.re-cv{position:absolute;inset:0}
 .re-hud{position:absolute;left:16px;right:16px;top:14px;flex-wrap:wrap;display:flex;gap:10px;align-items:center;z-index:2;color:#eef3e2;pointer-events:none}.re-hud b{font-family:var(--display);font-size:18px}
 .re-tag{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(240,161,115,.2);color:#f6c7a8}.re-tag.ai{background:rgba(61,139,253,.22);color:#b9d6ff}
@@ -174,7 +174,7 @@ const css=document.createElement('style');css.textContent=`
 .re-info{position:sticky;top:90px;max-height:calc(100vh - 110px);overflow:auto}
 .re-info h3{font-size:22px}.re-info h4{margin:0 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
 .re-chips{display:flex;flex-wrap:wrap;gap:6px}.re-chips span{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--lime);color:var(--forest);font-weight:600}
-.re-conf{height:6px;border-radius:999px;background:var(--card2);overflow:hidden}.re-conf i{display:block;height:100%;background:linear-gradient(90deg,#f0a173,#2f6b54)}
+.re-conf{height:6px;border-radius:999px;background:var(--card2);overflow:hidden}.re-conf i{display:block;height:100%;background:#2f6b54}
 .re-edit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.re-edit input{width:100%;box-sizing:border-box;padding:6px 8px;border-radius:8px;border:1.5px solid var(--line);font:inherit;font-size:13px}
 .re-lower{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;margin-top:16px}
 .re-steps{margin:0;padding:0;list-style:none;display:grid;gap:6px;counter-reset:s}

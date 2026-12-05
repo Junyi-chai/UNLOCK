@@ -59,7 +59,7 @@ body[data-view=home] .cm-in,body[data-view=home] .cm-pbtn{background:rgba(228,23
 .cm-steps li.on{color:var(--ink)}.cm-steps li.on i{background:var(--forest);border-color:var(--forest);color:#fff}
 .cm-steps li.done i{background:var(--fern);border-color:var(--fern);color:#fff}
 .cm-bar{height:6px;border-radius:9px;background:var(--sage);overflow:hidden}
-.cm-bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--fern),var(--gold));transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.cm-bar i{display:block;height:100%;border-radius:9px;background:var(--fern);transition:width .6s cubic-bezier(.2,.8,.2,1)}
 .cm-stage{padding:clamp(22px,3.4vw,40px) clamp(18px,3vw,30px) 8px;min-height:340px}
 .cm-stage.enter{animation:cmIn .45s cubic-bezier(.2,.8,.2,1) both}
 .cm-stage>*+*{margin-top:18px}.cm-stage>.cm-fs+.cm-fs{margin-top:24px}
@@ -100,7 +100,7 @@ body[data-view=home] .cm-in,body[data-view=home] .cm-pbtn{background:rgba(228,23
 .cm-confirm{padding:14px 16px;border-radius:14px;background:#fbf0e8;border:1px solid #efcdb6}
 @media(max-width:820px){.cm-me,.cm-optg,.cm-two{grid-template-columns:1fr}.cm-loop{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.cm-steps span{display:none}.cm-steps li.on span{display:inline}.cm-loop{grid-template-columns:1fr}.cm-loop li{padding:11px 12px}.cm-rec{grid-template-columns:1fr}.cm-rec i{justify-self:start}.cm-foot .note{display:none}}
-.cm-hero{border-radius:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,3vw,40px);align-items:center;padding:clamp(24px,4vw,56px);background:radial-gradient(55% 70% at 76% 48%,rgba(228,238,178,.17),transparent 70%),radial-gradient(50% 60% at 0% 100%,rgba(47,107,84,.5),transparent 70%),var(--night);overflow:hidden}
+.cm-hero{border-radius:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,3vw,40px);align-items:center;padding:clamp(24px,4vw,56px);background:var(--night);overflow:hidden}
 .cm-hero h1{font-size:clamp(38px,5vw,64px);letter-spacing:-.045em;color:#fbfcf4}.cm-hero h1 em{font-style:normal;color:var(--lime)}
 .cm-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);margin-top:26px}
 .cm-stats div{padding:14px 4px 0;display:grid}.cm-stats div+div{padding-left:clamp(10px,2vw,22px);border-left:1px solid var(--line)}
@@ -114,7 +114,7 @@ body[data-view=home] .cm-in,body[data-view=home] .cm-pbtn{background:rgba(228,23
 .cm-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}
 .cm-sec{margin-top:clamp(44px,6vw,80px)}.cm-sec>.cm-hd{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px;margin-bottom:22px}
 .cm-sample{display:inline-flex;gap:8px;align-items:center;font-size:13.5px;color:var(--muted)}.cm-sample::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--gold)}
-.cm-ch{display:grid;grid-template-columns:minmax(0,1.4fr) auto auto;gap:18px 28px;align-items:center;padding:clamp(18px,2.6vw,28px);border-radius:22px;background:linear-gradient(110deg,var(--lime),#f3ead0);color:var(--night);margin-top:22px}
+.cm-ch{display:grid;grid-template-columns:minmax(0,1.4fr) auto auto;gap:18px 28px;align-items:center;padding:clamp(18px,2.6vw,28px);border-radius:22px;background:var(--lime);color:var(--night);margin-top:22px}
 .cm-ch h3{font-size:clamp(20px,2.2vw,26px)}.cm-ch p{font-size:14.5px;color:#3d5148}
 .cm-cd{display:flex;gap:8px}.cm-cd div{display:grid;text-align:center;min-width:54px;padding:6px 4px;border-radius:12px;background:rgba(18,41,31,.08)}
 .cm-cd b{font:700 26px/1.1 var(--display);font-variant-numeric:tabular-nums}.cm-cd span{font-size:11.5px;color:#3d5148}
@@ -208,7 +208,7 @@ function hello(){
   const d=document.createElement('aside');d.className='cm-hello';d.setAttribute('aria-label','Welcome');
   d.innerHTML='<p><b>New here?</b> See how UNLOCK works and set up your profile.</p><a class="btn lime small" href="#join">Take the 1-minute intro</a><button class="x" aria-label="Dismiss">×</button>';
   const bye=()=>{LS.set(IK,true);d.remove()};d.querySelector('.x').onclick=bye;d.querySelector('a').onclick=bye;document.body.appendChild(d)}
-setTimeout(hello,1400);
+setTimeout(hello,4200);
 
 /* ---------- onboarding wizard ---------- */
 const STEPS=['Intro','Sign in','About you','Interests','Done'];

@@ -10,8 +10,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* UNLOCK design plan (frontend-design skill)
-   IDEA     a greenhouse lab at dusk: the AI lives in the glow, the work happens on sage paper
-   PICTURE  a paper bridge on a dark forest stage, a toy car rolling across, support forces glowing lime
+   IDEA     a greenhouse lab at dusk: flat forest panels where the AI speaks, the work happens on sage paper
+   PICTURE  a paper bridge on a dark forest stage, a 200 g load sliding across, support forces in lime
    COLOUR   Forest night #12291f, Forest #1d4a3a, Fern #2f6b54, Sage paper #f3f7f1,
             Lime glow #e4eeb2, Gold #a8822c (+ Apricot #c2622f for weight and warnings)
    TYPE     Bricolage Grotesque for display and numbers, Figtree for reading
@@ -668,6 +668,61 @@ table.log td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:no
 ::view-transition-new(root){animation:vtin .35s cubic-bezier(.2,.8,.2,1) both}
 @keyframes vtout{to{opacity:0}}
 @keyframes vtin{from{opacity:0;transform:translateY(12px)}}
+/* ================= enhancements: flat surfaces, opening animation, cleaner artwork ================= */
+/* no glows or blended gradients: dark panels are one flat forest colour */
+.hero,.closing,.unihero,.teaser,.player,#penFig,.qfig,.tcard.night,.tp.night,.mentor.night{background:var(--night)}
+.ctl{background:rgba(18,41,31,.55)}
+#motes,.paper-edge,.teaser .scanline{display:none}
+.btn.lime::after{display:none}
+.bigplay span{box-shadow:0 0 0 12px rgba(228,238,178,.14)}
+.avatar,.avatar.sm{box-shadow:0 0 0 5px rgba(228,238,178,.14)}
+.scan{box-shadow:none}
+.dnode.now i{animation:none}
+.hero{padding-bottom:clamp(8px,1.5vw,20px)}
+.hero h1{letter-spacing:-.035em;line-height:.96}
+.hero h1 em svg{display:none}
+/* wordmark */
+.logo svg{width:auto;height:24px;display:block;overflow:visible}
+.logo .lk{fill:var(--fern)}
+body[data-view=home] .nav .logo .lk,.footer .logo .lk{fill:var(--lime)}
+/* opening film */
+#intro{position:fixed;inset:0;z-index:200;background:#08140f;cursor:pointer;overflow:hidden}
+#intro canvas{display:block;width:100%;height:100%}
+.in-cap{position:absolute;left:clamp(24px,6.5vw,96px);right:clamp(24px,6.5vw,96px);bottom:clamp(64px,13vh,128px);color:#fbfcf4;opacity:0;transform:translateY(10px);transition:opacity .55s ease,transform .9s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.in-cap.on{opacity:1;transform:none}
+.in-cap b,.in-cap span{text-shadow:0 0 14px rgba(8,20,15,.55)}
+@media(max-width:700px){#intro::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(rgba(8,20,15,0),rgba(8,20,15,.82) 62%);pointer-events:none}.in-cap,.in-skip{z-index:1}}
+.in-cap b{display:block;font:600 clamp(38px,6.4vw,92px)/1 var(--display);letter-spacing:-.035em;margin-bottom:.22em}
+.in-cap b.mark svg{display:block;height:clamp(40px,6.2vw,84px);width:auto;overflow:visible}
+.in-cap b.mark .lk{fill:var(--lime)}
+.in-cap span{display:block;font:500 clamp(15px,1.5vw,20px)/1.4 Figtree,system-ui,sans-serif;color:rgba(228,238,178,.86);max-width:34ch}
+.in-cap.mid{top:50%;bottom:auto;transform:translateY(-50%);text-align:center}
+.in-cap.mid b.mark svg{margin:0 auto}.in-cap.mid span{margin:0 auto}
+.in-skip{position:absolute;right:clamp(16px,3vw,36px);bottom:clamp(16px,3vw,32px);font:600 13px/1 Figtree,system-ui,sans-serif;color:rgba(251,252,244,.82);background:rgba(251,252,244,.08);border:1px solid rgba(251,252,244,.22);border-radius:999px;padding:9px 16px;cursor:pointer}
+.in-skip:hover,.in-skip:focus-visible{background:rgba(251,252,244,.16);color:#fff}
+body.intro-on{overflow:hidden}
+body.intro-on .hero *{animation-play-state:paused!important}
+/* studio teaser: a live exploded view */
+.teaser{min-height:clamp(380px,38vw,500px)}
+.hero3d{position:absolute;inset:0}
+.hero3d canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+.hero3d canvas:active{cursor:grabbing}
+.h3d-labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.h3d-l{position:absolute;left:0;top:0;white-space:nowrap;opacity:0;will-change:transform,opacity}
+.h3d-lines{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.h3d-lines polyline{fill:none;stroke:#eef3e2;stroke-opacity:.55;stroke-width:1.3}
+.h3d-lines circle{fill:var(--lime)}
+.h3d-l div{display:grid;line-height:1.15}
+.h3d-l b{font-size:14.5px;font-weight:700;color:#fbfcf4}
+.h3d-l span{font-size:13px;color:var(--lime)}
+.h3d-toggle{position:absolute;left:16px;bottom:16px;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px 0 13px;border-radius:999px;border:1.5px solid rgba(228,238,178,.35);background:var(--night);color:#eef3e2;font-weight:600;font-size:14.5px;cursor:pointer}
+.h3d-toggle:hover{border-color:var(--lime)}
+.h3d-toggle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.teaser.no3d{min-height:0}
+.teaser.no3d .hero3d,.teaser.no3d .h3d-toggle{display:none}
+.teaser:not(.no3d) .teaser-fallback{display:none}
+@media(max-width:820px){#v-home .grid2{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:600px){.h3d-l b{font-size:13px}.h3d-l span{font-size:12px}.teaser{min-height:430px}}
 @media(prefers-reduced-motion:reduce){[data-rv],[data-rv] *{opacity:1!important;transform:none!important;clip-path:none!important}}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;animation-delay:0s!important;transition:none!important}}
@@ -675,12 +730,40 @@ table.log td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:no
 </head>
 <body class="fx" data-view="home">
 
+<script>
+/* Opening film: this builds the overlay, captions and Skip button straight away; intro3d.js draws the film into it.
+   Shown once per tab, never with reduced motion. If the film cannot start, the wordmark shows briefly instead. */
+(function(){
+function play(force){
+ var h=location.hash,seen=0;try{seen=sessionStorage.getItem('unlock.film')}catch(e){}
+ if(!force&&(window.__noIntro||seen||(h&&h!=='#home')||matchMedia('(prefers-reduced-motion: reduce)').matches))return;
+ if(window.__intro&&!window.__intro.done)return;
+ try{sessionStorage.setItem('unlock.film','1')}catch(e){}
+ var el=document.createElement('div');el.id='intro';el.setAttribute('role','dialog');el.setAttribute('aria-label','Opening film');
+ el.innerHTML='<canvas></canvas><div class="in-cap" aria-live="polite"><b></b><span></span></div><button type="button" class="in-skip">Skip</button>';
+ document.body.appendChild(el);document.body.classList.add('intro-on');
+ var I=window.__intro={el:el,done:false,started:false,claimed:false,finish:finish,fallback:fallback},timers=[];
+ function finish(ms){if(I.done)return;I.done=true;timers.forEach(clearTimeout);off();
+  el.style.transition='opacity '+ms+'ms cubic-bezier(.4,0,.6,1)';el.style.opacity='0';el.style.pointerEvents='none';document.body.classList.remove('intro-on');
+  setTimeout(function(){el.remove();window.__introDone=true;document.dispatchEvent(new Event('unlock:intro'))},ms)}
+ function fallback(){if(I.done||I.started)return;I.claimed=true;var c=el.querySelector('.in-cap'),b=c.firstChild,l=document.querySelector('.nav .logo svg');
+  if(l){b.appendChild(l.cloneNode(true));b.classList.add('mark')}else b.textContent='UNLOCK';
+  c.lastChild.textContent='Learn physics by building real things';c.classList.add('on','mid');timers.push(setTimeout(function(){finish(600)},1500))}
+ function skip(e){if(e&&e.type==='keydown'&&(e.key==='Tab'||e.metaKey||e.ctrlKey||e.altKey))return;finish(220)}
+ function off(){removeEventListener('keydown',skip,true);removeEventListener('wheel',skip);el.removeEventListener('pointerdown',skip)}
+ el.addEventListener('pointerdown',skip);addEventListener('keydown',skip,true);addEventListener('wheel',skip,{passive:true});
+ timers.push(setTimeout(fallback,2600),setTimeout(function(){finish(300)},14000));
+ if(window.__film)window.__film();
+}
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('[data-replay]');if(a){e.preventDefault();window.__playIntro()}});
+window.__playIntro=function(){if(location.hash&&location.hash!=='#home')location.hash='#home';scrollTo(0,0);play(true)};
+play(false);
+})();
+</script>
+
 <header class="nav">
   <div class="in">
-    <a class="logo" href="#home" aria-label="UNLOCK home">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="12" fill="#2f6b54"/><path d="M14 18v-4.5a6 6 0 0 1 11.6-2.1" fill="none" stroke="#e4eeb2" stroke-width="3" stroke-linecap="round"/><rect x="10" y="18" width="20" height="14" rx="4" fill="#e4eeb2"/><path d="M14 28c2-3.5 10-3.5 12 0" fill="none" stroke="#2f6b54" stroke-width="2.4" stroke-linecap="round"/></svg>
-      UNLOCK
-    </a>
+    <a class="logo" href="#home" aria-label="UNLOCK home"><svg viewBox="0 0 472 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="26"><path d="M13 0V65A22 22 0 0 0 57 65V0"/><path d="M377 40V35A22 22 0 0 0 333 35V65A22 22 0 0 0 377 65V60"/></g><g fill="currentColor"><path d="M82 0H112L126 38V0H152V100H122L108 62V100H82Z"/><path d="M164 0H190V74H222V100H164Z"/><path d="M402 0H428V34L442 0H472L448 50L472 100H442L428 66V100H402Z"/></g><path class="lk" fill-rule="evenodd" d="M230 39A39 39 0 0 1 308 39V61A39 39 0 0 1 230 61ZM262.5 51.2A11 11 0 1 1 275.5 51.2L281 76H257Z"/></svg></a>
     <nav class="links" aria-label="Main">
       <a href="#home" data-to="home">Home</a>
       <a href="#explore" data-to="explore">Middle school</a>
@@ -699,26 +782,24 @@ table.log td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:no
 <!-- ========== HOME ========== -->
 <section class="view" id="v-home">
   <div class="hero night">
-    <canvas id="motes" aria-hidden="true"></canvas>
     <div class="wrap hero-copy">
-      <h1><span class="w" style="--i:0">Learn physics</span> <span class="w" style="--i:1">by building</span> <em class="w" style="--i:2">real things.<svg viewBox="0 0 200 16" preserveAspectRatio="none" aria-hidden="true"><path d="M3 4 Q100 18 197 4" fill="none" stroke="#f0a173" stroke-width="5" stroke-linecap="round"/></svg></em></h1>
+      <h1><span class="w" style="--i:0">Learn physics</span> <span class="w" style="--i:1">by building</span> <em class="w" style="--i:2">real things.</em></h1>
       <div>
         <p class="lede">UNLOCK is an AI mentor that teaches the science behind whatever you want to make. Middle school students start with easy projects. University students describe any build, and the AI plans every step of what to learn.</p>
         <div class="cta"><a class="btn lime" href="#start">Start building</a><a class="btn line" href="#film">Watch it work</a></div>
         <div class="htrack" id="heroTrack" role="group" aria-label="Show an example"><button data-mode="bridge" class="on">Middle school: paper bridge</button><button data-mode="drone">University: a drone, or anything</button></div>
       </div>
     </div>
-    <div class="wrap stage" aria-label="A toy car rolls across a paper bridge; the support forces change as it moves">
+    <div class="wrap stage" aria-label="A 200 g load slides across a paper bridge; the support forces change as it moves">
       <svg id="heroSvg" viewBox="0 150 1200 290" role="img" aria-label="Paper bridge with live support forces"></svg>
       <div class="readout" aria-live="off">
         <div><b id="r1">1.5 N</b><span id="rS1">Left support pushes up</span></div>
-        <div><b id="rW">2.0 N</b><span id="rSW">The toy car's weight</span></div>
+        <div><b id="rW">2.0 N</b><span id="rSW">Weight of the 200 g load</span></div>
         <div><b id="r2">0.5 N</b><span id="rS2">Right support pushes up</span></div>
       </div>
       <p class="eq" id="heq">Moments about the left support: R₂ × 0.40 m = 2.0 N × 0.10 m</p>
     </div>
   </div>
-  <svg class="paper-edge" viewBox="0 0 1440 56" preserveAspectRatio="none" aria-hidden="true"><path d="M0 56 V30 Q360 0 720 22 T1440 14 V56 Z"/></svg>
 
   <div class="band" id="tracks">
     <div class="wrap">
@@ -728,7 +809,7 @@ table.log td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:no
           <div class="tc-top"><span class="tag">Middle school</span><span class="note">Ages 11 to 14</span></div>
           <h3>Easy projects, real results</h3>
           <p class="muted">Short lessons, a quick check that skips what you know, a lab to play with, and something you build with your hands.</p>
-          <svg class="tc-art" viewBox="0 0 320 150" aria-hidden="true"><path d="M20 120h80v24H20zM220 120h80v24H220z" fill="#2f6b54"/><path class="tp-deck" d="M90 120 Q160 136 230 120" stroke="#12291f" stroke-width="5" fill="none"/><g class="tp-car"><rect x="140" y="98" width="44" height="18" rx="6" fill="#d9bf7a"/><circle cx="150" cy="118" r="6" fill="#12291f"/><circle cx="174" cy="118" r="6" fill="#12291f"/></g><circle cx="270" cy="40" r="16" fill="#f0a173" opacity=".9"/></svg>
+          <svg class="tc-art" viewBox="0 0 320 150" aria-hidden="true"><path d="M20 120h80v24H20zM220 120h80v24H220z" fill="#2f6b54"/><path class="tp-deck" d="M90 120 Q160 136 230 120" stroke="#12291f" stroke-width="5" fill="none"/><g class="tp-car"><rect x="146" y="92" width="32" height="26" rx="5" fill="#e4eeb2" stroke="#12291f" stroke-width="2.5"/></g><path d="M162 126 V146 M156 140 L162 147 L168 140" stroke="#c2622f" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <div class="tc-proj"><span>Paper bridge</span><span>Balloon car</span><span>Buzzer alarm</span><span>Marble run</span><span>Paper glider</span><span>Pinhole camera</span></div>
           <span class="btn">Explore projects</span>
         </a>
@@ -820,8 +901,10 @@ table.log td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:no
         <p class="lead">Snap a photo of an everyday object and the Studio maps its parts, animates how it comes apart and links each part to the physics inside.</p>
         <div class="row"><a class="btn" href="#reverse">Open the Studio</a><span class="tag sun">Beta concept</span></div>
       </div>
-      <div class="teaser night">
-        <svg viewBox="0 0 600 220" aria-label="Exploded view of a retractable pen"><g transform="translate(0 10)" id="miniPen"></g></svg>
+      <div class="teaser night" id="teaser">
+        <svg class="teaser-fallback" viewBox="0 0 600 220" aria-label="Exploded view of a retractable pen"><g transform="translate(0 10)" id="miniPen"></g></svg>
+        <div class="hero3d" id="hero3d" role="img" aria-label="A quadcopter drone that comes apart into propellers, motors, flight controller, frame, battery and camera. Each part is labelled with the physics it teaches."><canvas id="h3dCv"></canvas><div class="h3d-labels" id="h3dLabels" aria-hidden="true"></div></div>
+        <button class="h3d-toggle" id="h3dToggle" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v6M12 15v6M8 6l4-3 4 3M8 18l4 3 4-3"/></svg><span>Take it apart</span></button>
         <div class="scanline" aria-hidden="true"></div>
       </div>
     </div>
@@ -1186,9 +1269,9 @@ table.log td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:no
 
 <footer class="footer band">
   <div class="wrap cols">
-    <div class="stack"><div class="logo">UNLOCK</div><p style="max-width:44ch">An AI mentor that turns science into things students can build, from middle school to university. An AIMS Entrepreneurship Challenge project.</p><p class="small" style="opacity:.75">Prototype. Opened in Claude, the mentor, roadmaps and Studio use live Claude on your own account; elsewhere a built-in offline engine answers and says so. Community members, rooms and some figures are sample data. Sign-in stays on this device.</p></div>
+    <div class="stack"><div class="logo"><svg viewBox="0 0 472 100" role="img" aria-label="UNLOCK"><g fill="none" stroke="currentColor" stroke-width="26"><path d="M13 0V65A22 22 0 0 0 57 65V0"/><path d="M377 40V35A22 22 0 0 0 333 35V65A22 22 0 0 0 377 65V60"/></g><g fill="currentColor"><path d="M82 0H112L126 38V0H152V100H122L108 62V100H82Z"/><path d="M164 0H190V74H222V100H164Z"/><path d="M402 0H428V34L442 0H472L448 50L472 100H442L428 66V100H402Z"/></g><path class="lk" fill-rule="evenodd" d="M230 39A39 39 0 0 1 308 39V61A39 39 0 0 1 230 61ZM262.5 51.2A11 11 0 1 1 275.5 51.2L281 76H257Z"/></svg></div><p style="max-width:44ch">An AI mentor that turns science into things students can build, from middle school to university. An AIMS Entrepreneurship Challenge project.</p><p class="small" style="opacity:.75">Prototype. Opened in Claude, the mentor, roadmaps and Studio use live Claude on your own account; elsewhere a built-in offline engine answers and says so. Community members, rooms and some figures are sample data. Sign-in stays on this device.</p></div>
     <div class="stack small"><b>Explore</b><a href="#goal">Start a journey</a><a href="#explore">Middle school projects</a><a href="#uni">Build anything</a><a href="#sims">Simulation lab</a><a href="#uni-lab">Engineering lab</a><a href="#reverse">Reverse Engineering Studio</a><a href="#studio">Pen design demo</a><a href="#afterbell">AfterBell community</a><a href="#join">Sign in</a></div>
-    <div class="stack small"><b>Contact</b><p>Team UNLOCK, through your school's AIMS Entrepreneurship Challenge coordinator.</p></div>
+    <div class="stack small"><b>Contact</b><p>Team UNLOCK, through your school's AIMS Entrepreneurship Challenge coordinator.</p><a href="#home" data-replay>Replay the opening film</a></div>
   </div>
 </footer>
 
@@ -1333,14 +1416,13 @@ hero.innerHTML=`<defs><pattern id="hz" width="14" height="14" patternUnits="user
 <marker id="ah" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f0a173"/></marker>
 <marker id="ag" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e4eeb2"/></marker></defs>
 <g opacity=".32">${Array.from({length:59},(_,i)=>`<line x1="${30+i*20}" y1="440" x2="${30+i*20}" y2="${i%5?430:418}" stroke="#e4eeb2" stroke-width="1.4"/>`).join('')}</g>
-<ellipse cx="600" cy="418" rx="560" ry="16" fill="#e4eeb2" opacity=".06"/>
-<g id="bridgeG">${[[150,340,250,'#2f6b54'],[170,290,220,'#d9bf7a'],[160,250,240,'#3d5f4f']].map(([x,y,w,c])=>`<rect x="${x}" y="${y}" width="${w}" height="${y===340?76:y===290?50:40}" rx="7" fill="${c}"/><rect x="${x+12}" y="${y+8}" width="${w-24}" height="4" rx="2" fill="#fbfcf4" opacity=".28"/>`).join('')}
-${[[790,340,250,'#3d5f4f'],[800,290,230,'#2f6b54'],[795,250,245,'#c98a5e']].map(([x,y,w,c])=>`<rect x="${x}" y="${y}" width="${w}" height="${y===340?76:y===290?50:40}" rx="7" fill="${c}"/><rect x="${x+12}" y="${y+8}" width="${w-24}" height="4" rx="2" fill="#fbfcf4" opacity=".28"/>`).join('')}
+<g id="bridgeG">${[[150,340,250,'#2f6b54'],[170,290,220,'#4f7d63'],[160,250,240,'#3d5f4f']].map(([x,y,w,c])=>`<rect x="${x}" y="${y}" width="${w}" height="${y===340?76:y===290?50:40}" rx="7" fill="${c}"/><rect x="${x+12}" y="${y+8}" width="${w-24}" height="4" rx="2" fill="#fbfcf4" opacity=".28"/>`).join('')}
+${[[790,340,250,'#3d5f4f'],[800,290,230,'#2f6b54'],[795,250,245,'#4f7d63']].map(([x,y,w,c])=>`<rect x="${x}" y="${y}" width="${w}" height="${y===340?76:y===290?50:40}" rx="7" fill="${c}"/><rect x="${x+12}" y="${y+8}" width="${w-24}" height="4" rx="2" fill="#fbfcf4" opacity=".28"/>`).join('')}
 <path id="deckB" fill="url(#hz)" stroke="#fbfcf4" stroke-opacity=".5" stroke-width="1.5"/>
 <path id="deckT" fill="none" stroke="#fbfcf4" stroke-width="3.5" stroke-linecap="round"/>
-<g filter="url(#glow)"><line id="aL" stroke="#e4eeb2" stroke-width="7" marker-end="url(#ag)"/><line id="aR" stroke="#e4eeb2" stroke-width="7" marker-end="url(#ag)"/></g>
-<g id="car"><rect x="-46" y="-44" width="92" height="30" rx="10" fill="#e2c06a"/><path d="M-26 -44 L-16 -62 H18 L30 -44 Z" fill="#e2c06a"/><path d="M-18 -46 L-11 -58 H0 V-46 Z M5 -46 V-58 H15 L23 -46 Z" fill="#12291f" opacity=".8"/><circle cx="-24" cy="-12" r="11" fill="#0c1d16"/><circle cx="24" cy="-12" r="11" fill="#0c1d16"/><circle cx="-24" cy="-12" r="4" fill="#e4eeb2"/><circle cx="24" cy="-12" r="4" fill="#e4eeb2"/></g>
-<g filter="url(#glow)"><line id="aW" stroke="#f0a173" stroke-width="7" marker-end="url(#ah)"/></g>
+<g><line id="aL" stroke="#e4eeb2" stroke-width="5" marker-end="url(#ag)"/><line id="aR" stroke="#e4eeb2" stroke-width="5" marker-end="url(#ag)"/></g>
+<g id="car"><rect x="-36" y="-50" width="72" height="50" rx="8" fill="#e4eeb2"/><text x="0" y="-18" text-anchor="middle" font-family="Figtree" font-size="19" font-weight="700" fill="#12291f">200 g</text></g>
+<g><line id="aW" stroke="#f0a173" stroke-width="5" marker-end="url(#ah)"/></g>
 <text class="lbl" id="tW" font-size="22" font-family="Figtree" font-weight="700" fill="#f0a173">W</text>
 <text class="lbl" id="tL" font-size="22" font-family="Figtree" font-weight="700" fill="#e4eeb2">R₁</text>
 <text class="lbl" id="tR" font-size="22" font-family="Figtree" font-weight="700" fill="#e4eeb2">R₂</text></g>`;
@@ -1377,7 +1459,7 @@ $('#clsBody').innerHTML=[['Kestrel',6,1.4,1],['Maple',5,2.1,1],['Orbit',4,2.8,0]
 inits.home=()=>{cancelAnimationFrame(heroRaf);heroRaf=requestAnimationFrame(heroLoop);heroFrame(0)};
 
 /* ---------- HOME: drifting motes in the glow ---------- */
-{const cv=$('#motes'),cx=cv.getContext('2d');let W=0,H=0,P=[],raf=0;
+if($('#motes')){const cv=$('#motes'),cx=cv.getContext('2d');let W=0,H=0,P=[],raf=0;
  const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0);
   P=Array.from({length:Math.round(Math.min(160,W/8))},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.4,v:Math.random()*.25+.06,a:Math.random()*.6+.15,p:Math.random()*6.28}))};
  const frame=t=>{cx.clearRect(0,0,W,H);for(const m of P){if(!RM){m.y-=m.v;m.x+=Math.sin(t/2400+m.p)*.18;if(m.y<-4){m.y=H+4;m.x=Math.random()*W}}
@@ -1672,6 +1754,8 @@ window.U={$,$$,esc,toast,RM,sleep,inits,extraDone,route,heroFrame,ready:()=>rout
 <script src="community.js"></script>
 <script src="ai.js"></script>
 <script type="module" src="studio3d.js"></script>
+<script type="module" src="intro3d.js"></script>
+<script type="module" src="hero3d.js"></script>
 <script src="tracks.js"></script>
 </body>
 </html>
