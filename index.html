@@ -685,6 +685,18 @@ table.log td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:no
 .logo svg{width:auto;height:24px;display:block;overflow:visible}
 .logo .lk{fill:var(--fern)}
 body[data-view=home] .nav .logo .lk,.footer .logo .lk{fill:var(--lime)}
+/* small-screen menu */
+.menu{display:none;place-items:center;width:40px;height:40px;flex:none;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;padding:0}
+.menu svg{width:20px;height:20px;stroke:currentColor;stroke-width:2;stroke-linecap:round;fill:none}
+.menu svg path{transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .2s;transform-box:fill-box;transform-origin:center}
+.menu[aria-expanded=true] path:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.menu[aria-expanded=true] path:nth-child(2){opacity:0}
+.menu[aria-expanded=true] path:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+body[data-view=home] .menu{color:#eef3e2;border-color:rgba(228,238,178,.25)}
+@media(max-width:900px){.menu{display:grid}.nav .in{position:relative}
+.links.open{display:flex;position:absolute;left:12px;right:12px;top:calc(100% + 8px);flex-direction:column;flex-wrap:nowrap;gap:2px;padding:8px;margin:0;border-radius:18px;border:1px solid var(--line);background:#fbfdf9;box-shadow:0 18px 40px -18px rgba(18,41,31,.45)}
+.links.open a{padding:12px 16px;font-size:16px}
+body[data-view=home] .links.open{background:var(--night);border-color:rgba(228,238,178,.18)}}
 /* opening film */
 #intro{position:fixed;inset:0;z-index:200;background:#08140f;cursor:pointer;overflow:hidden}
 #intro canvas{display:block;width:100%;height:100%}
@@ -764,7 +776,7 @@ play(false);
 <header class="nav">
   <div class="in">
     <a class="logo" href="#home" aria-label="UNLOCK home"><svg viewBox="0 0 472 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="26"><path d="M13 0V65A22 22 0 0 0 57 65V0"/><path d="M377 40V35A22 22 0 0 0 333 35V65A22 22 0 0 0 377 65V60"/></g><g fill="currentColor"><path d="M82 0H112L126 38V0H152V100H122L108 62V100H82Z"/><path d="M164 0H190V74H222V100H164Z"/><path d="M402 0H428V34L442 0H472L448 50L472 100H442L428 66V100H402Z"/></g><path class="lk" fill-rule="evenodd" d="M230 39A39 39 0 0 1 308 39V61A39 39 0 0 1 230 61ZM262.5 51.2A11 11 0 1 1 275.5 51.2L281 76H257Z"/></svg></a>
-    <nav class="links" aria-label="Main">
+    <nav class="links" id="navLinks" aria-label="Main">
       <a href="#home" data-to="home">Home</a>
       <a href="#explore" data-to="explore">Middle school</a>
       <a href="#uni" data-to="uni">University</a>
@@ -774,6 +786,7 @@ play(false);
       <a href="#progress" data-to="progress">Progress</a>
     </nav>
     <a class="btn small" href="#start" id="navStart">Start building</a>
+    <button class="menu" id="navMenu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
   </div>
   <div class="steps" id="steps" hidden></div>
 </header>
@@ -1753,6 +1766,14 @@ window.U={$,$$,esc,toast,RM,sleep,inits,extraDone,route,heroFrame,ready:()=>rout
 <script src="sims.js"></script>
 <script src="community.js"></script>
 <script src="ai.js"></script>
+<script>
+/* small-screen menu */
+(function(){var l=document.getElementById('navLinks'),m=document.getElementById('navMenu');if(!l||!m)return;
+function set(o){l.classList.toggle('open',o);m.setAttribute('aria-expanded',o)}
+m.addEventListener('click',function(e){e.stopPropagation();set(!l.classList.contains('open'))});
+document.addEventListener('click',function(e){if(!e.target.closest('#navMenu'))set(false)});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});})();
+</script>
 <script type="module" src="studio3d.js"></script>
 <script type="module" src="intro3d.js"></script>
 <script type="module" src="hero3d.js"></script>
