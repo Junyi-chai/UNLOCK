@@ -12,22 +12,22 @@ const fmt=(n,d=1)=>Number(n).toFixed(d);
 /* ======================= HERO: bridge or drone ======================= */
 const hero=$('#heroSvg');
 const dg=document.createElementNS('http://www.w3.org/2000/svg','g');dg.id='droneG';dg.style.display='none';
-const prop=x=>`<g transform="translate(${x} -40)"><ellipse rx="78" ry="6" fill="#e4eeb2" opacity=".12"/><ellipse class="blade" rx="72" ry="3.2" fill="#e4eeb2" opacity=".85"/></g>`;
-dg.innerHTML=`<ellipse id="dPad" cx="600" cy="420" rx="120" ry="12" fill="#e4eeb2" opacity=".08"/><ellipse cx="600" cy="420" rx="70" ry="7" fill="none" stroke="#e4eeb2" stroke-opacity=".35" stroke-width="2" stroke-dasharray="6 6"/>
+const prop=x=>`<g transform="translate(${x} -40)"><ellipse rx="78" ry="6" fill="#d2f56b" opacity=".12"/><ellipse class="blade" rx="72" ry="3.2" fill="#d2f56b" opacity=".85"/></g>`;
+dg.innerHTML=`<ellipse id="dPad" cx="600" cy="420" rx="120" ry="12" fill="#d2f56b" opacity=".08"/><ellipse cx="600" cy="420" rx="70" ry="7" fill="none" stroke="#d2f56b" stroke-opacity=".35" stroke-width="2" stroke-dasharray="6 6"/>
 <ellipse id="dShadow" cx="600" cy="421" rx="150" ry="9" fill="#000" opacity=".25"/>
 <g id="dBody"><path d="M-190 -14 H190" stroke="#3d5f4f" stroke-width="12" stroke-linecap="round"/>
-<rect x="-212" y="-34" width="44" height="22" rx="5" fill="#2f6b54" stroke="#e4eeb2" stroke-opacity=".5" stroke-width="1.5"/><rect x="168" y="-34" width="44" height="22" rx="5" fill="#2f6b54" stroke="#e4eeb2" stroke-opacity=".5" stroke-width="1.5"/>
+<rect x="-212" y="-34" width="44" height="22" rx="5" fill="#1b7f5c" stroke="#d2f56b" stroke-opacity=".5" stroke-width="1.5"/><rect x="168" y="-34" width="44" height="22" rx="5" fill="#1b7f5c" stroke="#d2f56b" stroke-opacity=".5" stroke-width="1.5"/>
 <rect x="-196" y="-40" width="12" height="6" rx="2" fill="#d9bf7a"/><rect x="184" y="-40" width="12" height="6" rx="2" fill="#d9bf7a"/>
 ${prop(-190)}${prop(190)}
-<rect x="-80" y="-30" width="160" height="34" rx="12" fill="#1d4a3a" stroke="#e4eeb2" stroke-opacity=".45" stroke-width="1.5"/>
-<rect x="-56" y="4" width="112" height="16" rx="5" fill="#d9bf7a"/><text x="0" y="16" text-anchor="middle" font-size="10" font-family="Figtree" font-weight="700" fill="#12291f">4S 1500 mAh</text>
-<circle cx="64" cy="-13" r="9" fill="#12291f" stroke="#e4eeb2" stroke-width="2"/><circle cx="64" cy="-13" r="3.5" fill="#e4eeb2"/>
-<circle cx="-50" cy="-13" r="3" fill="#f0a173"><animate attributeName="opacity" values="1;.2;1" dur="1s" repeatCount="indefinite"/></circle>
+<rect x="-80" y="-30" width="160" height="34" rx="12" fill="#114033" stroke="#d2f56b" stroke-opacity=".45" stroke-width="1.5"/>
+<rect x="-56" y="4" width="112" height="16" rx="5" fill="#d9bf7a"/><text x="0" y="16" text-anchor="middle" font-size="10" font-family="Figtree" font-weight="700" fill="#06140f">4S 1500 mAh</text>
+<circle cx="64" cy="-13" r="9" fill="#06140f" stroke="#d2f56b" stroke-width="2"/><circle cx="64" cy="-13" r="3.5" fill="#d2f56b"/>
+<circle cx="-50" cy="-13" r="3" fill="#ff9a63"><animate attributeName="opacity" values="1;.2;1" dur="1s" repeatCount="indefinite"/></circle>
 <path d="M-120 -8 L-140 36 M120 -8 L140 36" stroke="#3d5f4f" stroke-width="5" stroke-linecap="round"/>
-<g filter="url(#glow)"><line id="dTL" x1="-190" x2="-190" y1="-50" stroke="#e4eeb2" stroke-width="7" marker-end="url(#ag)"/><line id="dTR" x1="190" x2="190" y1="-50" stroke="#e4eeb2" stroke-width="7" marker-end="url(#ag)"/></g>
-<text class="lbl" id="dLL" x="-250" y="-90" font-size="22" font-family="Figtree" font-weight="700" fill="#e4eeb2">T₁</text><text class="lbl" id="dLR" x="222" y="-90" font-size="22" font-family="Figtree" font-weight="700" fill="#e4eeb2">T₂</text></g>
-<g filter="url(#glow)"><line id="dW" stroke="#f0a173" stroke-width="7" marker-end="url(#ah)"/></g>
-<text class="lbl" id="dWl" font-size="22" font-family="Figtree" font-weight="700" fill="#f0a173">W</text>`;
+<g filter="url(#glow)"><line id="dTL" x1="-190" x2="-190" y1="-50" stroke="#d2f56b" stroke-width="7" marker-end="url(#ag)"/><line id="dTR" x1="190" x2="190" y1="-50" stroke="#d2f56b" stroke-width="7" marker-end="url(#ag)"/></g>
+<text class="lbl" id="dLL" x="-250" y="-90" font-size="22" font-family="Figtree" font-weight="700" fill="#d2f56b">T₁</text><text class="lbl" id="dLR" x="222" y="-90" font-size="22" font-family="Figtree" font-weight="700" fill="#d2f56b">T₂</text></g>
+<g filter="url(#glow)"><line id="dW" stroke="#ff9a63" stroke-width="7" marker-end="url(#ah)"/></g>
+<text class="lbl" id="dWl" font-size="22" font-family="Figtree" font-weight="700" fill="#ff9a63">W</text>`;
 hero.appendChild(dg);
 U.heroMode='bridge';
 const RD={bridge:['Left support pushes up',"The toy car's weight",'Right support pushes up','2.0 N'],drone:['Left motor pair pushes up','The drone\'s weight (1.0 kg)','Right motor pair pushes up','9.8 N']};
@@ -72,12 +72,12 @@ const PROJ=[
 {id:'camera',name:'Pinhole camera',age:'Ages 11 to 13',time:'3 days',blurb:'Make a camera from a box and see the world upside down.',
  path:[['Light travels in straight lines','Rays and shadows'],['How images form','Why the picture flips'],['Brightness and size','Bigger hole, brighter but blurrier'],['The eye','Your own pinhole camera']]}];
 const PICON={
- bridge:`<path d="M10 52h22v20H10zM88 52h22v20H88z" fill="#2f6b54"/><path class="pk-deck" d="M28 52 Q60 60 92 52" stroke="#12291f" stroke-width="3" fill="none"/><rect class="pk-car" x="50" y="40" width="20" height="10" rx="3" fill="#d9bf7a"/>`,
- car:`<g class="pk-roll"><rect x="20" y="44" width="56" height="14" rx="4" fill="#2f6b54"/><circle cx="32" cy="62" r="7" fill="#12291f"/><circle cx="66" cy="62" r="7" fill="#12291f"/><ellipse class="pk-balloon" cx="40" cy="32" rx="14" ry="12" fill="#f0a173"/><path d="M88 50h6M90 46h8M88 54h7" stroke="#2f6b54" stroke-width="2" stroke-linecap="round" class="pk-air"/></g>`,
- circuit:`<rect x="16" y="22" width="88" height="44" rx="6" fill="none" stroke="#12291f" stroke-width="3"/><rect x="10" y="36" width="12" height="16" fill="#d9bf7a"/><circle cx="92" cy="22" r="9" fill="#2f6b54"/><g class="pk-flow" fill="#f0a173"><circle cx="40" cy="22" r="3"/><circle cx="60" cy="66" r="3"/><circle cx="104" cy="44" r="3"/></g>`,
- marble:`<path d="M10 20 L70 44 L40 60 L104 70" stroke="#12291f" stroke-width="3" fill="none" stroke-linejoin="round"/><circle class="pk-marble" r="6" fill="#f0a173"/>`,
- glider:`<g class="pk-fly"><path d="M30 46 L96 40 L60 50 Z" fill="#2f6b54"/><path d="M60 50 L36 58 L52 48 Z" fill="#d9bf7a"/></g><path d="M10 64 Q60 54 110 62" stroke="#12291f" stroke-dasharray="4 5" stroke-width="2" fill="none"/>`,
- camera:`<rect x="10" y="26" width="46" height="40" rx="4" fill="#2f6b54"/><circle cx="56" cy="46" r="3" fill="#e4eeb2"/><g class="pk-rays" stroke="#d9bf7a" stroke-width="2"><path d="M56 46 L110 22"/><path d="M56 46 L110 70"/></g><path d="M100 20 l8 -10 l8 10 z" fill="#f0a173"/>`};
+ bridge:`<path d="M10 52h22v20H10zM88 52h22v20H88z" fill="#1b7f5c"/><path class="pk-deck" d="M28 52 Q60 60 92 52" stroke="#06140f" stroke-width="3" fill="none"/><rect class="pk-car" x="50" y="40" width="20" height="10" rx="3" fill="#d9bf7a"/>`,
+ car:`<g class="pk-roll"><rect x="20" y="44" width="56" height="14" rx="4" fill="#1b7f5c"/><circle cx="32" cy="62" r="7" fill="#06140f"/><circle cx="66" cy="62" r="7" fill="#06140f"/><ellipse class="pk-balloon" cx="40" cy="32" rx="14" ry="12" fill="#ff9a63"/><path d="M88 50h6M90 46h8M88 54h7" stroke="#1b7f5c" stroke-width="2" stroke-linecap="round" class="pk-air"/></g>`,
+ circuit:`<rect x="16" y="22" width="88" height="44" rx="6" fill="none" stroke="#06140f" stroke-width="3"/><rect x="10" y="36" width="12" height="16" fill="#d9bf7a"/><circle cx="92" cy="22" r="9" fill="#1b7f5c"/><g class="pk-flow" fill="#ff9a63"><circle cx="40" cy="22" r="3"/><circle cx="60" cy="66" r="3"/><circle cx="104" cy="44" r="3"/></g>`,
+ marble:`<path d="M10 20 L70 44 L40 60 L104 70" stroke="#06140f" stroke-width="3" fill="none" stroke-linejoin="round"/><circle class="pk-marble" r="6" fill="#ff9a63"/>`,
+ glider:`<g class="pk-fly"><path d="M30 46 L96 40 L60 50 Z" fill="#1b7f5c"/><path d="M60 50 L36 58 L52 48 Z" fill="#d9bf7a"/></g><path d="M10 64 Q60 54 110 62" stroke="#06140f" stroke-dasharray="4 5" stroke-width="2" fill="none"/>`,
+ camera:`<rect x="10" y="26" width="46" height="40" rx="4" fill="#1b7f5c"/><circle cx="56" cy="46" r="3" fill="#d2f56b"/><g class="pk-rays" stroke="#d9bf7a" stroke-width="2"><path d="M56 46 L110 22"/><path d="M56 46 L110 70"/></g><path d="M100 20 l8 -10 l8 10 z" fill="#ff9a63"/>`};
 function drawExplore(){
   $('#projGrid').innerHTML=PROJ.map(p=>`<article class="proj${p.live?' live':''}" data-id="${p.id}">
    <svg viewBox="0 0 120 84" class="pico" aria-hidden="true">${PICON[p.id]}</svg>
@@ -548,11 +548,11 @@ function pidDraw(){PF.forEach(([k])=>{$('#p_'+k).value=D.pid[k];$('#po_'+k).text
   pData=pidSim();const m=pidMetrics(pData);const s=$('#pSvg');const W=s.clientWidth||700,H=s.clientHeight||320;const L=44,R=12,Tp=16,B=34;
   const x=t=>L+t/4*(W-L-R),y=v=>Tp+(1-(v+10)/60)*(H-Tp-B);
   const line=pData.map((p,i)=>(i?'L':'M')+x(p[0]).toFixed(1)+' '+Math.max(-400,Math.min(H+400,y(p[1]))).toFixed(1)).join(' ');
-  s.innerHTML=`<rect x="${x(2.2)}" y="${Tp}" width="${x(4)-x(2.2)}" height="${H-Tp-B}" fill="#f0a173" opacity=".1"/><text x="${x(2.2)+8}" y="${Tp+16}" font-size="12.5" fill="#9c4a1f" font-family="Figtree">Wind gust</text>
+  s.innerHTML=`<rect x="${x(2.2)}" y="${Tp}" width="${x(4)-x(2.2)}" height="${H-Tp-B}" fill="#ff9a63" opacity=".1"/><text x="${x(2.2)+8}" y="${Tp+16}" font-size="12.5" fill="#9c4a1f" font-family="Figtree">Wind gust</text>
    ${[0,10,20,30,40,50].map(v=>`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="#d3e0d3"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="#4c6359" font-family="Figtree">${v}°</text>`).join('')}
    ${[0,1,2,3,4].map(t=>`<text x="${x(t)}" y="${H-12}" text-anchor="middle" font-size="12" fill="#4c6359" font-family="Figtree">${t} s</text>`).join('')}
    <path d="M${x(0)} ${y(0)} H${x(0.2)} V${y(30)} H${x(4)}" fill="none" stroke="#a8822c" stroke-width="2" stroke-dasharray="6 5"/>
-   <path d="${line}" fill="none" stroke="#1d4a3a" stroke-width="3" stroke-linejoin="round"/><line id="pCur" y1="${Tp}" y2="${H-B}" stroke="#2f6b54" stroke-width="1.5" opacity=".5"/>`;
+   <path d="${line}" fill="none" stroke="#114033" stroke-width="3" stroke-linejoin="round"/><line id="pCur" y1="${Tp}" y2="${H-B}" stroke="#1b7f5c" stroke-width="1.5" opacity=".5"/>`;
   const verdict=m.os>40?['Too wobbly','Big overshoot. Lower P or raise D.','no']:m.settle===null?['Never settles','It keeps oscillating. Lower P and raise D.','no']:Math.abs(m.err)>2?['Leans in the wind','A steady error after the gust. Add some I.','no']:m.settle>1.2?['Too slow','It gets there, but slowly. Raise P.','no']:['Well tuned','Fast, little overshoot, and it holds against the gust.','ok'];
   $('#pOut').innerHTML=`<div class="cgrid"><div><b>${fmt(m.os,0)}%</b><span>overshoot</span></div><div><b>${m.settle===null?'never':fmt(m.settle,2)+' s'}</b><span>time to settle</span></div><div><b>${fmt(Math.abs(m.err),1)}°</b><span>lean after the gust</span></div></div><div class="cv ${verdict[2]}"><b>${verdict[0]}</b><span>${verdict[1]}</span></div>`;
   pT0=performance.now();cancelAnimationFrame(pRaf);if(!$('#v-uni-lab').hidden)pRaf=requestAnimationFrame(pidAnim);

@@ -105,7 +105,7 @@ sec.innerHTML=`<div class="app">
 $('main').appendChild(sec);
 
 const cv=$('#simCv'),cx=cv.getContext('2d');const W=800,H=400;
-const C={lime:'#e4eeb2',apr:'#f0a173',gold:'#d9bf7a',fern:'#5d8a73',ink:'#eef3e2',mute:'rgba(228,238,178,.45)',faint:'rgba(228,238,178,.12)',grid:'rgba(228,238,178,.07)'};
+const C={lime:'#d2f56b',apr:'#ff9a63',gold:'#d9bf7a',fern:'#5d8a73',ink:'#eef3e2',mute:'rgba(210,245,107,.45)',faint:'rgba(210,245,107,.12)',grid:'rgba(210,245,107,.07)'};
 function fit(){const d=Math.min(2,window.devicePixelRatio||1);if(cv.width!==W*d){cv.width=W*d;cv.height=H*d}cx.setTransform(d,0,0,d,0,0)}
 const fmt=(x,dp=2)=>!isFinite(x)?'–':Math.abs(x)>=1000?Math.round(x).toLocaleString('en-GB'):(+x.toFixed(dp)).toString();
 function arrow(x1,y1,x2,y2,col,w=4){cx.strokeStyle=col;cx.fillStyle=col;cx.lineWidth=w;cx.lineCap='round';cx.beginPath();cx.moveTo(x1,y1);cx.lineTo(x2,y2);cx.stroke();const a=Math.atan2(y2-y1,x2-x1),L=12;cx.beginPath();cx.moveTo(x2+Math.cos(a)*4,y2+Math.sin(a)*4);cx.lineTo(x2-Math.cos(a-.5)*L,y2-Math.sin(a-.5)*L);cx.lineTo(x2-Math.cos(a+.5)*L,y2-Math.sin(a+.5)*L);cx.closePath();cx.fill()}
@@ -124,9 +124,9 @@ const DRAW={
   cx.strokeStyle=C.faint;cx.lineWidth=2;cx.beginPath();cx.moveTo(x0-20,gy);cx.lineTo(x0+track*px+20,gy);cx.stroke();
   for(let m=0;m<=track;m+=2){cx.fillStyle=C.mute;cx.fillRect(x0+m*px-1,gy+4,2,m%10?6:12);if(m%4===0)text(m+' m',x0+m*px,gy+28,C.mute,12,'center',500)}
   const cw=46+v.m*2.6,ch=26+v.m*1.4,x=x0+s*px;
-  rr(x,gy-ch-12,cw,ch,7);cx.fillStyle='#2f6b54';cx.fill();cx.strokeStyle='rgba(228,238,178,.5)';cx.lineWidth=1.5;cx.stroke();
+  rr(x,gy-ch-12,cw,ch,7);cx.fillStyle='#1b7f5c';cx.fill();cx.strokeStyle='rgba(210,245,107,.5)';cx.lineWidth=1.5;cx.stroke();
   text(fmt(v.m,1)+' kg',x+cw/2,gy-ch/2-12,C.lime,13,'center',700);
-  cx.fillStyle='#12291f';cx.strokeStyle=C.gold;cx.lineWidth=2;[x+12,x+cw-12].forEach(wx=>{cx.beginPath();cx.arc(wx,gy-8,7,0,7);cx.fill();cx.stroke()});
+  cx.fillStyle='#06140f';cx.strokeStyle=C.gold;cx.lineWidth=2;[x+12,x+cw-12].forEach(wx=>{cx.beginPath();cx.arc(wx,gy-8,7,0,7);cx.fill();cx.stroke()});
   if(v.F>0){const L=14+v.F*2.4;arrow(x-L-6,gy-ch/2-12,x-6,gy-ch/2-12,C.apr,5);text('F = '+fmt(v.F,0)+' N',x-L/2-6,gy-ch/2-34,C.apr,13,'center',700)}
   // v-t graph
   const gx=470,gy0=40,gw=290,gh=150,vmax=Math.max(1,a*tEnd);
@@ -140,7 +140,7 @@ const DRAW={
   dotOff[0]+=sp(I)*dt;dotOff[1]+=sp(I1)*dt;dotOff[2]+=sp(I2)*dt;
   const L=120,Rr=680,T=80,B=330;
   const paths=md==='series'?[[[L,B],[L,T],[Rr,T],[Rr,B],[L,B]]]:[[[300,T],[L,T],[L,B],[Rr,B],[Rr,T],[560,T]],[[300,T],[560,T]],[[300,T],[300,205],[560,205],[560,T]]];
-  cx.strokeStyle='rgba(228,238,178,.55)';cx.lineWidth=3;cx.lineJoin='round';
+  cx.strokeStyle='rgba(210,245,107,.55)';cx.lineWidth=3;cx.lineJoin='round';
   paths.forEach(p=>{cx.beginPath();p.forEach(([x,y],i)=>i?cx.lineTo(x,y):cx.moveTo(x,y));cx.stroke()});
   if(md!=='series'){cx.fillStyle=C.lime;[[300,T],[560,T]].forEach(([x,y])=>{cx.beginPath();cx.arc(x,y,5,0,7);cx.fill()})}
   // dots: in parallel the outer loop runs from node B round to node A, then each branch from A to B
@@ -150,13 +150,13 @@ const DRAW={
   if(md==='series')drawDots([...paths[0]].reverse(),dotOff[0],false);
   else{drawDots([...paths[0]].reverse(),dotOff[0],false);drawDots(paths[1],dotOff[1],false);drawDots(paths[2],dotOff[2],false)}
   // battery
-  cx.fillStyle='#12291f';cx.fillRect(L-22,180,44,60);cx.strokeStyle=C.lime;cx.lineWidth=4;cx.beginPath();cx.moveTo(L-22,196);cx.lineTo(L+22,196);cx.stroke();cx.lineWidth=4;cx.beginPath();cx.moveTo(L-12,222);cx.lineTo(L+12,222);cx.stroke();
+  cx.fillStyle='#06140f';cx.fillRect(L-22,180,44,60);cx.strokeStyle=C.lime;cx.lineWidth=4;cx.beginPath();cx.moveTo(L-22,196);cx.lineTo(L+22,196);cx.stroke();cx.lineWidth=4;cx.beginPath();cx.moveTo(L-12,222);cx.lineTo(L+12,222);cx.stroke();
   text(fmt(v.V,1)+' V',L-34,210,C.lime,14,'right',700);text('+',L+30,192,C.mute,13,'left',700);
   // resistors
-  const res=(x,y,val,lab)=>{cx.fillStyle='#1d4a3a';rr(x-40,y-14,80,28,6);cx.fill();cx.strokeStyle=C.apr;cx.lineWidth=2.5;cx.stroke();text(fmt(val,0)+' Ω',x,y,C.ink,13,'center',700);text(lab,x,y-28,C.mute,12,'center',500)};
+  const res=(x,y,val,lab)=>{cx.fillStyle='#114033';rr(x-40,y-14,80,28,6);cx.fill();cx.strokeStyle=C.apr;cx.lineWidth=2.5;cx.stroke();text(fmt(val,0)+' Ω',x,y,C.ink,13,'center',700);text(lab,x,y-28,C.mute,12,'center',500)};
   if(md==='series'){res(330,T,v.r1,'R1');res(500,T,v.r2,'R2')}else{res(430,T,v.r1,'R1');res(430,205,v.r2,'R2')}
   // ammeter
-  cx.fillStyle='#12291f';cx.beginPath();cx.arc(Rr,230,22,0,7);cx.fill();cx.strokeStyle=C.lime;cx.lineWidth=2;cx.stroke();text('A',Rr,230,C.lime,15,'center',800);text(fmt(I*1000,0)+' mA',Rr+30,230,C.lime,14,'left',700);
+  cx.fillStyle='#06140f';cx.beginPath();cx.arc(Rr,230,22,0,7);cx.fill();cx.strokeStyle=C.lime;cx.lineWidth=2;cx.stroke();text('A',Rr,230,C.lime,15,'center',800);text(fmt(I*1000,0)+' mA',Rr+30,230,C.lime,14,'left',700);
   return md==='series'?[[fmt(R,0)+' Ω','Total resistance, R1 + R2'],[fmt(I*1000,1)+' mA','Current, I = V ÷ R'],[fmt(I*v.r1,2)+' V','Voltage across R1']]:[[fmt(R,1)+' Ω','Total resistance, less than either'],[fmt(I*1000,1)+' mA','Current from the battery'],[fmt(I1*1000,1)+' mA','Current through R1']]},
  energy(el){const v=vals('energy'),g=9.8,loss=v.loss/100,ae=g*(1-loss),gy=350,top=40,px=(gy-top)/20,bx=170;
   const tEnd=Math.sqrt(2*v.h/ae);const t=run?Math.min(el,tEnd):(ST.done&&ST.done.energy?tEnd:0);const d=Math.min(v.h,0.5*ae*t*t),vel=ae*t;

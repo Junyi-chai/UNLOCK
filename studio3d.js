@@ -149,21 +149,21 @@ const css=document.createElement('style');css.textContent=`
 .re-side{padding:12px;position:sticky;top:90px;max-height:calc(100vh - 110px);overflow:auto}
 .re-side-h{display:flex;justify-content:space-between;align-items:center;padding:2px 4px 8px}
 .re-legend{display:flex;flex-wrap:wrap;gap:4px 10px;font-size:11.5px;color:var(--muted);padding:0 4px 8px}
-.pv{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:0}.pv.observed{background:#2f6b54}.pv.documented{background:#3d8bfd}.pv.inferred{background:#f0a173}.pv.estimated{background:#c9b16a}
+.pv{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:4px;vertical-align:0}.pv.observed{background:#1b7f5c}.pv.documented{background:#3d8bfd}.pv.inferred{background:#ff9a63}.pv.estimated{background:#c9b16a}
 .re-parts{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 .re-parts li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 8px;border-radius:10px;cursor:pointer;font-size:13.5px;border:1px solid transparent}
 .re-parts li:hover{background:var(--card2)}.re-parts li.sel{background:#eaf3ff;border-color:#3d8bfd}.re-parts li.cur{box-shadow:inset 3px 0 0 #3d8bfd}
 .re-parts li small{display:block;color:var(--muted);font-size:11.5px}.re-parts button{border:0;background:none;cursor:pointer;font-size:14px;opacity:.7}
 .re-view{display:grid;gap:12px;min-width:0}
-.re-vp{position:relative;height:min(62vh,600px);border-radius:20px;overflow:hidden;background:radial-gradient(120% 100% at 50% 10%,#335a4a 0%,#1a3128 55%,#10201a 100%);touch-action:none}
+.re-vp{position:relative;height:min(62vh,600px);border-radius:20px;overflow:hidden;background:radial-gradient(120% 100% at 50% 10%,#1d5a45 0%,#0c241b 55%,#050f0b 100%);touch-action:none}
 .re-vp canvas{display:block}.re-cv{position:absolute;inset:0}
 .re-hud{position:absolute;left:16px;right:16px;top:14px;flex-wrap:wrap;display:flex;gap:10px;align-items:center;z-index:2;color:#eef3e2;pointer-events:none}.re-hud b{font-family:var(--display);font-size:18px}
-.re-tag{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(240,161,115,.2);color:#f6c7a8}.re-tag.ai{background:rgba(61,139,253,.22);color:#b9d6ff}
-.re-step{position:absolute;left:16px;right:16px;bottom:14px;z-index:2;color:#eef3e2;background:rgba(12,24,20,.78);backdrop-filter:blur(8px);border:1px solid rgba(228,238,178,.14);border-radius:14px;padding:12px 16px;font-size:14px;display:grid;gap:4px;pointer-events:none}
+.re-tag{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(255,154,99,.2);color:#f6c7a8}.re-tag.ai{background:rgba(61,139,253,.22);color:#b9d6ff}
+.re-step{position:absolute;left:16px;right:16px;bottom:14px;z-index:2;color:#eef3e2;background:rgba(12,24,20,.78);backdrop-filter:blur(8px);border:1px solid rgba(210,245,107,.14);border-radius:14px;padding:12px 16px;font-size:14px;display:grid;gap:4px;pointer-events:none}
 .re-step b{font-size:15px}.re-step .k{color:#9fc3ff;font-weight:700;font-size:12px;letter-spacing:.04em;text-transform:uppercase}.re-step:empty{display:none}
 .re-tools{position:absolute;left:14px;right:14px;top:48px;z-index:2;display:flex;gap:8px;flex-wrap:wrap;color:#dfe9dc;font-size:12.5px}
 .re-tools label{display:flex;gap:6px;align-items:center;background:rgba(12,24,20,.6);padding:5px 10px;border-radius:999px}.re-tools input[type=range]{width:80px;height:18px;accent-color:#3d8bfd}
-.p3label{font:600 11.5px Figtree,sans-serif;color:#eef3e2;background:rgba(12,24,20,.72);padding:3px 8px;border-radius:999px;white-space:nowrap;pointer-events:none;border:1px solid rgba(228,238,178,.18)}
+.p3label{font:600 11.5px Figtree,sans-serif;color:#eef3e2;background:rgba(12,24,20,.72);padding:3px 8px;border-radius:999px;white-space:nowrap;pointer-events:none;border:1px solid rgba(210,245,107,.18)}
 .p3label.cur{background:#3d8bfd;border-color:#3d8bfd;color:#fff}.p3label.sel{background:var(--lime);color:var(--forest)}
 .re-tl{padding:12px 16px;display:grid;gap:8px}.re-tl-top{justify-content:space-between;gap:10px;flex-wrap:wrap}.re-btns{gap:6px;flex-wrap:wrap}
 .re-btns .ib{width:38px;height:38px;font-size:13px}.re-btns .ib.big{width:46px;height:46px;background:var(--forest);color:var(--lime);border-color:var(--forest)}
@@ -174,7 +174,7 @@ const css=document.createElement('style');css.textContent=`
 .re-info{position:sticky;top:90px;max-height:calc(100vh - 110px);overflow:auto}
 .re-info h3{font-size:22px}.re-info h4{margin:0 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
 .re-chips{display:flex;flex-wrap:wrap;gap:6px}.re-chips span{font-size:12px;padding:3px 9px;border-radius:999px;background:var(--lime);color:var(--forest);font-weight:600}
-.re-conf{height:6px;border-radius:999px;background:var(--card2);overflow:hidden}.re-conf i{display:block;height:100%;background:linear-gradient(90deg,#f0a173,#2f6b54)}
+.re-conf{height:6px;border-radius:999px;background:var(--card2);overflow:hidden}.re-conf i{display:block;height:100%;background:linear-gradient(90deg,#ff9a63,#1b7f5c)}
 .re-edit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.re-edit input{width:100%;box-sizing:border-box;padding:6px 8px;border-radius:8px;border:1.5px solid var(--line);font:inherit;font-size:13px}
 .re-lower{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px;margin-top:16px}
 .re-steps{margin:0;padding:0;list-style:none;display:grid;gap:6px;counter-reset:s}
@@ -196,7 +196,7 @@ function initGL(){if(renderer)return true;
   renderer.setPixelRatio(Math.min(2,devicePixelRatio||1));renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;
   vp.appendChild(renderer.domElement);
   labelR=new CSS2DRenderer();labelR.domElement.style.cssText='position:absolute;inset:0;pointer-events:none';vp.appendChild(labelR.domElement);
-  scene=new THREE.Scene();scene.background=new THREE.Color(0x1f3a30);scene.fog=new THREE.Fog(0x1f3a30,14,40);camera=new THREE.PerspectiveCamera(40,1,0.01,500);
+  scene=new THREE.Scene();scene.background=new THREE.Color(0x0a1f17);scene.fog=new THREE.Fog(0x0a1f17,14,40);camera=new THREE.PerspectiveCamera(40,1,0.01,500);
   scene.add(new THREE.HemisphereLight(0xeef6ff,0x22332b,1.1));const sun=new THREE.DirectionalLight(0xffffff,2.2);sun.position.set(4,8,5);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);Object.assign(sun.shadow.camera,{left:-5,right:5,top:5,bottom:-5});scene.add(sun);
   const fill=new THREE.DirectionalLight(0x9fc3ff,0.7);fill.position.set(-5,3,-4);scene.add(fill);
   ground=new THREE.Mesh(new THREE.CircleGeometry(6,64),new THREE.ShadowMaterial({opacity:0.28}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
