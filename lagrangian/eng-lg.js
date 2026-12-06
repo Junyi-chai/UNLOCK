@@ -300,7 +300,7 @@
         if (q.type === 'open') { const r = li.querySelector('.eself'); if (r) r.remove(); }
       });
       const right = marked.filter(q => st[q.n] === 1).length, tried = qs.filter(q => st[q.n] != null).length, need = Math.ceil(PASS * marked.length), isDone = done(k);
-      const prog = $('#elProg'); if (prog) prog.innerHTML = `<div><b>${isDone ? 'Lesson complete' : 'Your progress'}</b><span>${tried} of ${qs.length} questions tried · ${right} of ${marked.length} marked questions right · ${need} needed</span></div><div class="emeter"><i style="width:${Math.round(100 * Math.min(1, right / need))}%"></i></div><button class="btn small ghost" type="button" data-go2="questions">Questions</button>`;
+      const prog = $('#elProg'); if (prog) prog.innerHTML = `<div><b>${isDone ? 'Lesson complete' : 'Your progress'}</b><span>${right} of ${need} right answers needed · ${tried} of ${qs.length} tried</span></div><div class="emeter"><i style="width:${Math.round(100 * Math.min(1, right / need))}%"></i></div><button class="btn small ghost" type="button" data-go2="questions">Questions</button>`;
       const pb = prog && prog.querySelector('[data-go2]'); if (pb) pb.onclick = () => document.getElementById('questions').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' });
       const box = $('#elDone');
       box.innerHTML = isDone ? `<div><b>Lesson complete</b><p>${unlockedBy(k)}</p></div><button class="elink" type="button" data-reset>Reset my answers</button>`
@@ -379,9 +379,17 @@
   }
 
   /* ---------- for the page and for Hamilton ---------- */
+  const COURSES = 'Foundations (start here), Mechanical, Electrical and electronic, Aerospace, Civil and structural, Robotics and control, Computer and embedded systems, Materials and chemical, Energy and environmental, Biomedical';
   const ensure = () => IDX ? Promise.resolve(IDX) : getIndex().then(x => (IDX = x));
   window.LgEng = {
-    init(o) { Object.assign(B, o || {}); },
+    init(o) { Object.assign(B, o || {}); if (!this._pre) { this._pre = 1; setTimeout(() => ensure().catch(() => { }), 1200);
+      // a lesson link in Hamilton's answer: on a phone, close the panel so the lesson is visible
+      document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('#ham a[href^="#engineering"]'); if (a && innerWidth < 760) { const x = document.getElementById('hamX'); if (x) x.click(); } }); } },
+    // a short text for the site's other AI prompts
+    brief() {
+      if (!IDX) { ensure().catch(() => { }); return 'Courses: ' + COURSES + '. Lesson keys are still loading; point the student to the Engineering tab (#engineering).'; }
+      return IDX.disciplines.map(c => `${c.title}: ${c.topics.filter(t => !t.planned).map(t => `[${short(t.title)}](#engineering/${K(c.id, t.id)})`).join(', ')}`).join('\n');
+    },
     render,
     load: () => ensure().catch(() => null),
     // what Hamilton sees: the catalogue with keys, the student's progress and the lesson on screen

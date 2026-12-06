@@ -65,3 +65,44 @@
 #v-engineering .ehint p{margin:0;color:var(--ink2);max-width:70ch}
 @media(max-width:760px){#v-engineering .eng{padding-left:16px;padding-right:16px}}
 #v-engineering svg text:not([stroke]){stroke:none;paint-order:normal}
+/* polish: Lagrangian's black headings, calm callouts, compact progress */
+#v-engineering .ecourse h1{font-size:clamp(40px,5vw,64px);line-height:1.03;letter-spacing:-.045em;margin:0 0 6px;max-width:14ch}
+#v-engineering .ecourse .lead{color:var(--ink2);margin:10px 0 18px}
+#v-engineering .ereq h2{font-size:20px!important;margin:26px 0 12px}
+#v-engineering .estage>h2{color:var(--ink);font-size:22px}
+#v-engineering .erow-n{background:var(--fill);color:var(--ink2)}
+#v-engineering .erow.ok .erow-n{background:var(--acc)}
+#v-engineering .erow-real{font-weight:500}
+#v-engineering .erow:hover,#v-engineering .erow:focus-visible{border-color:var(--line2)}
+#v-engineering .ehow-list li::before{color:var(--ink3);font-weight:500}
+#v-engineering .emini li svg{background:var(--acc)}
+#v-engineering .efirst h2{color:var(--ink)!important;font-size:13px!important;font-weight:600;letter-spacing:0}
+#v-engineering .ewatch li{background:var(--fill);border:0}
+#v-engineering .ewatch li::before{width:8px;height:8px;top:21px;left:20px;content:"";background:var(--coral)}
+#v-engineering .ewatch li{padding-left:40px}
+#v-engineering .call.watch{background:var(--fill);border:0;border-left:3px solid var(--coral)}
+#v-engineering .call.def{background:#fff}
+#v-engineering .call-k{letter-spacing:0}
+#v-engineering .wex{border-color:var(--line2)}
+#v-engineering .wex h4 i{color:var(--ink3);font-weight:500}
+#v-engineering .wex h4{font-size:19px}
+#v-engineering .eform .katex-display>.katex{text-align:left}
+#v-engineering .eform{padding:14px 20px}
+#v-engineering .eprog{top:10px;padding:8px 10px 8px 20px;gap:8px 16px;border-radius:999px;background:#fff;border-color:var(--line);box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+#v-engineering .eprog div:first-child{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:2px 10px;min-width:0}
+#v-engineering .eprog b{font-size:14px;white-space:nowrap}
+#v-engineering .eprog .emeter{max-width:180px}
+#v-engineering .eprog .btn{min-height:32px;border:1px solid var(--line2)}
+#v-engineering .eltoc>.btn{margin-left:0;border:1px solid var(--line2)}
+#v-engineering .eltoc b{font-weight:600;color:var(--ink)}
+#v-engineering .elnav-c{font-weight:600}
+#v-engineering .elsec>h2{font-size:clamp(24px,2.4vw,30px);letter-spacing:-.03em}
+#v-engineering .elsec h4.sub{font-size:19px;letter-spacing:-.02em}
+#v-engineering .etable th{font-weight:600}
+#v-engineering .eterms dt{font-weight:600}
+#v-engineering .eq-top b{font-weight:600}
+#v-engineering .estats dd{letter-spacing:-.04em}
+@media(max-width:760px){#v-engineering .eprog{position:static;border-radius:18px;padding:12px 14px 12px 18px}#v-engineering .eprog .emeter{display:none}}
+/* lesson links in Hamilton's answers */
+.md a.lnk-eng{color:var(--acc);text-decoration:none;font-weight:500}
+.md a.lnk-eng:hover{text-decoration:underline}
