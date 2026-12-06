@@ -815,6 +815,21 @@ body.intro-on .hero *{animation-play-state:paused!important}
 .tp.pick.ks4 .tp-age{color:var(--gold)}.tp.pick.ks4 .btn{background:#8a6a22}
 .tp-cup{animation:hover 3s ease-in-out infinite;transform-origin:160px 80px}
 @media(max-width:980px){.trackpick{grid-template-columns:1fr}}
+
+/* start cards: KS3 colourful, KS4 blue, University as it was; KS3 and KS4 open a coming-soon page for now */
+.tp.pick.middle{border-color:rgba(240,161,115,.45);background:linear-gradient(135deg,#fff1e6 0%,#fdf6d8 30%,#e6f6e0 55%,#e2f0fb 78%,#f1e6fb 100%)}
+.tp.middle .tp-art::before{background:conic-gradient(from 200deg,#ffd6a5,#fdffb6,#caffbf,#9bf6ff,#bdb2ff,#ffc6ff,#ffd6a5);box-shadow:0 0 0 6px rgba(255,255,255,.7)}
+.tp.middle .sp.a{color:#ff7aa2}.tp.middle .sp.b{color:#4cc9f0}.tp.middle .sp.c{color:#f7b801!important}.tp.middle .sp.d{color:#8b5cf6}
+.tp.pick.middle h2{background:linear-gradient(90deg,#f25c54,#f7b801,#43aa8b,#4d96ff,#9b5de5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tp.pick.middle .tp-age{color:#d9480f}
+.tp.pick.middle .btn{background:linear-gradient(90deg,#f25c54,#f7b801,#43aa8b,#4d96ff,#9b5de5);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.25)}
+.tp.pick.ks4{border-color:rgba(77,124,191,.35);background:linear-gradient(180deg,#eef5fd,#dce9f8)}
+.tp.ks4 .tp-art::before{background:radial-gradient(circle at 35% 30%,#fff,#c9dcf3)}
+.tp.ks4 .sp{color:#3d6fb6}.tp.pick.ks4 h2{color:#1f3f6e}.tp.pick.ks4 .tp-age{color:#2f5f9e}.tp.pick.ks4 .btn{background:#2f5f9e}
+.soon{max-width:760px;margin:40px auto;text-align:center;align-items:center;gap:14px}
+.soon.ks3{background:linear-gradient(135deg,#fff1e6,#fdf6d8 35%,#e2f0fb 75%,#f1e6fb)}
+.soon.ks4{background:linear-gradient(180deg,#eef5fd,#dce9f8)}
+.soon .row{justify-content:center;gap:10px}
 </style>
 <link rel="stylesheet" href="eng.css">
 </head>
@@ -1247,19 +1262,35 @@ play(false);
 </section>
 
 <!-- ========== START: pick a track ========== -->
+<section class="view band" id="v-ks3" hidden>
+  <div class="app">
+    <div class="card pad stack soon ks3"><span class="tag">KS3</span><h1>KS3 is coming soon</h1>
+      <p class="lead">We are still building this track. Everything we have made so far lives in University.</p>
+      <div class="row"><a class="btn" href="#uni">Go to University <span aria-hidden="true">→</span></a><a class="btn ghost" href="#start">Back to the tracks</a></div></div>
+  </div>
+</section>
+
+<section class="view band" id="v-ks4" hidden>
+  <div class="app">
+    <div class="card pad stack soon ks4"><span class="tag">KS4</span><h1>KS4 is coming soon</h1>
+      <p class="lead">We are still building this track. Everything we have made so far lives in University.</p>
+      <div class="row"><a class="btn" href="#uni">Go to University <span aria-hidden="true">→</span></a><a class="btn ghost" href="#start">Back to the tracks</a></div></div>
+  </div>
+</section>
+
 <section class="view band" id="v-start" hidden>
   <div class="app">
     <div class="apphead"><div><h1>Who's building today?</h1><p class="lead" style="margin-top:10px">Pick your track. You can switch at any time.</p></div></div>
     <div class="trackpick">
-      <a class="tp middle pick" href="#explore" data-track="middle">
+      <a class="tp middle pick" href="#ks3">
         <span class="tp-art"><i class="sp a" aria-hidden="true">+</i><i class="sp b" aria-hidden="true">+</i><i class="sp c" aria-hidden="true">✦</i><i class="sp d" aria-hidden="true"></i><svg viewBox="0 0 320 150" aria-hidden="true"><path d="M20 120h80v24H20zM220 120h80v24H220z" fill="#2f6b54"/><path class="tp-deck" d="M90 120 Q160 136 230 120" stroke="#12291f" stroke-width="5" fill="none"/><g class="tp-car"><rect x="140" y="98" width="44" height="18" rx="6" fill="#d9bf7a"/><circle cx="150" cy="118" r="6" fill="#12291f"/><circle cx="174" cy="118" r="6" fill="#12291f"/></g><circle cx="270" cy="40" r="16" fill="#f0a173" opacity=".9"/></svg></span>
         <h2>KS3</h2>
         <span class="tp-age">Want to learn through play?</span>
         <p>Games and entertainment: quick challenges, puzzles and hands-on builds like paper bridges and balloon cars, with a friendly mentor.</p>
         <span class="btn">Start playing <span aria-hidden="true">→</span></span>
       </a>
-      <a class="tp ks4 pick" href="#sims">
-        <span class="tp-art"><i class="sp a" aria-hidden="true">+</i><i class="sp b" aria-hidden="true">+</i><i class="sp c" aria-hidden="true">✦</i><i class="sp d" aria-hidden="true"></i><svg viewBox="0 0 320 150" aria-hidden="true"><g class="tp-cup"><path d="M128 30h64v34a32 32 0 0 1-64 0z" fill="#d9bf7a" stroke="#12291f" stroke-width="4"/><path d="M128 40h-16a16 16 0 0 0 16 24M192 40h16a16 16 0 0 1-16 24" fill="none" stroke="#12291f" stroke-width="4"/><rect x="152" y="94" width="16" height="16" fill="#a8822c"/><rect x="134" y="110" width="52" height="14" rx="4" fill="#2f6b54" stroke="#12291f" stroke-width="4"/><path d="M160 42l5 10 11 1-8 7 2 11-10-6-10 6 2-11-8-7 11-1z" fill="#fbfcf4"/></g></svg></span>
+      <a class="tp ks4 pick" href="#ks4">
+        <span class="tp-art"><i class="sp a" aria-hidden="true">+</i><i class="sp b" aria-hidden="true">+</i><i class="sp c" aria-hidden="true">✦</i><i class="sp d" aria-hidden="true"></i><svg viewBox="0 0 320 150" aria-hidden="true"><g class="tp-cup"><path d="M128 30h64v34a32 32 0 0 1-64 0z" fill="#9cc3ee" stroke="#12291f" stroke-width="4"/><path d="M128 40h-16a16 16 0 0 0 16 24M192 40h16a16 16 0 0 1-16 24" fill="none" stroke="#12291f" stroke-width="4"/><rect x="152" y="94" width="16" height="16" fill="#3d6fb6"/><rect x="134" y="110" width="52" height="14" rx="4" fill="#2f5f9e" stroke="#12291f" stroke-width="4"/><path d="M160 42l5 10 11 1-8 7 2 11-10-6-10 6 2-11-8-7 11-1z" fill="#fbfcf4"/></g></svg></span>
         <h2>KS4</h2>
         <span class="tp-age">Aiming for university or a competition?</span>
         <p>University and competition preparation: exam-level physics with live simulations, so you can see every equation work before you use it.</p>
@@ -1515,7 +1546,7 @@ const pathIds=()=>{const l=ORDER.filter(id=>!known(id));return l.length?l:['equi
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
 
 /* ---------- routing ---------- */
-const VIEWS=['eng','home','start','explore','goal','diagnostic','path','learn','lab','build','challenge','progress','studio','uni','uni-lab','uni-build','sims','join','afterbell','reverse'];
+const VIEWS=['ks3','ks4','eng','home','start','explore','goal','diagnostic','path','learn','lab','build','challenge','progress','studio','uni','uni-lab','uni-build','sims','join','afterbell','reverse'];
 const USTEPS=[['uni','Roadmap'],['uni-lab','Engineering lab'],['uni-build','Parts and build']];
 const extraDone={};
 const STEPS=[['goal','Goal'],['diagnostic','Quick check'],['path','Path'],['learn','Learn'],['lab','Lab'],['build','Build'],['challenge','Challenge'],['progress','Progress']];
