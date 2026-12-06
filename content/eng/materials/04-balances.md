@@ -36,13 +36,13 @@ caption: A reactor with a separator, recycle and purge. A balance can be written
   <defs>
     <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#eef3e2"/></marker>
   </defs>
-  <rect x="96" y="34" width="450" height="262" rx="10" fill="none" stroke="#f0a173" stroke-width="2" stroke-dasharray="8 7"/>
+  <rect x="100" y="34" width="456" height="262" rx="10" fill="none" stroke="#f0a173" stroke-width="2" stroke-dasharray="8 7"/>
   <rect x="206" y="126" width="140" height="110" rx="8" fill="none" stroke="#e4eeb2" stroke-width="2" stroke-dasharray="8 7"/>
   <g fill="none" stroke="#eef3e2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-    <path class="flow" d="M24 180 L108 180" marker-end="url(#a)"/>
+    <path class="flow" d="M14 180 L108 180" marker-end="url(#a)"/>
     <path class="flow" d="M150 180 L218 180" marker-end="url(#a)"/>
-    <path class="flow" d="M332 180 L418 180" marker-end="url(#a)"/>
-    <path class="flow" d="M500 220 L690 220" marker-end="url(#a)"/>
+    <path class="flow" d="M332 180 L410 180" marker-end="url(#a)"/>
+    <path class="flow" d="M508 220 L690 220" marker-end="url(#a)"/>
     <path class="flow" d="M460 110 L460 66 L130 66 L130 158" marker-end="url(#a)"/>
     <path class="flow" d="M460 66 L690 66" marker-end="url(#a)"/>
   </g>
@@ -50,10 +50,10 @@ caption: A reactor with a separator, recycle and purge. A balance can be written
   <text x="130" y="185" fill="#eef3e2" font-size="14" font-weight="600" text-anchor="middle">Mix</text>
   <rect x="222" y="146" width="108" height="68" rx="8" fill="#2f6b54" stroke="#eef3e2" stroke-width="2.5"/>
   <text x="276" y="186" fill="#eef3e2" font-size="15" font-weight="600" text-anchor="middle">Reactor</text>
-  <rect x="422" y="112" width="78" height="138" rx="8" fill="#2f6b54" stroke="#eef3e2" stroke-width="2.5"/>
+  <rect x="414" y="112" width="94" height="138" rx="8" fill="#2f6b54" stroke="#eef3e2" stroke-width="2.5"/>
   <text x="461" y="186" fill="#eef3e2" font-size="15" font-weight="600" text-anchor="middle">Separator</text>
   <circle cx="460" cy="66" r="5" fill="#eef3e2"/>
-  <text x="24" y="164" fill="#eef3e2" font-size="14">Fresh feed</text>
+  <text x="12" y="164" fill="#eef3e2" font-size="14">Fresh feed</text>
   <text x="290" y="54" fill="#eef3e2" font-size="14" text-anchor="middle">Recycle</text>
   <text x="620" y="54" fill="#eef3e2" font-size="14" text-anchor="middle">Purge</text>
   <text x="620" y="208" fill="#eef3e2" font-size="14" text-anchor="middle">Product</text>
