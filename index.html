@@ -807,6 +807,14 @@ body.intro-on .hero *{animation-play-state:paused!important}
 .asm-shot{grid-row:1/span 3;width:132px;aspect-ratio:8/5;object-fit:cover;border-radius:10px;background:var(--night);cursor:pointer;transition:transform .2s}
 .asm-shot:hover{transform:scale(1.04)}
 @media(max-width:600px){.asm-stage{aspect-ratio:4/3}.bsteps li:has(.asm-shot){grid-template-columns:96px minmax(0,1fr)}.asm-shot{width:96px}}
+
+/* start screen: three tracks side by side (the Engineering banner stays full width below) */
+.trackpick{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tp.pick.ks4{border-color:rgba(168,130,44,.3);background:linear-gradient(180deg,#fbf6e6,#f1e8cc)}
+.tp.ks4 .tp-art::before{background:radial-gradient(circle at 35% 30%,#fff,#ecdcaa)}
+.tp.pick.ks4 .tp-age{color:var(--gold)}.tp.pick.ks4 .btn{background:#8a6a22}
+.tp-cup{animation:hover 3s ease-in-out infinite;transform-origin:160px 80px}
+@media(max-width:980px){.trackpick{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="eng.css">
 </head>
@@ -1245,16 +1253,23 @@ play(false);
     <div class="trackpick">
       <a class="tp middle pick" href="#explore" data-track="middle">
         <span class="tp-art"><i class="sp a" aria-hidden="true">+</i><i class="sp b" aria-hidden="true">+</i><i class="sp c" aria-hidden="true">✦</i><i class="sp d" aria-hidden="true"></i><svg viewBox="0 0 320 150" aria-hidden="true"><path d="M20 120h80v24H20zM220 120h80v24H220z" fill="#2f6b54"/><path class="tp-deck" d="M90 120 Q160 136 230 120" stroke="#12291f" stroke-width="5" fill="none"/><g class="tp-car"><rect x="140" y="98" width="44" height="18" rx="6" fill="#d9bf7a"/><circle cx="150" cy="118" r="6" fill="#12291f"/><circle cx="174" cy="118" r="6" fill="#12291f"/></g><circle cx="270" cy="40" r="16" fill="#f0a173" opacity=".9"/></svg></span>
-        <h2>KS3/4</h2>
-        <span class="tp-age">What do you want to make today?</span>
-        <p>Paper bridges, balloon cars, buzzer alarms and more. Short lessons, a friendly mentor and a real thing to build at the end.</p>
-        <span class="btn">Explore projects <span aria-hidden="true">→</span></span>
+        <h2>KS3</h2>
+        <span class="tp-age">Want to learn through play?</span>
+        <p>Games and entertainment: quick challenges, puzzles and hands-on builds like paper bridges and balloon cars, with a friendly mentor.</p>
+        <span class="btn">Start playing <span aria-hidden="true">→</span></span>
+      </a>
+      <a class="tp ks4 pick" href="#sims">
+        <span class="tp-art"><i class="sp a" aria-hidden="true">+</i><i class="sp b" aria-hidden="true">+</i><i class="sp c" aria-hidden="true">✦</i><i class="sp d" aria-hidden="true"></i><svg viewBox="0 0 320 150" aria-hidden="true"><g class="tp-cup"><path d="M128 30h64v34a32 32 0 0 1-64 0z" fill="#d9bf7a" stroke="#12291f" stroke-width="4"/><path d="M128 40h-16a16 16 0 0 0 16 24M192 40h16a16 16 0 0 1-16 24" fill="none" stroke="#12291f" stroke-width="4"/><rect x="152" y="94" width="16" height="16" fill="#a8822c"/><rect x="134" y="110" width="52" height="14" rx="4" fill="#2f6b54" stroke="#12291f" stroke-width="4"/><path d="M160 42l5 10 11 1-8 7 2 11-10-6-10 6 2-11-8-7 11-1z" fill="#fbfcf4"/></g></svg></span>
+        <h2>KS4</h2>
+        <span class="tp-age">Aiming for university or a competition?</span>
+        <p>University and competition preparation: exam-level physics with live simulations, so you can see every equation work before you use it.</p>
+        <span class="btn">Start preparing <span aria-hidden="true">→</span></span>
       </a>
       <a class="tp uni pick" href="#uni" data-track="university">
         <span class="tp-art"><i class="sp a" aria-hidden="true">+</i><i class="sp b" aria-hidden="true">+</i><i class="sp c" aria-hidden="true">✦</i><i class="sp d" aria-hidden="true"></i><svg viewBox="0 0 320 150" aria-hidden="true"><g class="tp-drone"><path d="M70 70h180" stroke="#5d8a73" stroke-width="8" stroke-linecap="round"/><rect x="125" y="58" width="70" height="26" rx="9" fill="#2f6b54" stroke="#e4eeb2" stroke-opacity=".5"/><ellipse class="tp-prop" cx="70" cy="56" rx="40" ry="3" fill="#e4eeb2"/><ellipse class="tp-prop" cx="250" cy="56" rx="40" ry="3" fill="#e4eeb2"/><rect x="62" y="58" width="16" height="12" rx="3" fill="#d9bf7a"/><rect x="242" y="58" width="16" height="12" rx="3" fill="#d9bf7a"/></g><ellipse cx="160" cy="138" rx="70" ry="6" fill="#e4eeb2" opacity=".12"/></svg></span>
         <h2>University</h2>
         <span class="tp-age">What do you want to build?</span>
-        <p>Drones, robot arms, rockets, smart gadgets: describe it and get a step-by-step roadmap of exactly what to learn, with detailed steps, simulators and a parts list.</p>
+        <p>Engineering and more: describe any build and get a step-by-step roadmap, detailed steps, simulators, a parts list and an assembly film.</p>
         <span class="btn">Start a build <span aria-hidden="true">→</span></span>
       </a>
       <a class="tp eng" href="#eng" data-track="eng">
