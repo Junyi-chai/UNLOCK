@@ -62,9 +62,9 @@ caption: Torque-speed line and power curve of the 12 V motor in the worked examp
   <circle cx="504" cy="250" r="7" fill="#e4eeb2"/>
   <circle cx="362.6" cy="98" r="6" fill="#f0a173"/>
   <text x="96" y="62" fill="#e4eeb2" font-size="15" font-weight="600">Stall: 0.060 N m, 4.7 A</text>
-  <text x="250" y="130" fill="#e4eeb2" font-size="15">Torque</text>
+  <text x="436" y="202" fill="#e4eeb2" font-size="15">Torque</text>
   <text x="362" y="84" fill="#f0a173" font-size="15" font-weight="600" text-anchor="middle">Peak power 14 W</text>
-  <text x="516" y="240" fill="#e4eeb2" font-size="15" font-weight="600">Running point</text>
+  <text x="492" y="276" fill="#e4eeb2" font-size="15" font-weight="600" text-anchor="end">Running point</text>
   <text x="68" y="315" fill="#a9bfb2" font-size="14" text-anchor="end">0</text>
   <text x="68" y="255" fill="#a9bfb2" font-size="14" text-anchor="end">0.015</text>
   <text x="68" y="195" fill="#a9bfb2" font-size="14" text-anchor="end">0.030</text>
@@ -124,8 +124,8 @@ caption: A 12-tooth pinion driving a 36-tooth gear: a ratio of 3. The gear turns
   <circle cx="150" cy="170" r="21" fill="#4f9a6e"/>
   <circle cx="150" cy="170" r="24" fill="none" stroke="#e4eeb2" stroke-width="7" stroke-dasharray="6.283 6.283" stroke-dashoffset="6.283"/>
   <circle cx="150" cy="170" r="6" fill="#1b3a2d" stroke="#e4eeb2" stroke-width="2.5"/>
-  <path class="flow" d="M116 148 A40 40 0 0 1 184 148" fill="none" stroke="#f0a173" stroke-width="2.5" marker-end="url(#af)"/>
-  <path class="flow" d="M322 122 A90 90 0 0 0 170 122" fill="none" stroke="#f0a173" stroke-width="2.5" marker-end="url(#af)"/>
+  <path class="flow" d="M117 151 A38 38 0 0 1 174 141" fill="none" stroke="#f0a173" stroke-width="2.5" marker-end="url(#af)"/>
+  <path class="flow" d="M318 119.5 A88 88 0 0 0 195.5 98" fill="none" stroke="#f0a173" stroke-width="2.5" marker-end="url(#af)"/>
   <text x="176" y="236" fill="#e4eeb2" font-size="15" font-weight="600" text-anchor="end">12 teeth</text>
   <text x="176" y="256" fill="#e4eeb2" font-size="14" text-anchor="end">fast, low torque</text>
   <text x="246" y="276" fill="#eef3e2" font-size="15" font-weight="600" text-anchor="middle">36 teeth</text>
@@ -249,7 +249,7 @@ caption: Output torque-speed lines of the same motor with three gear ratios, and
 
 ### Worked example: gearing a rover
 
-A 4.0 kg rover has two driven wheels of radius 40 mm, each with the 12 V motor of the earlier examples (stall 0.060 N m, no-load 942 rad/s) and a gearbox of efficiency 0.73. On its test surface $C_{rr} = 0.05$. It must (A) climb a 15° slope, (B) accelerate at 1.5 m/s² on the flat and (C) cruise at 1.0 m/s on the flat. Find the acceptable range of gear ratio and check a choice of 30.
+A 4.0 kg rover has two driven wheels of radius 40 mm, each with the 12 V motor of the earlier examples (stall 0.060 N m, no-load 942 rad/s) and a gearbox of efficiency 0.73. On its test surface $C_{rr} = 0.05$. It must (A) climb a 15° slope at 0.3 m/s or faster, (B) accelerate at 1.5 m/s² on the flat and (C) cruise at 1.0 m/s on the flat. Find the acceptable range of gear ratio and check a choice of 30.
 
 *Wheel torques.* Weight $mg = 39.2\ \text{N}$.
 
@@ -371,7 +371,7 @@ caption: A trapezoidal speed profile. The area under the graph is the angle move
   <text x="380" y="270" fill="#eef3e2" font-size="15" text-anchor="middle">cruise</text>
   <text x="580" y="270" fill="#eef3e2" font-size="15" text-anchor="middle">brake</text>
   <text x="380" y="210" fill="#e4eeb2" font-size="15" font-weight="600" text-anchor="middle">Area = angle moved θ</text>
-  <text x="270" y="84" fill="#f0a173" font-size="15" font-weight="600" text-anchor="end">Hardest point for the motor</text>
+  <text x="266" y="84" fill="#f0a173" font-size="15" font-weight="600" text-anchor="end">Hardest point</text>
   <text x="494" y="88" fill="#e4eeb2" font-size="15" font-weight="600">Peak speed = 1.5 θ / T</text>
   <text x="694" y="154" fill="#a9bfb2" font-size="14" text-anchor="end">average θ / T</text>
   <text x="80" y="312" fill="#a9bfb2" font-size="14" text-anchor="middle">0</text>
@@ -403,11 +403,11 @@ $$\omega_{pk} = \frac{1.5 \times 1.571}{0.60} = 3.93\ \text{rad/s}, \qquad \alph
 | 120 | 0.0254 N m | 471 rad/s | 0.0300 N m | 18% | 0.0179 N m (30%) |
 | 150 | 0.0216 N m | 589 rad/s | 0.0225 N m | 4% | 0.0143 N m (24%) |
 
-The margin is best between about 100 and 120, where the peak point sits near half the no-load speed, the motor's point of maximum power. That is no accident: the job needs $1.89 \times 3.93 = 7.4\ \text{W}$ at the output, or 10.6 W from the motor after gearbox losses, and the motor's maximum is 14.1 W. There is not much to spare at any ratio.
+The margin is best between about 100 and 120, where the peak point sits near half the no-load speed, the motor's point of maximum power. That is no accident: the job needs $1.89 \times 3.93 = 7.4\ \text{W}$ at the output, or about 10.6 W from the motor after gearbox losses, and the motor's maximum is 14.1 W. There is not much to spare at any ratio.
 
 *Thermal check.* At $N = 100$ the arm, held out horizontally, needs 0.0214 N m from the motor continuously: 36% of stall. The current is $0.0214/0.0127 = 1.7\ \text{A}$ and the heating $1.7^2 \times 2.5 = 7.2\ \text{W}$, twice the heating at the efficient running point found in the first example, and with the motor stationary so that it gets no cooling from its own motion.
 
-*Verdict.* The motor can just make the move, with a margin under 20%, and will overheat if the arm is held out for long. The inertia ratio is fine: $J_L/(N^2J_m) = 0.020/(10^4 \times 1.2 \times 10^{-6}) = 1.7$. The honest conclusions are the ones an engineer would reach: choose a motor with about twice the power, or reduce the load that dominates, which is gravity. A spring or counterweight that balances the arm would remove most of the 1.5 N m, cutting the peak torque to a quarter and the holding current to almost nothing.
+*Verdict.* The motor can just make the move, with a margin under 20%, and will overheat if the arm is held out for long. The inertia ratio is fine: $J_L/(N^2J_m) = 0.020/(10^4 \times 1.2 \times 10^{-6}) = 1.7$. The honest conclusions are the ones an engineer would reach: choose a motor with about twice the power, or reduce the load that dominates, which is gravity. A spring or counterweight that balances the arm would remove most of the 1.5 N m, cutting the peak torque by well over half and the holding current to almost nothing.
 
 > [!real] Low gearing for legs
 > In 2018 Benjamin Katz at MIT built the Mini Cheetah, a 9 kg four-legged robot that could trot, recover from shoves and do backflips. Its twelve joints each use a flat, large-diameter brushless motor with a single planetary stage of only 6 to 1. A conventional robot joint would use 100 to 1. The low ratio keeps the reflected rotor inertia small, so a leg hitting the ground can push the motor backwards without breaking the gears, and the motor current becomes a good measure of the force at the foot. The price is a larger motor to produce the torque directly.

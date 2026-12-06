@@ -241,7 +241,7 @@ caption: CAN arbitration. Nodes A and B start together. At the fourth bit B send
   <g fill="#eef3e2" font-size="15" font-weight="600" text-anchor="middle">
     <text x="190" y="142">0</text><text x="270" y="142">1</text><text x="350" y="142">0</text><text x="430" y="142">1</text>
   </g>
-  <text x="550" y="140" fill="#a9bfb2" font-size="14" text-anchor="middle">B has stopped</text>
+  <text x="510" y="204" fill="#a9bfb2" font-size="14" text-anchor="middle">B stops</text>
   <g font-size="15" font-weight="600">
     <text x="20" y="90" fill="#e4eeb2">Node A sends</text>
     <text x="20" y="170" fill="#eef3e2">Node B sends</text>
@@ -404,10 +404,10 @@ caption: The link budget for the worked example. Power falls by 105 dB across 5 
   <text x="112" y="44" fill="#eef3e2" font-size="14" font-weight="600">transmitter, +14 dBm</text>
   <text x="308" y="50" fill="#a9bfb2" font-size="14">antenna, +2 dB</text>
   <text x="420" y="130" fill="#f0a173" font-size="15" font-weight="600">path loss, 105 dB</text>
-  <text x="500" y="254" fill="#a9bfb2" font-size="14" text-anchor="middle">antenna, +2 dB</text>
+  <text x="484" y="262" fill="#a9bfb2" font-size="14" text-anchor="end">antenna, +2 dB</text>
   <text x="682" y="214" fill="#eef3e2" font-size="14" font-weight="600" text-anchor="end">received, -87 dBm</text>
-  <line x1="630" y1="234" x2="630" y2="278" stroke="#e4eeb2" stroke-width="2.5" marker-start="url(#a)" marker-end="url(#a)"/>
-  <text x="618" y="262" fill="#e4eeb2" font-size="15" font-weight="600" text-anchor="end">margin, 33 dB</text>
+  <line x1="596" y1="234" x2="596" y2="278" stroke="#e4eeb2" stroke-width="2.5" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="608" y="262" fill="#e4eeb2" font-size="15" font-weight="600">margin, 33 dB</text>
 </svg>
 ```
 

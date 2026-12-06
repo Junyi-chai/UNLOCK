@@ -568,8 +568,8 @@ try: The starting values are the cool box from the lesson. Predict the heat flow
    = 150 ± 2 W | calc: 0.95*5.67e-8*1.8*(303^4-288^4)
    > $q = 0.95 \times 5.67\times10^{-8} \times 1.8 \times (303^4 - 288^4) = 9.70\times10^{-8} \times 1.549\times10^{9} = 150\ \text{W}$. This is more than a resting person generates, which is why a room with cold walls feels chilly even when the air is warm.
 13. [num] A wide, thin aluminium fin ($k = 180\ \text{W/(m K)}$) is 2.0 mm thick and 40 mm long, with $h = 25\ \text{W/(m}^2\text{ K)}$. For a wide fin $P/A_c \approx 2/t$, where $t$ is the thickness. Find the fin efficiency.
-   = 0.932 ± 0.005 | calc: tanh(sqrt(2*25/(180*0.002))*0.04)/(sqrt(2*25/(180*0.002))*0.04)
-   > $m = \sqrt{2h/(kt)} = \sqrt{50/0.36} = 11.79\ \text{m}^{-1}$, so $mL = 0.471$. The lab syntax has no tanh key on some calculators: $\tanh(0.471) = 0.439$. $\eta_f = 0.439/0.471 = 0.932$.
+   = 0.932 ± 0.005 | calc: (exp(2*sqrt(2*25/(180*0.002))*0.04)-1)/(exp(2*sqrt(2*25/(180*0.002))*0.04)+1)/(sqrt(2*25/(180*0.002))*0.04)
+   > $m = \sqrt{2h/(kt)} = \sqrt{50/0.36} = 11.79\ \text{m}^{-1}$, so $mL = 0.471$ and $\tanh(0.471) = 0.439$. $\eta_f = 0.439/0.471 = 0.932$.
 14. [num] A steel sphere of diameter 10 mm ($k = 45\ \text{W/(m K)}$) is cooled in a stream of air with $h = 200\ \text{W/(m}^2\text{ K)}$. Find its Biot number, using $L_c = r/3$.
    = 0.0074 ± 0.0002 | calc: 200*(0.005/3)/45
    > $L_c = 0.005/3 = 1.67\times10^{-3}\ \text{m}$. $Bi = 200 \times 1.67\times10^{-3}/45 = 0.0074$, far below 0.1, so the lumped model is valid.
