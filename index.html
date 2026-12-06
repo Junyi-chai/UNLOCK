@@ -843,6 +843,15 @@ body[data-view="start"] .nav .links,body[data-view="start"] #navMenu,body[data-v
 @keyframes sheen{0%,55%{left:-60%}85%,100%{left:130%}}
 .tp.pick .btn span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.24);font-size:17px}
 @media(prefers-reduced-motion:reduce){.tp.pick .btn::after{animation:none}}
+
+/* each track is a mode with its own name: on the cards, and beside the logo once you are inside one */
+.tp.pick h2{text-transform:uppercase;letter-spacing:.04em;font-weight:900}
+.tp-rec{font-size:13px;color:var(--muted);padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.65);border:1px solid var(--line)}.tp-rec b{color:var(--ink)}
+.navmode{font-family:var(--display);font-weight:900;font-size:15px;letter-spacing:.14em;text-transform:uppercase;margin-left:10px;padding:5px 12px;border-radius:999px;white-space:nowrap}
+.navmode::after{content:"Forge"}.navmode{background:var(--forest);color:var(--lime)}
+body[data-view="start"] .navmode{display:none}
+body[data-view="ks3"] .navmode{background:linear-gradient(90deg,#f25c54,#f7b801,#43aa8b,#4d96ff,#9b5de5);color:#fff}body[data-view="ks3"] .navmode::after{content:"Spark"}
+body[data-view="ks4"] .navmode{background:#2f5f9e;color:#fff}body[data-view="ks4"] .navmode::after{content:"Ascend"}
 </style>
 <link rel="stylesheet" href="eng.css">
 </head>
@@ -881,10 +890,9 @@ play(false);
 
 <header class="nav">
   <div class="in">
-    <a class="logo" href="#home" aria-label="UNLOCK home"><svg viewBox="0 0 472 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="26"><path d="M13 0V65A22 22 0 0 0 57 65V0"/><path d="M377 40V35A22 22 0 0 0 333 35V65A22 22 0 0 0 377 65V60"/></g><g fill="currentColor"><path d="M82 0H112L126 38V0H152V100H122L108 62V100H82Z"/><path d="M164 0H190V74H222V100H164Z"/><path d="M402 0H428V34L442 0H472L448 50L472 100H442L428 66V100H402Z"/></g><path class="lk" fill-rule="evenodd" d="M230 39A39 39 0 0 1 308 39V61A39 39 0 0 1 230 61ZM262.5 51.2A11 11 0 1 1 275.5 51.2L281 76H257Z"/></svg></a>
+    <a class="logo" href="#home" aria-label="UNLOCK home"><svg viewBox="0 0 472 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="26"><path d="M13 0V65A22 22 0 0 0 57 65V0"/><path d="M377 40V35A22 22 0 0 0 333 35V65A22 22 0 0 0 377 65V60"/></g><g fill="currentColor"><path d="M82 0H112L126 38V0H152V100H122L108 62V100H82Z"/><path d="M164 0H190V74H222V100H164Z"/><path d="M402 0H428V34L442 0H472L448 50L472 100H442L428 66V100H402Z"/></g><path class="lk" fill-rule="evenodd" d="M230 39A39 39 0 0 1 308 39V61A39 39 0 0 1 230 61ZM262.5 51.2A11 11 0 1 1 275.5 51.2L281 76H257Z"/></svg></a><span class="navmode" aria-hidden="true"></span>
     <nav class="links" id="navLinks" aria-label="Main">
       <a href="#home" data-to="home">Home</a>
-      <a href="#explore" data-to="explore">Middle school</a>
       <a href="#uni" data-to="uni">University</a>
       <a href="#eng" data-to="eng">Engineering</a>
       <a href="#sims" data-to="sims">Simulations</a>
@@ -1277,7 +1285,7 @@ play(false);
 <!-- ========== START: pick a track ========== -->
 <section class="view band" id="v-ks3" hidden>
   <div class="app">
-    <div class="card pad stack soon ks3"><span class="tag">KS3</span><h1>KS3 is coming soon</h1>
+    <div class="card pad stack soon ks3"><span class="tag">KS3 · ages 11 to 14</span><h1>Spark is coming soon</h1>
       <p class="lead">We are still building this track. Everything we have made so far lives in University.</p>
       <div class="row"><a class="btn" href="#uni">Go to University <span aria-hidden="true">→</span></a><a class="btn ghost" href="#start">Back to the tracks</a></div></div>
   </div>
@@ -1285,7 +1293,7 @@ play(false);
 
 <section class="view band" id="v-ks4" hidden>
   <div class="app">
-    <div class="card pad stack soon ks4"><span class="tag">KS4</span><h1>KS4 is coming soon</h1>
+    <div class="card pad stack soon ks4"><span class="tag">KS4 · ages 14 to 16</span><h1>Ascend is coming soon</h1>
       <p class="lead">We are still building this track. Everything we have made so far lives in University.</p>
       <div class="row"><a class="btn" href="#uni">Go to University <span aria-hidden="true">→</span></a><a class="btn ghost" href="#start">Back to the tracks</a></div></div>
   </div>
@@ -1297,21 +1305,24 @@ play(false);
     <div class="trackpick">
       <a class="tp middle pick" href="#ks3">
         <span class="tp-art"><i class="sp a" aria-hidden="true">+</i><i class="sp b" aria-hidden="true">+</i><i class="sp c" aria-hidden="true">✦</i><i class="sp d" aria-hidden="true"></i><svg viewBox="0 0 320 150" aria-hidden="true"><path d="M20 120h80v24H20zM220 120h80v24H220z" fill="#2f6b54"/><path class="tp-deck" d="M90 120 Q160 136 230 120" stroke="#12291f" stroke-width="5" fill="none"/><g class="tp-car"><rect x="140" y="98" width="44" height="18" rx="6" fill="#d9bf7a"/><circle cx="150" cy="118" r="6" fill="#12291f"/><circle cx="174" cy="118" r="6" fill="#12291f"/></g><circle cx="270" cy="40" r="16" fill="#f0a173" opacity=".9"/></svg></span>
-        <h2>KS3</h2>
+        <h2>Spark</h2>
+        <span class="tp-rec">Recommended for <b>KS3 · ages 11 to 14</b></span>
         <span class="tp-age">Want to learn through play?</span>
         <p>Games and entertainment: quick challenges, puzzles and hands-on builds like paper bridges and balloon cars, with a friendly mentor.</p>
         <span class="btn">Start playing <span aria-hidden="true">→</span></span>
       </a>
       <a class="tp ks4 pick" href="#ks4">
         <span class="tp-art"><i class="sp a" aria-hidden="true">+</i><i class="sp b" aria-hidden="true">+</i><i class="sp c" aria-hidden="true">✦</i><i class="sp d" aria-hidden="true"></i><svg viewBox="0 0 320 150" aria-hidden="true"><g class="tp-cup"><path d="M128 30h64v34a32 32 0 0 1-64 0z" fill="#9cc3ee" stroke="#12291f" stroke-width="4"/><path d="M128 40h-16a16 16 0 0 0 16 24M192 40h16a16 16 0 0 1-16 24" fill="none" stroke="#12291f" stroke-width="4"/><rect x="152" y="94" width="16" height="16" fill="#3d6fb6"/><rect x="134" y="110" width="52" height="14" rx="4" fill="#2f5f9e" stroke="#12291f" stroke-width="4"/><path d="M160 42l5 10 11 1-8 7 2 11-10-6-10 6 2-11-8-7 11-1z" fill="#fbfcf4"/></g></svg></span>
-        <h2>KS4</h2>
+        <h2>Ascend</h2>
+        <span class="tp-rec">Recommended for <b>KS4 · ages 14 to 16</b></span>
         <span class="tp-age">Aiming for university or a competition?</span>
         <p>University and competition preparation: exam-level physics with live simulations, so you can see every equation work before you use it.</p>
         <span class="btn">Start preparing <span aria-hidden="true">→</span></span>
       </a>
       <a class="tp uni pick" href="#uni" data-track="university">
         <span class="tp-art"><i class="sp a" aria-hidden="true">+</i><i class="sp b" aria-hidden="true">+</i><i class="sp c" aria-hidden="true">✦</i><i class="sp d" aria-hidden="true"></i><svg viewBox="0 0 320 150" aria-hidden="true"><g class="tp-drone"><path d="M70 70h180" stroke="#5d8a73" stroke-width="8" stroke-linecap="round"/><rect x="125" y="58" width="70" height="26" rx="9" fill="#2f6b54" stroke="#e4eeb2" stroke-opacity=".5"/><ellipse class="tp-prop" cx="70" cy="56" rx="40" ry="3" fill="#e4eeb2"/><ellipse class="tp-prop" cx="250" cy="56" rx="40" ry="3" fill="#e4eeb2"/><rect x="62" y="58" width="16" height="12" rx="3" fill="#d9bf7a"/><rect x="242" y="58" width="16" height="12" rx="3" fill="#d9bf7a"/></g><ellipse cx="160" cy="138" rx="70" ry="6" fill="#e4eeb2" opacity=".12"/></svg></span>
-        <h2>University</h2>
+        <h2>Forge</h2>
+        <span class="tp-rec">Recommended for <b>Uni · ages 18 and up</b></span>
         <span class="tp-age">What do you want to build?</span>
         <p>Engineering and more: describe any build and get a step-by-step roadmap, detailed steps, simulators, a parts list and an assembly film.</p>
         <span class="btn">Start a build <span aria-hidden="true">→</span></span>
