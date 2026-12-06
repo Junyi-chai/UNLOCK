@@ -830,6 +830,9 @@ body.intro-on .hero *{animation-play-state:paused!important}
 .soon.ks3{background:linear-gradient(135deg,#fff1e6,#fdf6d8 35%,#e2f0fb 75%,#f1e6fb)}
 .soon.ks4{background:linear-gradient(180deg,#eef5fd,#dce9f8)}
 .soon .row{justify-content:center;gap:10px}
+
+/* the menu appears once a track is chosen: not on the picker or the coming-soon pages */
+body[data-view="start"] .nav .links,body[data-view="start"] #navMenu,body[data-view="ks3"] .nav .links,body[data-view="ks3"] #navMenu,body[data-view="ks4"] .nav .links,body[data-view="ks4"] #navMenu{display:none!important}
 </style>
 <link rel="stylesheet" href="eng.css">
 </head>
@@ -1556,7 +1559,7 @@ function updSteps(v){v=v||location.hash.slice(1);const st=$('#steps');const SET=
   const dn=id=>extraDone[id]?extraDone[id]():doneStep(id);
   if(SET)st.innerHTML=SET.map(([id,n],i)=>`<a href="#${id}" class="${id===v?'on':''} ${dn(id)?'done':''}"><i>${dn(id)?'✓':i+1}</i>${n}</a>`).join('')}
 function route(){
-  let v=location.hash.slice(1);if(/^eng\//.test(v))v='eng';if(!VIEWS.includes(v))v='home';
+  let v=location.hash.slice(1);if(/^eng\//.test(v))v='eng';if(!VIEWS.includes(v))v='home';if(v==='home')v='start';/* the track picker is the front page */
   $$('.view').forEach(e=>e.hidden=e.id!=='v-'+v);document.body.dataset.view=v;
   const NAV={explore:'explore',goal:'explore',diagnostic:'explore',path:'explore',learn:'explore',build:'explore',challenge:'explore',uni:'uni','uni-build':'uni','uni-lab':'sims',lab:'sims',sims:'sims',afterbell:'afterbell',reverse:'reverse',studio:'reverse'};$$('.links a').forEach(a=>a.classList.toggle('on',a.dataset.to===(NAV[v]||v)));
   updSteps(v);
