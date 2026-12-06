@@ -29,8 +29,14 @@ const LIB=[
   safety:['Never join the two battery ends with foil alone: it gets hot.','Keep coin cells away from small children.'],science:'Current only flows round a complete loop. An LED is a diode, so it conducts in one direction only: 3 V is enough to light it without a resistor for a coin cell.'}
 ];
 
+/* the piece each step of the team's guides adds, for the 3D scene: [shape, how many, where, colour] */
+const PARTS={'Cardboard phone stand':[['sheet',1,'base','card'],['none'],['sheet',1,'back','card'],['block',1,'top','black']],
+ 'Rubber-band car':[['sheet',1,'base','card'],['rod',2,'ends','wood'],['wire',1,'around','rubber'],['wheel',4,'corners','red']],
+ 'Pocket LED torch':[['cylinder',1,'middle','metal'],['ball',1,'front','red'],['sheet',1,'top','card'],['sheet',2,'sides','card']]};
+LIB.forEach(l=>l.steps.forEach((x,i)=>{x[4]=PARTS[l.name][i]}));
 /* numbers with units stand out so a builder can find them at a glance */
 const hi=x=>esc(x).replace(/(\d[\d.,]*(?:\s?(?:to|×|x|-)\s?\d[\d.,]*)?\s?(?:%|°C|°|mm|cm|km|kg|mL|ml|minutes?|mins?|hours?|seconds?|turns?|V|A|W|L|g|m|s)(?![A-Za-z]))/g,'<mark>$1</mark>');
+const M3={SHAPES:['sheet','block','rod','wheel','cylinder','ball','cone','wire','none'],PLACES:['base','top','middle','front','back','ends','left','right','sides','corners','around'],COLORS:['card','wood','metal','plastic','rubber','red','blue','yellow','green','white','black']};
 const KINDS=['cut','drill','measure','join','glue','wire','fold','pour','sand','paint','test','assemble'];
 const KRE=[['test',/\btest|check|try|balance|calibrat|measure the result/i],['drill',/drill|pierce|punch|hole/i],['cut',/\bcut|saw|trim|slice|scissor/i],['measure',/measure|mark|draw|rule|trace|find the/i],['glue',/glue|tape|seal|stick|gasket|wrap/i],['wire',/wire|solder|connect|circuit|battery|led|switch|plug/i],['fold',/fold|bend|crease|roll/i],['pour',/pour|fill|water|soak|wash|rinse|drain|mix/i],['sand',/sand|smooth|file|polish/i],['paint',/paint|decorat|colour|color|label/i],['join',/screw|bolt|attach|fix|fit|mount|fasten|push|hook|thread|insert|add/i]];
 const kindOf=t=>(KRE.find(([,re])=>re.test(t))||['assemble'])[0];
@@ -114,10 +120,10 @@ async function guide(name,have){
     try{const r=await U.ai.json(`A high school or university student wants to make: "${name.slice(0,300)}".${have?` They have: "${have.slice(0,600)}". Use those where possible.`:''}
 Write a build guide for a home or school workshop version they can really make (a simplified working model if the real thing needs a factory). 5 to 9 steps. Each step: "do" is a short imperative title (2 to 5 words); "how" is at most 2 short sentences (under 35 words) saying exactly what to do with real sizes and numbers; "check" is one short phrase for how they know it worked; "kind" is the main action.
 ${SAFE}
-Reply with only JSON: {"name":"","summary":"one sentence on what they end up with","difficulty":"Easy|Medium|Hard","time":"","materials":["item with size or quantity"],"tools":[""],"steps":[{"do":"","how":"","check":"","kind":"cut|drill|measure|join|glue|wire|fold|pour|sand|paint|test|assemble"}],"safety":[""],"science":"the physics or engineering that makes it work, 2 to 3 sentences","topics":["up to 5 ids of the ideas this build really uses, chosen only from: ${L.topics.map(t=>t.id).join(', ')}"]}`,{modelTier:'default'});
+Reply with only JSON: {"name":"","summary":"one sentence on what they end up with","difficulty":"Easy|Medium|Hard","time":"","materials":["item with size or quantity"],"tools":[""],"steps":[{"do":"","how":"","check":"","kind":"cut|drill|measure|join|glue|wire|fold|pour|sand|paint|test|assemble","part":{"shape":"sheet|block|rod|wheel|cylinder|ball|cone|wire|none","count":1,"where":"base|top|middle|front|back|ends|left|right|sides|corners|around","color":"card|wood|metal|plastic|rubber|red|blue|yellow|green|white|black"}}],"safety":[""],"science":"the physics or engineering that makes it work, 2 to 3 sentences","topics":["up to 5 ids of the ideas this build really uses, chosen only from: ${L.topics.map(t=>t.id).join(', ')}"]}`,{modelTier:'default'});
       if(r&&r.refused){put(`<div class="box warn"><p class="small">${esc(V.str(r.refused,300)||'Claude declined that request.')}</p></div>`);return}
       g={name:V.str(r.name,80)||name,summary:V.str(r.summary,240)||'',difficulty:V.pick(r.difficulty,['Easy','Medium','Hard'])||'Medium',time:V.str(r.time,30)||'',materials:V.arr(r.materials,20).map(x=>V.str(x,160)).filter(Boolean),tools:V.arr(r.tools,12).map(x=>V.str(x,120)).filter(Boolean),
-        steps:V.arr(r.steps,10).map(s=>s&&[V.str(s.do,90),V.str(s.how,520)||'',V.str(s.check,160)||'',V.pick(s.kind,KINDS)]).filter(s=>s&&s[0]),safety:V.arr(r.safety,8).map(x=>V.str(x,240)).filter(Boolean),science:V.str(r.science,600)||'',ai:true,topics:V.arr(r.topics,6).filter(x=>typeof x==='string'&&L.get(x))};
+        steps:V.arr(r.steps,10).map(s=>s&&[V.str(s.do,90),V.str(s.how,520)||'',V.str(s.check,160)||'',V.pick(s.kind,KINDS),s.part&&V.pick(s.part.shape,M3.SHAPES)?[s.part.shape,V.num(s.part.count,1,4)||1,V.pick(s.part.where,M3.PLACES)||'middle',V.pick(s.part.color,M3.COLORS)||'card']:null]).filter(s=>s&&s[0]),safety:V.arr(r.safety,8).map(x=>V.str(x,240)).filter(Boolean),science:V.str(r.science,600)||'',ai:true,topics:V.arr(r.topics,6).filter(x=>typeof x==='string'&&L.get(x))};
       if(g.steps.length<2)throw {code:'invalid_json'};
     }catch(e){put(`<div class="box warn"><p class="small">${esc(U.ai.why(e))}</p></div>`);return}
   }else{off=true;g=LIB.find(x=>x.name===name)||LIB.find(x=>x.kw.test(name))||LIB[0]}
@@ -141,6 +147,7 @@ function render(it,put){
    <section class="mk-need"><h3>Gather these <span class="note">tick them off as you find them</span></h3><div class="mk-items">${g.materials.map((x,i)=>`<label class="mk-item"><input type="checkbox"${tick(i)}><i></i><span>${hi(x)}</span></label>`).join('')}${g.tools.map((x,i)=>`<label class="mk-item tool"><input type="checkbox"${tick(g.materials.length+i)}><i></i><span>${hi(x)}</span></label>`).join('')}</div></section>
    <section><div class="mk-stephead"><h3>Build it, step by step</h3><div class="mk-nav"><button class="ib" data-mkgo="-1" aria-label="Previous step">←</button><span class="mk-count" id="mkCount">1 / ${n}</span><button class="ib" data-mkgo="1" aria-label="Next step">→</button></div></div>
     <div class="mk-bar"><i id="mkBarI"></i></div>
+    <div class="mk-stage" id="mkStage"><div class="mk-cap"><span id="mkCapN"></span><b id="mkCapT"></b></div><span class="note mk-stagenote">3D diagram: simple shapes stand in for the real parts.</span></div>
     <ol class="mk-steps" id="mkSteps" tabindex="0" aria-label="Build steps, scroll sideways">${g.steps.map((s,i)=>{const k=s[3]||kindOf(s[0]+' '+s[1]);return `<li class="mk-step k${i%4}${i?'':' on'}"><div class="mk-art">${ART[k]}<span class="mk-kind">${k}</span></div><span class="mk-num">${i+1}</span><h4>${esc(s[0])}</h4><p>${hi(s[1])}</p>${s[2]?`<p class="mk-check"><b>It worked if</b> ${hi(s[2])}</p>`:''}</li>`}).join('')}
      ${g.science?`<li class="mk-step mk-why night"><div class="mk-art">${ART.idea}</div><span class="mk-num">★</span><h4>Why it works</h4><p>${hi(g.science)}</p></li>`:''}</ol></section>
    ${(g.topics||[]).some(L.get)?`<section class="mk-learn"><h3>Learn the ideas behind it</h3>${g.topics.map(L.get).filter(Boolean).map(t=>`<a class="mk-topic" href="#learning/${t.id}">${esc(t.name)}</a>`).join('')}</section>`:''}
@@ -151,6 +158,7 @@ function render(it,put){
   const set=(j,scroll)=>{cur=Math.max(0,Math.min(cards.length-1,j));cards.forEach((e,i)=>e.classList.toggle('on',i===cur));
     $('#mkCount').textContent=cur<n?`${cur+1} / ${n}`:'Why it works';$('#mkBarI').style.transform=`scaleX(${Math.min(1,(cur+1)/n)})`;
     if(it.step!==cur){it.step=cur;save()}
+    $('#mkCapN').textContent=cur<n?`Step ${cur+1} of ${n}`:'Finished build';$('#mkCapT').textContent=cur<n?g.steps[cur][0]:g.name;if(U.mkFilm)U.mkFilm($('#mkStage'),g,cur);
     if(scroll)strip.scrollTo({left:cards[cur].offsetLeft-strip.offsetLeft-(strip.clientWidth-cards[cur].offsetWidth)/2,behavior:U.RM?'auto':'smooth'})};
   strip.mkSet=d=>set(cur+d,true);
   strip.addEventListener('click',e=>{const c=e.target.closest('.mk-step');if(c)set(cards.indexOf(c),true)});
@@ -164,7 +172,7 @@ function render(it,put){
 function drawMine(){
   const h=ST.items.length?`<h3 style="margin-bottom:6px">Your makes</h3>${ST.items.map(it=>{const g=it.g,n=g.steps.length,need=g.materials.length+g.tools.length,got=(it.ticks||[]).filter(Boolean).length,st=Math.min((it.step||0)+1,n);
     return `<div class="trow"><div><b>${esc(g.name)}</b><div class="note">${esc(g.difficulty)}${g.time?' · '+esc(g.time):''} · ${got} of ${need} things gathered</div></div><div><div class="meter"><i style="width:${st/n*100}%;background:var(--leaf)"></i></div><div class="note">step ${st} of ${n}</div></div><a class="btn small ghost" href="#make" data-mkopen="${esc(g.name)}">Open</a></div>`}).join('')}`:'';
-  $('#mkMine').innerHTML=h;$('#mkMine').hidden=!h||$('#mkPick').hidden;$('#pgMakes').innerHTML=h;$('#pgMakes').hidden=!h}
+  $('#mkMine').innerHTML=h;$('#mkMine').hidden=!h||$('#mkPick').hidden;['#pgMakes','#fgMakes'].forEach(q=>{$(q).innerHTML=h;$(q).hidden=!h})}
 function open(name){const it=ST.items.find(x=>x.g.name===name);if(!it)return;
   mode=null;ST.cur=name;save();$('#mkPick').hidden=true;$('#mkMine').hidden=true;$('#mkPanel').hidden=false;$('#mkForm').hidden=true;render(it,h=>{out.innerHTML=h})}
 document.addEventListener('click',e=>{const a=e.target.closest('[data-mkopen]');if(a)open(a.dataset.mkopen)});
@@ -177,7 +185,7 @@ out.addEventListener('click',e=>{
 $('#mkForm').onsubmit=e=>{e.preventDefault();go()};
 /* coming back to Make leaves the page as it was; after a reload the make you had open comes back */
 U.inits.make=()=>{U.ai.paint();drawMine()};
-const dp=U.inits.progress;U.inits.progress=()=>{dp&&dp();drawMine()};
+U.inits.forge=drawMine;const dp=U.inits.progress;U.inits.progress=()=>{dp&&dp();drawMine()};
 drawMine();if(ST.cur)open(ST.cur);else show(null);
 if(location.hash==='#make')U.route();
 })();

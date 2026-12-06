@@ -108,6 +108,17 @@ U.LEARN={topics:TOPICS,get:T,find};
 console.assert(new Set(TOPICS.map(t=>t.id)).size===TOPICS.length&&find('the car has more momentum',1)[0].id==='momentum','learning topics');
 
 const card=t=>`<a class="lr-t" href="#learning/${t.id}" data-n="${esc((t.name+' '+t.re.source).toLowerCase())}"><b>${esc(t.name)}</b>${t.eq?`<span class="lr-eq">${esc(t.eq)}</span>`:''}${t.sim?'<span class="tag">simulation</span>':''}</a>`;
+/* the notes page for a topic: key points, formulas, a worked example, the usual mistake and a question to try */
+const N=U.NOTES||{};
+function note(t){const n=N[t.id];if(!n)return '';
+  return `<section class="lr-note" aria-label="Notes"><span class="lr-tab">Notes</span>
+   <h2>${esc(t.name)}</h2>
+   <h3>Key points</h3><ol class="lr-key">${n.k.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+   ${n.f?`<h3>Formulas</h3><div class="lr-fs">${n.f.map(([f,m])=>`<div class="lr-f"><b>${esc(f)}</b>${m?`<span>${esc(m)}</span>`:''}</div>`).join('')}</div>`:''}
+   <h3>Worked example</h3><p class="lr-ex">${esc(n.ex)}</p>
+   <p class="lr-trap"><b>Watch out</b>${esc(n.trap)}</p>
+   <details class="lr-q"><summary><b>Check yourself</b>${esc(n.q[0])}</summary><p>${esc(n.q[1])}</p></details></section>`}
+console.assert(TOPICS.every(t=>N[t.id]&&N[t.id].k.length>=4&&N[t.id].q.length===2),'every topic has notes');
 function draw(){
   const id=(location.hash.match(/^#learning\/(.+)/)||[])[1],t=id&&T(id),box=$('#lrBody');
   $('#lrTop').hidden=!!t;
@@ -118,6 +129,7 @@ function draw(){
   box.innerHTML=`<article class="lr-one stack"><a class="btn ghost small" href="#learning" style="align-self:start">← All topics</a>
    <header class="lr-hero night"><span class="mk-eyebrow">${esc(t.cname)}</span><h1>${esc(t.name)}</h1>${t.eq?`<p class="lr-big">${esc(t.eq)}</p>`:''}</header>
    <div class="lr-two"><div class="card pad"><h3>What it is</h3><p>${esc(t.what)}</p></div><div class="card pad"><h3>Where you meet it in a build</h3><p>${esc(t.build)}</p></div></div>
+   ${note(t)}
    ${sim?`<div class="row"><a class="btn" href="#sims" data-sim-open="${sim.id}">Try it: ${esc(sim.title)} simulation <span aria-hidden="true">→</span></a></div>`:''}
    <div id="lrDeep"></div>
    <div><h3 style="margin-bottom:10px">More in ${esc(t.cname)}</h3><div class="lr-grid">${TOPICS.filter(x=>x.cid===t.cid&&x!==t).map(card).join('')}</div></div></article>`;

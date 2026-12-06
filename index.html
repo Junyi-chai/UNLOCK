@@ -826,13 +826,10 @@ body.intro-on .hero *{animation-play-state:paused!important}
 .tp.pick.ks4{border-color:rgba(77,124,191,.35);background:linear-gradient(180deg,#eef5fd,#dce9f8)}
 .tp.ks4 .tp-art::before{background:radial-gradient(circle at 35% 30%,#fff,#c9dcf3)}
 .tp.ks4 .sp{color:#3d6fb6}.tp.pick.ks4 h2{color:#1f3f6e}.tp.pick.ks4 .tp-age{color:#2f5f9e}.tp.pick.ks4 .btn{background:#2f5f9e}
-.soon{max-width:760px;margin:40px auto;text-align:center;align-items:center;gap:14px}
-.soon.ks3{background:linear-gradient(135deg,#fff1e6,#fdf6d8 35%,#e2f0fb 75%,#f1e6fb)}
-.soon.ks4{background:linear-gradient(180deg,#eef5fd,#dce9f8)}
-.soon .row{justify-content:center;gap:10px}
 
 /* the menu appears once a track is chosen: not on the picker or the coming-soon pages */
-body[data-view="start"] .nav .links,body[data-view="start"] #navMenu,body[data-view="ks3"] .nav .links,body[data-view="ks3"] #navMenu,body[data-view="ks4"] .nav .links,body[data-view="ks4"] #navMenu{display:none!important}
+body[data-view="start"] .nav .links,body[data-view="start"] #navMenu,body[data-view="start"] #navStart,body[data-view="ks3"] #navStart,body[data-view="ks4"] #navStart{display:none!important}
+body[data-view="ks3"] .nav .links a:not([data-to=home]),body[data-view="ks4"] .nav .links a:not([data-to=home]){display:none!important}
 
 /* start cards: bigger call-to-action buttons with a coloured glow, a sheen that sweeps across and an arrow badge */
 .tp.pick .btn{--glow:rgba(29,74,58,.55);position:relative;overflow:hidden;gap:12px;padding:20px 24px;font-size:19px;font-weight:800;border-radius:999px;border:0;box-shadow:0 16px 30px -14px var(--glow),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
@@ -969,6 +966,45 @@ body[data-view="ks4"] .navmode{background:#2f5f9e;color:#fff}body[data-view="ks4
 .lr-hero{padding:clamp(22px,4vw,40px);border-radius:22px;background:var(--night);color:#eef3e2}.lr-hero h1{margin-top:8px;color:#fff}
 .lr-big{margin-top:14px;font-family:ui-monospace,Menlo,monospace;font-size:clamp(20px,3vw,30px);color:var(--lime)}
 .lr-two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.lr-two h3{margin-bottom:8px}.lr-two p{font-size:17px}
+
+/* Make guide: the 3D assembly stage above the step cards */
+.mk-stage{position:relative;display:none;margin:14px 0 6px;border-radius:24px;overflow:hidden;aspect-ratio:16/8;max-height:520px;width:100%;background:radial-gradient(120% 90% at 50% 0%,#f6faef,#dfead9 70%,#cfdcc8);border:1.5px solid var(--line)}
+.mk-stage.live{display:block}.mk-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.mk-cap{position:absolute;left:16px;top:16px;z-index:1;display:grid;gap:2px;padding:10px 16px;border-radius:16px;background:rgba(18,41,31,.88);color:#fff;max-width:70%}
+.mk-cap span{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--lime)}.mk-cap b{font-family:Sora,sans-serif;font-size:clamp(17px,2.2vw,24px)}
+.mk-stagenote{position:absolute;right:14px;bottom:10px;z-index:1}
+.mk-art img{width:100%;height:100%;object-fit:cover;border-radius:16px;display:block}
+@media(max-width:600px){.mk-stage{aspect-ratio:4/3}.mk-stagenote{display:none}}
+
+/* Learning: the notes page, ruled like a notebook */
+.lr-note{position:relative;padding:34px clamp(18px,4vw,44px) 30px clamp(34px,6vw,76px);border-radius:8px 18px 18px 8px;background:#fffef7 repeating-linear-gradient(transparent 0 31px,#dfe9f3 31px 32px);background-position:0 12px;border:1px solid #e3dcc2;box-shadow:0 14px 34px rgba(18,41,31,.12);color:#1c2b3a;line-height:32px;font-size:17px}
+.lr-note::before{content:"";position:absolute;left:clamp(20px,4vw,52px);top:0;bottom:0;width:2px;background:#f0a6a0}
+.lr-tab{position:absolute;right:22px;top:-12px;padding:0 14px;border-radius:8px;background:var(--sun);color:#3a2c05;font-weight:800;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;line-height:26px}
+.lr-note h2{font-size:clamp(24px,3vw,32px);line-height:32px;margin:0 0 32px;color:#12291f}
+.lr-note h3{font-size:14px;line-height:32px;margin:32px 0 0;letter-spacing:.12em;text-transform:uppercase;color:#c2622f}
+.lr-note p,.lr-note ol{margin:0}.lr-key{padding-left:26px}.lr-key li::marker{font-weight:800;color:var(--fern)}
+.lr-key li:first-child{background:linear-gradient(transparent 55%,#fbf0a8 55% 92%,transparent 92%);display:list-item;width:fit-content}
+.lr-fs{display:grid;gap:0}.lr-f{display:flex;flex-wrap:wrap;gap:0 18px;align-items:baseline}
+.lr-f b{font-family:ui-monospace,Menlo,monospace;font-size:19px;color:#12291f;background:#e4eeb2;padding:0 10px;border-radius:6px;line-height:28px}
+.lr-f span{color:#4c6359;font-size:15.5px}
+.lr-trap{margin-top:32px!important;padding:0 14px;background:rgba(240,161,115,.22);border-left:4px solid #c2622f;border-radius:4px}
+.lr-trap b,.lr-q summary b{display:inline-block;margin-right:10px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#c2622f}
+.lr-q{margin-top:32px;padding:0 14px;background:rgba(214,232,216,.7);border-left:4px solid var(--fern);border-radius:4px}.lr-q summary{cursor:pointer}.lr-q summary b{color:var(--fern)}.lr-q p{font-weight:700}
+@media(max-width:600px){.lr-note{font-size:16px}}
+
+/* mode homes: Forge hub, Spark and Ascend */
+.mh{border-radius:28px;padding:clamp(26px,4vw,56px);display:grid;gap:14px;justify-items:start}
+.mh h1{font-size:clamp(38px,5.4vw,72px);letter-spacing:-.045em;margin:6px 0 0}.mh .lead{margin:0 0 8px}
+.mh-spark{color:#fff;background:linear-gradient(120deg,#f25c54,#f7b801 35%,#43aa8b 62%,#4d96ff 82%,#9b5de5)}.mh-spark h1,.mh-spark .lead{color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.18)}
+.mh-ascend{color:#fff;background:radial-gradient(70% 90% at 90% 0%,#6fa8dc,transparent 70%),linear-gradient(160deg,#1f4478,#2f5f9e)}.mh-ascend h1{color:#fff}.mh-ascend .lead{color:#dce9f8}
+.mh-spark .tag,.mh-ascend .tag{background:rgba(255,255,255,.22);color:#fff}
+.mh-soon{padding:8px 18px;border-radius:999px;background:#fff;color:#142a23;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:13px}
+.mh-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.mh-card{display:grid;gap:8px;align-content:start;text-decoration:none;color:var(--ink);transition:transform .25s,box-shadow .25s,border-color .25s}
+a.mh-card:hover{transform:translateY(-5px);box-shadow:0 16px 32px rgba(18,41,31,.14);border-color:var(--fern)}
+.mh-card h3{font-size:24px}.mh-card p{color:var(--muted)}.mh-card .tag{justify-self:start}
+.mh-n{font-family:var(--display,Sora),sans-serif;font-weight:900;font-size:15px;letter-spacing:.1em;color:var(--gold)}
+#v-ks3 .mh-n{color:#f25c54}#v-ks4 .mh-n{color:#2f5f9e}
 </style>
 <link rel="stylesheet" href="eng.css">
 </head>
@@ -1007,7 +1043,7 @@ play(false);
 
 <header class="nav">
   <div class="in">
-    <a class="logo" href="#home" aria-label="UNLOCK home"><svg viewBox="0 0 472 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="26"><path d="M13 0V65A22 22 0 0 0 57 65V0"/><path d="M377 40V35A22 22 0 0 0 333 35V65A22 22 0 0 0 377 65V60"/></g><g fill="currentColor"><path d="M82 0H112L126 38V0H152V100H122L108 62V100H82Z"/><path d="M164 0H190V74H222V100H164Z"/><path d="M402 0H428V34L442 0H472L448 50L472 100H442L428 66V100H402Z"/></g><path class="lk" fill-rule="evenodd" d="M230 39A39 39 0 0 1 308 39V61A39 39 0 0 1 230 61ZM262.5 51.2A11 11 0 1 1 275.5 51.2L281 76H257Z"/></svg></a><span class="navmode" aria-hidden="true"></span>
+    <a class="logo" href="#start" aria-label="UNLOCK: choose your mode" title="Choose your mode"><svg viewBox="0 0 472 100" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="26"><path d="M13 0V65A22 22 0 0 0 57 65V0"/><path d="M377 40V35A22 22 0 0 0 333 35V65A22 22 0 0 0 377 65V60"/></g><g fill="currentColor"><path d="M82 0H112L126 38V0H152V100H122L108 62V100H82Z"/><path d="M164 0H190V74H222V100H164Z"/><path d="M402 0H428V34L442 0H472L448 50L472 100H442L428 66V100H402Z"/></g><path class="lk" fill-rule="evenodd" d="M230 39A39 39 0 0 1 308 39V61A39 39 0 0 1 230 61ZM262.5 51.2A11 11 0 1 1 275.5 51.2L281 76H257Z"/></svg></a><span class="navmode" aria-hidden="true"></span>
     <nav class="links" id="navLinks" aria-label="Main">
       <a href="#home" data-to="home">Home</a>
       <a href="#uni" data-to="uni">University</a>
@@ -1017,7 +1053,7 @@ play(false);
       <a href="#afterbell" data-to="afterbell">Community</a>
       <a href="#progress" data-to="progress">Progress</a>
     </nav>
-    <a class="btn small" href="#start" id="navStart">Start building</a>
+    <a class="btn small" href="#uni" id="navStart">Start building</a>
     <button class="menu" id="navMenu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navLinks"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></svg></button>
   </div>
   <div class="steps" id="steps" hidden></div>
@@ -1432,19 +1468,51 @@ play(false);
   </div>
 </section>
 
+<section class="view band" id="v-forge" hidden>
+  <div class="app stack" style="gap:26px">
+    <div class="unihero night mh"><span class="tag">Forge · high school and university</span>
+      <h1>Build the real thing.</h1>
+      <p class="lead">Describe any build and get a roadmap, make things from what is on your desk, and learn the engineering behind every step.</p>
+      <div class="row"><a class="btn" href="#uni" style="background:var(--lime);border-color:var(--lime);color:var(--night)">Start a build <span aria-hidden="true">→</span></a><a class="btn ghost" href="#make" style="color:#eef3e2;border-color:rgba(228,238,178,.3)">Make something now</a></div></div>
+    <div class="mh-grid">
+      <a class="card pad mh-card" href="#uni"><span class="mh-n">01</span><h3>Build</h3><p>Say what you want to build. Get the steps, the parts and a 3D assembly film.</p></a>
+      <a class="card pad mh-card" href="#make"><span class="mh-n">02</span><h3>Make</h3><p>Name an object or photograph your desk and get a step-by-step guide.</p></a>
+      <a class="card pad mh-card" href="#learning"><span class="mh-n">03</span><h3>Learning</h3><p>80 topics with full notes: key points, formulas, worked examples.</p></a>
+      <a class="card pad mh-card" href="#eng"><span class="mh-n">04</span><h3>Engineering</h3><p>University-level courses, from foundations to each branch.</p></a>
+      <a class="card pad mh-card" href="#afterbell"><span class="mh-n">05</span><h3>Community</h3><p>Share builds, ask questions and see what others are making.</p></a>
+      <a class="card pad mh-card" href="#progress"><span class="mh-n">06</span><h3>Progress</h3><p>Everything you have passed, made and saved, in one place.</p></a>
+    </div>
+    <div class="card pad" id="fgMakes" hidden></div>
+  </div>
+</section>
+
 <section class="view band" id="v-ks3" hidden>
-  <div class="app">
-    <div class="card pad stack soon ks3"><span class="tag">KS3 · ages 11 to 14</span><h1>Spark is coming soon</h1>
-      <p class="lead">We are still building this track. Everything we have made so far lives in University.</p>
-      <div class="row"><a class="btn" href="#uni">Go to University <span aria-hidden="true">→</span></a><a class="btn ghost" href="#start">Back to the tracks</a></div></div>
+  <div class="app stack" style="gap:26px">
+    <div class="mh mh-spark"><span class="tag">Spark · KS3 · ages 11 to 14</span>
+      <h1>Learn by playing.</h1>
+      <p class="lead">Games, puzzles and quick challenges that make science and maths something you want to come back to.</p>
+      <span class="mh-soon">Coming soon</span></div>
+    <div class="mh-grid">
+      <div class="card pad mh-card"><span class="mh-n">01</span><h3>Game arcade</h3><p>Lots of short games, each one built around an idea from your lessons.</p><span class="tag sun">Coming soon</span></div>
+      <div class="card pad mh-card"><span class="mh-n">02</span><h3>Daily challenge</h3><p>One new puzzle every day. Keep your streak going.</p><span class="tag sun">Coming soon</span></div>
+      <div class="card pad mh-card"><span class="mh-n">03</span><h3>Hands-on builds</h3><p>Paper bridges, balloon cars and other things to make and test.</p><span class="tag sun">Coming soon</span></div>
+    </div>
+    <p class="muted">Spark is still being built. To change mode, press the UNLOCK logo at the top left.</p>
   </div>
 </section>
 
 <section class="view band" id="v-ks4" hidden>
-  <div class="app">
-    <div class="card pad stack soon ks4"><span class="tag">KS4 · ages 14 to 16</span><h1>Ascend is coming soon</h1>
-      <p class="lead">We are still building this track. Everything we have made so far lives in University.</p>
-      <div class="row"><a class="btn" href="#uni">Go to University <span aria-hidden="true">→</span></a><a class="btn ghost" href="#start">Back to the tracks</a></div></div>
+  <div class="app stack" style="gap:26px">
+    <div class="mh mh-ascend"><span class="tag">Ascend · KS4 · ages 14 to 16</span>
+      <h1>Plan your way to university.</h1>
+      <p class="lead">Tell us the course and university you want. Get the roadmap, the competitions and the activities that get you there.</p>
+      <span class="mh-soon">Coming soon</span></div>
+    <div class="mh-grid">
+      <div class="card pad mh-card"><span class="mh-n">01</span><h3>University roadmap</h3><p>Type a course or a university and see what to do, year by year.</p><span class="tag sun">Coming soon</span></div>
+      <div class="card pad mh-card"><span class="mh-n">02</span><h3>Competitions</h3><p>Which olympiads and contests fit your goal, and how to prepare.</p><span class="tag sun">Coming soon</span></div>
+      <div class="card pad mh-card"><span class="mh-n">03</span><h3>Extracurriculars</h3><p>Projects and activities that strengthen an application.</p><span class="tag sun">Coming soon</span></div>
+    </div>
+    <p class="muted">Ascend is still being built. To change mode, press the UNLOCK logo at the top left.</p>
   </div>
 </section>
 
@@ -1468,7 +1536,7 @@ play(false);
         <p>University and competition preparation: exam-level physics with live simulations, so you can see every equation work before you use it.</p>
         <span class="btn">Start preparing <span aria-hidden="true">→</span></span>
       </a>
-      <a class="tp uni pick" href="#uni" data-track="university">
+      <a class="tp uni pick" href="#forge" data-track="university">
         <span class="tp-art"><i class="sp a" aria-hidden="true">+</i><i class="sp b" aria-hidden="true">+</i><i class="sp c" aria-hidden="true">✦</i><i class="sp d" aria-hidden="true"></i><svg viewBox="0 0 320 150" aria-hidden="true"><g class="tp-drone"><path d="M70 70h180" stroke="#5d8a73" stroke-width="8" stroke-linecap="round"/><rect x="125" y="58" width="70" height="26" rx="9" fill="#2f6b54" stroke="#e4eeb2" stroke-opacity=".5"/><ellipse class="tp-prop" cx="70" cy="56" rx="40" ry="3" fill="#e4eeb2"/><ellipse class="tp-prop" cx="250" cy="56" rx="40" ry="3" fill="#e4eeb2"/><rect x="62" y="58" width="16" height="12" rx="3" fill="#d9bf7a"/><rect x="242" y="58" width="16" height="12" rx="3" fill="#d9bf7a"/></g><ellipse cx="160" cy="138" rx="70" ry="6" fill="#e4eeb2" opacity=".12"/></svg></span>
         <h2>Forge</h2>
         <span class="tp-rec">Recommended for <b>High school and university · ages 16 to 18</b></span>
@@ -1719,7 +1787,7 @@ const pathIds=()=>{const l=ORDER.filter(id=>!known(id));return l.length?l:['equi
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
 
 /* ---------- routing ---------- */
-const VIEWS=['learning','make','ks3','ks4','eng','home','start','explore','goal','diagnostic','path','learn','lab','build','challenge','progress','studio','uni','uni-lab','uni-build','sims','join','afterbell','reverse'];
+const VIEWS=['forge','learning','make','ks3','ks4','eng','home','start','explore','goal','diagnostic','path','learn','lab','build','challenge','progress','studio','uni','uni-lab','uni-build','sims','join','afterbell','reverse'];
 const USTEPS=[['uni','Roadmap'],['uni-lab','Engineering lab'],['uni-build','Parts and build']];
 const extraDone={};
 const STEPS=[['goal','Goal'],['diagnostic','Quick check'],['path','Path'],['learn','Learn'],['lab','Lab'],['build','Build'],['challenge','Challenge'],['progress','Progress']];
@@ -1729,9 +1797,13 @@ function updSteps(v){v=v||location.hash.slice(1);const st=$('#steps');const SET=
   const dn=id=>extraDone[id]?extraDone[id]():doneStep(id);
   if(SET)st.innerHTML=SET.map(([id,n],i)=>`<a href="#${id}" class="${id===v?'on':''} ${dn(id)?'done':''}"><i>${dn(id)?'✓':i+1}</i>${n}</a>`).join('')}
 function route(){
-  let v=location.hash.slice(1);if(/^eng\//.test(v))v='eng';if(/^learning\//.test(v))v='learning';if(!VIEWS.includes(v))v='home';if(v==='home')v='start';/* the track picker is the front page */
+  let v=location.hash.slice(1);if(/^eng\//.test(v))v='eng';if(/^learning\//.test(v))v='learning';if(!VIEWS.includes(v))v='home';
+  /* Home is the home of the mode you are in; the UNLOCK logo is the only way back to the mode picker */
+  let mode=null;try{mode=localStorage.getItem('unlock-mode')}catch(e){}
+  if(v==='home')v={spark:'ks3',ascend:'ks4',forge:'forge'}[mode]||'start';
+  if(v!=='start'){mode=v==='ks3'?'spark':v==='ks4'?'ascend':'forge';try{localStorage.setItem('unlock-mode',mode)}catch(e){}}/* the track picker is the front page */
   $$('.view').forEach(e=>e.hidden=e.id!=='v-'+v);document.body.dataset.view=v;
-  const NAV={explore:'explore',goal:'explore',diagnostic:'explore',path:'explore',learn:'explore',build:'explore',challenge:'explore',uni:'uni','uni-build':'uni','uni-lab':'learning',lab:'learning',sims:'learning',afterbell:'afterbell',reverse:'reverse',studio:'reverse',make:'reverse'};$$('.links a').forEach(a=>a.classList.toggle('on',a.dataset.to===(NAV[v]||v)));
+  const NAV={forge:'home',ks3:'home',ks4:'home',explore:'explore',goal:'explore',diagnostic:'explore',path:'explore',learn:'explore',build:'explore',challenge:'explore',uni:'uni','uni-build':'uni','uni-lab':'learning',lab:'learning',sims:'learning',afterbell:'afterbell',reverse:'reverse',studio:'reverse',make:'reverse'};$$('.links a').forEach(a=>a.classList.toggle('on',a.dataset.to===(NAV[v]||v)));
   updSteps(v);
   window.scrollTo(0,0);
   inits[v]&&inits[v]();
@@ -2097,8 +2169,10 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
 <script src="eng-expr.js"></script>
 <script src="eng.js"></script>
 <script src="tracks.js"></script>
+<script src="learning-notes.js"></script>
 <script src="learning.js"></script>
 <script src="make.js"></script>
 <script type="module" src="assembly3d.js"></script>
+<script type="module" src="make3d.js"></script>
 </body>
 </html>
