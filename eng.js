@@ -320,7 +320,7 @@
   const fmt = x => { if (!isFinite(x)) return '–'; const a = Math.abs(x); if (a !== 0 && (a >= 1e6 || a < 1e-3)) return x.toExponential(2).replace('e+', ' × 10^').replace('e-', ' × 10^-');
     const p = +x.toPrecision(3); return Math.abs(p) >= 1000 ? p.toLocaleString('en-GB', { maximumFractionDigits: 0 }) : String(p); };
   function niceTicks(lo, hi, n = 5) { if (!(hi > lo)) { hi = lo + 1; } const span = hi - lo, step0 = span / n, mag = Math.pow(10, Math.floor(Math.log10(step0))), f = step0 / mag, step = (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10) * mag;
-    const a = Math.floor(lo / step) * step, b = Math.ceil(hi / step) * step, out = []; for (let v = a; v <= b + step / 2; v += step) out.push(+v.toPrecision(10)); return out; }
+    const a = Math.floor(lo / step) * step, b = Math.ceil(hi / step) * step, out = []; for (let i = 0, v = a; v <= b + step / 2; v = a + ++i * step) out.push(Math.abs(v) < step * 1e-9 ? 0 : +v.toPrecision(10)); return out; }
   function makeLab(L) {
     const box = document.createElement('div'); box.className = 'elab night';
     if (!L) { box.innerHTML = '<p>No lab for this lesson.</p>'; return box; }
