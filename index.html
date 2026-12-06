@@ -875,6 +875,72 @@ body[data-view="ks4"] .navmode{background:#2f5f9e;color:#fff}body[data-view="ks4
 .mk-lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .mk-guide ul{margin:6px 0 0;padding-left:20px;display:grid;gap:4px;font-size:15px}
 @media(max-width:900px){.mk-pick{grid-template-columns:1fr}}
+
+/* Make guide: a dark header with the key numbers, a tick-off kit, then steps side by side, each with its own animation */
+.mk-guide{display:grid;gap:18px}
+.mk-hero{border-radius:26px;padding:clamp(22px,3vw,36px);background:radial-gradient(70% 120% at 100% 0%,rgba(228,238,178,.22),transparent 70%),var(--night);display:grid;gap:12px}
+.mk-eyebrow{font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px;color:var(--lime)}
+.mk-hero h2{font-size:clamp(30px,4vw,52px);line-height:1.05;color:#fff;background:none}.mk-hero p{color:#c9d8cd;max-width:70ch;font-size:17px}
+.mk-stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}.mk-stats span{display:grid;padding:10px 16px;border-radius:14px;background:rgba(228,238,178,.1);color:#a9bfb2;font-size:12.5px;text-transform:uppercase;letter-spacing:.06em}
+.mk-stats b{font-size:22px;color:var(--lime);text-transform:none;letter-spacing:0}
+.mk-safe{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 16px;border-radius:16px;background:rgba(240,161,115,.16);border:1.5px solid rgba(240,161,115,.5)}
+.mk-safe b{color:#9a3f17;text-transform:uppercase;letter-spacing:.08em;font-size:13px;margin-right:4px}.mk-safe span{padding:6px 12px;border-radius:999px;background:var(--card);font-size:13.5px}
+.mk-need h3,.mk-stephead h3{font-size:22px}.mk-need h3 .note{font-weight:500;margin-left:8px}
+.mk-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px;margin-top:12px}
+.mk-item{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:var(--card);border:1px solid var(--line);font-size:14.5px;cursor:pointer;transition:opacity .2s,background .2s}
+.mk-item input{position:absolute;opacity:0}.mk-item i{flex:none;width:20px;height:20px;border-radius:6px;border:2px solid var(--fern);margin-top:1px;display:grid;place-items:center}
+.mk-item.tool i{border-radius:50%;border-color:var(--gold)}
+.mk-item input:checked+i{background:var(--fern);border-color:var(--fern)}.mk-item input:checked+i::after{content:"✓";color:#fff;font-size:13px;font-style:normal;font-weight:800}
+.mk-item:has(input:checked){opacity:.55;background:var(--card2)}.mk-item:has(input:checked) span{text-decoration:line-through}
+.mk-item:has(input:focus-visible){outline:2px solid var(--fern);outline-offset:2px}
+.mk-guide mark{background:var(--lime);color:var(--night);padding:0 5px;border-radius:6px;font-weight:700;white-space:nowrap}
+.mk-stephead{display:flex;justify-content:space-between;align-items:center;gap:12px}.mk-nav{display:flex;align-items:center;gap:10px}.mk-count{font-weight:800;min-width:70px;text-align:center}
+.mk-bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden;margin:10px 0 14px}.mk-bar i{display:block;height:100%;background:var(--fern);transform-origin:left;transform:scaleX(0);transition:transform .35s}
+.mk-steps{list-style:none;margin:0;padding:6px 4px 18px;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:4px;scrollbar-width:thin}
+.mk-step{--k:var(--fern);position:relative;flex:0 0 min(340px,84vw);scroll-snap-align:start;display:grid;align-content:start;gap:10px;padding:16px;border-radius:22px;background:var(--card);border:1.5px solid var(--line);opacity:.6;transform:scale(.97);transition:opacity .3s,transform .3s,box-shadow .3s,border-color .3s}
+.mk-step.on{opacity:1;transform:none;border-color:var(--k);box-shadow:0 26px 50px -34px rgba(18,41,31,.7)}
+.mk-step.k1{--k:#2f5f9e}.mk-step.k2{--k:var(--gold)}.mk-step.k3{--k:#c8643a}
+.mk-art{position:relative;border-radius:16px;background:color-mix(in srgb,var(--k) 12%,var(--card2));aspect-ratio:5/3;display:grid;place-items:center}
+.mk-art svg{width:100%;height:100%}
+.mk-kind{position:absolute;right:10px;top:10px;padding:4px 10px;border-radius:999px;background:var(--k);color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.mk-num{position:absolute;left:28px;top:28px;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--k);color:#fff;font-weight:900;font-size:19px}
+.mk-step h4{font-size:23px;line-height:1.15;color:var(--k);margin:2px 0 0}.mk-step p{margin:0;font-size:15.5px;line-height:1.55}
+.mk-check{padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--k) 10%,transparent);font-size:14.5px!important}.mk-check b{color:var(--k);text-transform:uppercase;font-size:12px;letter-spacing:.08em;display:block}
+.mk-why{--k:var(--lime);background:var(--night);border-color:transparent}.mk-why h4{color:var(--lime)}.mk-why p{color:#dbe6dc}.mk-why .mk-art{background:rgba(228,238,178,.08)}.mk-why .mk-num{color:var(--night)}
+/* the drawings */
+.mk-art .bench{fill:color-mix(in srgb,var(--k) 35%,transparent)}
+.mk-art .mat{fill:var(--card);stroke:var(--k);stroke-width:3}.mk-art .mat.alt{fill:color-mix(in srgb,var(--k) 28%,var(--card))}
+.mk-art .tool{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.mk-art .tool.fill{fill:var(--ink)}
+.mk-art .dash{stroke:var(--k);stroke-width:2.5;stroke-dasharray:5 5;fill:none}.mk-art .tick{stroke:var(--k);stroke-width:2.5}
+.mk-art .draw,.mk-art .bead,.mk-art .stroke{fill:none;stroke:var(--k);stroke-width:5;stroke-linecap:round;stroke-dasharray:200;stroke-dashoffset:200}
+.mk-art .bead{stroke:#e0703a}.mk-art .stroke{stroke-width:14;opacity:.8}
+.mk-art .hole{fill:var(--ink)}.mk-art .chip{fill:var(--k)}.mk-art .cross{stroke:#fff;stroke-width:3;stroke-linecap:round;fill:none}
+.mk-art .spark{fill:var(--gold)}.mk-art .water,.mk-art .drop{fill:#6fa8dc}.mk-art .needle{stroke:#c8643a;stroke-width:5;stroke-linecap:round}.mk-art .ok{fill:var(--fern)}.mk-art .bulb{fill:var(--lime)}
+.mk-why .mk-art .tool{stroke:#eef3e2}
+.mk-art [class*="a-"]{transform-box:fill-box;transform-origin:center;animation-duration:2.4s;animation-iteration-count:infinite;animation-timing-function:ease-in-out;animation-play-state:paused}
+.mk-step.on .mk-art [class*="a-"]{animation-play-state:running}
+.a-down{animation-name:mkDown}@keyframes mkDown{0%,10%{transform:translateY(0)}70%,100%{transform:translateY(52px)}}
+.a-split{animation-name:mkSplit}@keyframes mkSplit{0%,65%{transform:none}80%,100%{transform:translate(8px,2px) rotate(3deg)}}
+.a-drill{animation-name:mkDrill}@keyframes mkDrill{0%,15%{transform:translateY(0)}60%,80%{transform:translateY(16px)}100%{transform:translateY(0)}}
+.a-spin{animation-name:mkWob;animation-duration:.18s!important;animation-timing-function:linear!important}@keyframes mkWob{50%{transform:scaleX(.5)}}
+.a-pop{animation-name:mkPop}@keyframes mkPop{0%,55%{transform:scale(0)}70%,100%{transform:scale(1)}}.a-pop.late{animation-name:mkPopL}@keyframes mkPopL{0%,60%{transform:scale(0)}75%{transform:scale(1.2)}85%,100%{transform:scale(1)}}
+.a-chip{animation-name:mkChip}@keyframes mkChip{0%,40%{opacity:0;transform:none}55%{opacity:1}90%,100%{opacity:0;transform:translate(-22px,-18px)}}.a-chip.d2{animation-name:mkChip2}@keyframes mkChip2{0%,45%{opacity:0;transform:none}60%{opacity:1}95%,100%{opacity:0;transform:translate(22px,-18px)}}
+.a-draw{animation-name:mkDraw}@keyframes mkDraw{0%,10%{stroke-dashoffset:200}75%,100%{stroke-dashoffset:0}}
+.a-slide{animation-name:mkSlide}@keyframes mkSlide{0%,10%{transform:translateX(0)}75%,100%{transform:translateX(112px)}}
+.a-in{animation-name:mkIn}@keyframes mkIn{0%,10%{transform:translateX(28px)}50%,100%{transform:none}}
+.a-screw{animation-name:mkScrew}@keyframes mkScrew{0%,45%{opacity:0;transform:translateY(-14px) rotate(0)}60%{opacity:1}100%{opacity:1;transform:translateY(14px) rotate(360deg)}}
+.a-press{animation-name:mkPress}@keyframes mkPress{0%,70%{transform:translateY(-8px)}85%,100%{transform:translateY(3px)}}
+.a-spark{animation-name:mkSpark}@keyframes mkSpark{0%,60%{transform:scale(0) rotate(0)}80%{transform:scale(1.3) rotate(40deg)}100%{transform:scale(0) rotate(80deg)}}
+.a-fold{transform-origin:left center!important;animation-name:mkFold}@keyframes mkFold{0%,15%{transform:rotate(0)}70%,100%{transform:rotate(-62deg)}}
+.a-fill{transform-origin:bottom!important;animation-name:mkFill}@keyframes mkFill{0%,15%{transform:scaleY(.08)}85%,100%{transform:scaleY(1)}}
+.a-tip{animation-name:mkTip}@keyframes mkTip{0%,100%{transform:rotate(0)}30%,80%{transform:rotate(18deg)}}
+.a-drop{animation-name:mkDropl;animation-duration:.9s!important;animation-timing-function:ease-in!important}@keyframes mkDropl{0%{transform:translateY(0);opacity:1}100%{transform:translateY(34px);opacity:0}}.a-drop.d2{animation-delay:.45s}
+.a-rub{animation-name:mkRub;animation-duration:.9s!important}@keyframes mkRub{0%,100%{transform:translateX(-30px)}50%{transform:translateX(30px)}}
+.a-needle{transform-origin:bottom!important;animation-name:mkNeedle}@keyframes mkNeedle{0%{transform:rotate(-70deg)}40%{transform:rotate(50deg)}55%{transform:rotate(25deg)}70%,100%{transform:rotate(38deg)}}
+.a-drop:is(g){animation-name:mkFall;animation-duration:2.4s!important;animation-timing-function:cubic-bezier(.5,0,.6,1.4)!important}@keyframes mkFall{0%,10%{transform:translateY(-34px);opacity:0}25%{opacity:1}55%,100%{transform:none;opacity:1}}
+.a-glow{animation-name:mkGlow}@keyframes mkGlow{0%,100%{opacity:.45}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.mk-art [class*="a-"]{animation:none!important;stroke-dashoffset:0}.mk-step{transition:none}}
+@media(max-width:600px){.navmode{font-size:11px;letter-spacing:.08em;padding:4px 8px;margin-left:6px;flex:none}}
 </style>
 <link rel="stylesheet" href="eng.css">
 </head>

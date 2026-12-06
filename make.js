@@ -25,7 +25,29 @@ const LIB=[
   safety:['Never join the two battery ends with foil alone: it gets hot.','Keep coin cells away from small children.'],science:'Current only flows round a complete loop. An LED is a diode, so it conducts in one direction only: 3 V is enough to light it without a resistor for a coin cell.'}
 ];
 
-const view=$('#v-make'),out=$('#mkOut');
+/* numbers with units stand out so a builder can find them at a glance */
+const hi=x=>esc(x).replace(/(\d[\d.,]*(?:\s?(?:to|×|x|-)\s?\d[\d.,]*)?\s?(?:%|°C|°|mm|cm|km|kg|mL|ml|minutes?|mins?|hours?|seconds?|turns?|V|A|W|L|g|m|s)(?![A-Za-z]))/g,'<mark>$1</mark>');
+const KINDS=['cut','drill','measure','join','glue','wire','fold','pour','sand','paint','test','assemble'];
+const KRE=[['test',/\btest|check|try|balance|calibrat|measure the result/i],['drill',/drill|pierce|punch|hole/i],['cut',/\bcut|saw|trim|slice|scissor/i],['measure',/measure|mark|draw|rule|trace|find the/i],['glue',/glue|tape|seal|stick|gasket|wrap/i],['wire',/wire|solder|connect|circuit|battery|led|switch|plug/i],['fold',/fold|bend|crease|roll/i],['pour',/pour|fill|water|soak|wash|rinse|drain|mix/i],['sand',/sand|smooth|file|polish/i],['paint',/paint|decorat|colour|color|label/i],['join',/screw|bolt|attach|fix|fit|mount|fasten|push|hook|thread|insert|add/i]];
+const kindOf=t=>(KRE.find(([,re])=>re.test(t))||['assemble'])[0];
+/* one small looping animation per kind of action: what your hands do in that step */
+const svg=x=>`<svg viewBox="0 0 200 120" aria-hidden="true"><rect class="bench" x="16" y="100" width="168" height="5" rx="2.5"/>${x}</svg>`;
+const ART={
+ cut:svg('<rect class="mat" x="40" y="60" width="58" height="40" rx="3"/><rect class="mat a-split" x="102" y="60" width="58" height="40" rx="3"/><path class="dash" d="M100 56v48"/><g class="a-down"><path class="tool" d="M100 44l-9-22M100 44l9-22"/><circle class="tool" cx="89" cy="16" r="6"/><circle class="tool" cx="111" cy="16" r="6"/></g>'),
+ drill:svg('<rect class="mat" x="50" y="66" width="100" height="34" rx="4"/><circle class="hole a-pop" cx="100" cy="68" r="6"/><g class="a-drill"><rect class="tool fill" x="84" y="6" width="32" height="26" rx="6"/><path class="tool a-spin" d="M100 32v30M94 40l12 6M94 50l12 6"/></g><circle class="chip a-chip" cx="88" cy="62" r="2.5"/><circle class="chip a-chip d2" cx="112" cy="62" r="2.5"/>'),
+ measure:svg('<rect class="mat" x="26" y="72" width="148" height="20" rx="3"/><path class="tick" d="M40 72v8M60 72v12M80 72v8M100 72v12M120 72v8M140 72v12M160 72v8"/><path class="draw a-draw" d="M40 54h120"/><g class="a-slide"><path class="tool fill" d="M40 54l8-22h8l-8 22z"/></g>'),
+ join:svg('<rect class="mat" x="34" y="58" width="62" height="42" rx="4"/><g class="a-in"><rect class="mat alt" x="100" y="58" width="62" height="42" rx="4"/></g><g class="a-screw"><circle class="tool fill" cx="98" cy="40" r="9"/><path class="cross" d="M93 40h10M98 35v10"/></g>'),
+ glue:svg('<rect class="mat" x="34" y="72" width="132" height="28" rx="4"/><rect class="mat alt a-press" x="44" y="48" width="112" height="18" rx="4"/><path class="bead a-draw" d="M44 70h112"/><g class="a-slide"><path class="tool fill" d="M40 66l6-26h10l-4 26z"/></g>'),
+ wire:svg('<circle class="tool fill" cx="46" cy="74" r="10"/><circle class="tool fill" cx="154" cy="74" r="10"/><path class="bead a-draw" d="M46 74C70 20 130 20 154 74"/><path class="spark a-spark" d="M154 48l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/>'),
+ fold:svg('<rect class="mat" x="36" y="88" width="76" height="10" rx="3"/><g class="a-fold"><rect class="mat alt" x="112" y="88" width="62" height="10" rx="3"/></g><path class="dash" d="M112 80v24"/>'),
+ pour:svg('<path class="tool" d="M62 52v44a6 6 0 0 0 6 6h64a6 6 0 0 0 6-6V52"/><rect class="water a-fill" x="66" y="60" width="68" height="38" rx="3"/><path class="tool fill a-tip" d="M84 8h30l-6 24H90z"/><circle class="drop a-drop" cx="100" cy="36" r="4"/><circle class="drop a-drop d2" cx="100" cy="36" r="4"/>'),
+ sand:svg('<rect class="mat" x="30" y="80" width="140" height="20" rx="4"/><g class="a-rub"><rect class="tool fill" x="70" y="58" width="48" height="20" rx="5"/></g><circle class="chip a-chip" cx="80" cy="78" r="2.5"/><circle class="chip a-chip d2" cx="120" cy="78" r="2.5"/>'),
+ paint:svg('<rect class="mat" x="30" y="66" width="140" height="34" rx="4"/><path class="stroke a-draw" d="M42 82h116"/><g class="a-slide"><rect class="tool fill" x="34" y="62" width="14" height="24" rx="3"/><path class="tool" d="M41 62V40"/></g>'),
+ test:svg('<path class="tool" d="M46 92a54 54 0 0 1 108 0"/><path class="needle a-needle" d="M100 92V48"/><circle class="tool fill" cx="100" cy="92" r="6"/><g class="a-pop late"><circle class="ok" cx="160" cy="30" r="14"/><path class="cross" d="M153 30l5 5 9-10"/></g>'),
+ assemble:svg('<rect class="mat" x="40" y="78" width="120" height="22" rx="4"/><g class="a-drop"><rect class="mat alt" x="70" y="48" width="60" height="28" rx="4"/></g><path class="spark a-spark" d="M150 44l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>'),
+ idea:svg('<path class="bulb a-glow" d="M100 18a30 30 0 0 1 18 54v10H82V72a30 30 0 0 1 18-54z"/><path class="tool" d="M86 90h28M90 98h20"/><path class="spark a-spark" d="M150 30l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>')
+};
+const out=$('#mkOut');
 const show=m=>{mode=m;$('#mkPick').hidden=!!m;$('#mkPanel').hidden=!m;out.innerHTML='';photos=[];thumbs();if(!m)return;
   const M=MODES[m];$('#mkH').textContent=M.h;$('#mkP').textContent=M.p;$('#mkText').placeholder=M.ph;$('#mkText').value='';$('#mkGo').firstChild.textContent=M.go+' ';$('#mkText').focus()};
 $('#mkPick').onclick=e=>{const c=e.target.closest('[data-mk]');if(!c)return;if(c.dataset.mk==='inside'){location.hash='#reverse';return}show(c.dataset.mk)};
@@ -86,27 +108,42 @@ async function guide(name,have){
   let g,off=false;
   if(await U.ai.get()){put(`<div class="card pad mk-wait" role="status"><span class="think"><i></i><i></i><i></i></span> Writing how to make ${esc(name)}…</div>`);
     try{const r=await U.ai.json(`A high school or university student wants to make: "${name.slice(0,300)}".${have?` They have: "${have.slice(0,600)}". Use those where possible.`:''}
-Write a build guide for a home or school workshop version they can really make (a simplified working model if the real thing needs a factory). 5 to 9 steps. Each step: a short imperative title and 2 to 3 sentences saying exactly what to do, with real sizes and numbers, and how they know it worked.
+Write a build guide for a home or school workshop version they can really make (a simplified working model if the real thing needs a factory). 5 to 9 steps. Each step: "do" is a short imperative title (2 to 5 words); "how" is at most 2 short sentences (under 35 words) saying exactly what to do with real sizes and numbers; "check" is one short phrase for how they know it worked; "kind" is the main action.
 ${SAFE}
-Reply with only JSON: {"name":"","summary":"one sentence on what they end up with","difficulty":"Easy|Medium|Hard","time":"","materials":["item with size or quantity"],"tools":[""],"steps":[{"do":"","how":""}],"safety":[""],"science":"the physics or engineering that makes it work, 2 to 3 sentences"}`,{modelTier:'default'});
+Reply with only JSON: {"name":"","summary":"one sentence on what they end up with","difficulty":"Easy|Medium|Hard","time":"","materials":["item with size or quantity"],"tools":[""],"steps":[{"do":"","how":"","check":"","kind":"cut|drill|measure|join|glue|wire|fold|pour|sand|paint|test|assemble"}],"safety":[""],"science":"the physics or engineering that makes it work, 2 to 3 sentences"}`,{modelTier:'default'});
       if(r&&r.refused){put(`<div class="box warn"><p class="small">${esc(V.str(r.refused,300)||'Claude declined that request.')}</p></div>`);return}
       g={name:V.str(r.name,80)||name,summary:V.str(r.summary,240)||'',difficulty:V.pick(r.difficulty,['Easy','Medium','Hard'])||'Medium',time:V.str(r.time,30)||'',materials:V.arr(r.materials,20).map(x=>V.str(x,160)).filter(Boolean),tools:V.arr(r.tools,12).map(x=>V.str(x,120)).filter(Boolean),
-        steps:V.arr(r.steps,10).map(s=>s&&[V.str(s.do,90),V.str(s.how,520)||'']).filter(s=>s&&s[0]),safety:V.arr(r.safety,8).map(x=>V.str(x,240)).filter(Boolean),science:V.str(r.science,600)||'',ai:true};
+        steps:V.arr(r.steps,10).map(s=>s&&[V.str(s.do,90),V.str(s.how,520)||'',V.str(s.check,160)||'',V.pick(s.kind,KINDS)]).filter(s=>s&&s[0]),safety:V.arr(r.safety,8).map(x=>V.str(x,240)).filter(Boolean),science:V.str(r.science,600)||'',ai:true};
       if(g.steps.length<2)throw {code:'invalid_json'};
     }catch(e){put(`<div class="box warn"><p class="small">${esc(U.ai.why(e))}</p></div>`);return}
   }else{off=true;g=LIB.find(x=>x.name===name)||LIB.find(x=>x.kw.test(name))||LIB[0]}
-  put(`<article class="card pad stack mk-guide">
-   <div class="row" style="justify-content:space-between"><span class="row" style="gap:6px"><span class="tag">${esc(g.difficulty)}</span>${g.time?`<span class="note">${esc(g.time)}</span>`:''}</span>${g.ai?'<span class="tag aid">AI guide, unreviewed</span>':'<span class="tag rev">Written by the UNLOCK team</span>'}</div>
-   <h2>How to make: ${esc(g.name)}</h2>${g.summary?`<p>${esc(g.summary)}</p>`:''}
-   <div class="mk-lists"><div class="box"><h4>You need</h4><ul>${g.materials.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>${g.tools.length?`<div class="box"><h4>Tools</h4><ul>${g.tools.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}</div>
-   ${g.safety.length?`<div class="box warn"><h4>Safety first</h4><ul>${g.safety.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
-   <ol class="dsteps">${g.steps.map((s,i)=>`<li class="k${i%3}" style="--i:${i}"><span class="n">${i+1}</span><div><p class="do"><b class="act">${esc(s[0])}</b></p><p class="dd">${esc(s[1])}</p></div></li>`).join('')}</ol>
-   ${g.science?`<div class="box real"><h4>Why it works</h4><p class="small">${esc(g.science)}</p></div>`:''}
+  const n=g.steps.length;
+  put(`<article class="mk-guide">
+   <header class="mk-hero night"><div class="row" style="justify-content:space-between;gap:8px"><span class="mk-eyebrow">How to make</span>${g.ai?'<span class="tag aid">AI guide, unreviewed</span>':'<span class="tag rev">Written by the UNLOCK team</span>'}</div>
+    <h2>${esc(g.name)}</h2>${g.summary?`<p>${esc(g.summary)}</p>`:''}
+    <div class="mk-stats"><span><b>${esc(g.difficulty)}</b>level</span>${g.time?`<span><b>${esc(g.time)}</b>to build</span>`:''}<span><b>${n}</b>steps</span><span><b>${g.materials.length}</b>things needed</span></div></header>
+   ${g.safety.length?`<div class="mk-safe"><b>Safety first</b>${g.safety.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}
+   <section class="mk-need"><h3>Gather these <span class="note">tick them off as you find them</span></h3><div class="mk-items">${g.materials.map(x=>`<label class="mk-item"><input type="checkbox"><i></i><span>${hi(x)}</span></label>`).join('')}${g.tools.map(x=>`<label class="mk-item tool"><input type="checkbox"><i></i><span>${hi(x)}</span></label>`).join('')}</div></section>
+   <section><div class="mk-stephead"><h3>Build it, step by step</h3><div class="mk-nav"><button class="ib" data-mkgo="-1" aria-label="Previous step">←</button><span class="mk-count" id="mkCount">1 / ${n}</span><button class="ib" data-mkgo="1" aria-label="Next step">→</button></div></div>
+    <div class="mk-bar"><i id="mkBarI"></i></div>
+    <ol class="mk-steps" id="mkSteps" tabindex="0" aria-label="Build steps, scroll sideways">${g.steps.map((s,i)=>{const k=s[3]||kindOf(s[0]+' '+s[1]);return `<li class="mk-step k${i%4}${i?'':' on'}"><div class="mk-art">${ART[k]}<span class="mk-kind">${k}</span></div><span class="mk-num">${i+1}</span><h4>${esc(s[0])}</h4><p>${hi(s[1])}</p>${s[2]?`<p class="mk-check"><b>It worked if</b> ${hi(s[2])}</p>`:''}</li>`}).join('')}
+     ${g.science?`<li class="mk-step mk-why night"><div class="mk-art">${ART.idea}</div><span class="mk-num">★</span><h4>Why it works</h4><p>${hi(g.science)}</p></li>`:''}</ol></section>
    <div class="row"><button class="btn" data-inside="${esc(g.name)}">See how it fits together in 3D <span aria-hidden="true">→</span></button></div>
    ${g.ai?'<p class="note">Written by Claude for you. Check sizes and anything safety-related with a teacher or supervisor before you build.</p>':''}</article>`);
+  /* one step is "on" at a time: its card is lit and its animation plays. Arrows, a click on a card, or a swipe on a phone move it */
+  const strip=$('#mkSteps'),cards=[...strip.children];let cur=0;
+  const set=(j,scroll)=>{cur=Math.max(0,Math.min(cards.length-1,j));cards.forEach((e,i)=>e.classList.toggle('on',i===cur));
+    $('#mkCount').textContent=cur<n?`${cur+1} / ${n}`:'Why it works';$('#mkBarI').style.transform=`scaleX(${Math.min(1,(cur+1)/n)})`;
+    if(scroll)strip.scrollTo({left:cards[cur].offsetLeft-strip.offsetLeft-(strip.clientWidth-cards[cur].offsetWidth)/2,behavior:U.RM?'auto':'smooth'})};
+  strip.mkSet=d=>set(cur+d,true);
+  strip.addEventListener('click',e=>{const c=e.target.closest('.mk-step');if(c)set(cards.indexOf(c),true)});
+  strip.addEventListener('scroll',()=>{if(strip.clientWidth>=cards[0].offsetWidth*2)return;const mid=strip.scrollLeft+strip.clientWidth/2;let j=0;cards.forEach((e,i)=>{if(e.offsetLeft-strip.offsetLeft<=mid)j=i});if(j!==cur)set(j)},{passive:true});
+  strip.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();set(cur+(e.key==='ArrowRight'?1:-1),true)}});
+  set(0);
   if(off&&!$('.mk-off'))offlineNote(name&&g.name.toLowerCase()!==name.toLowerCase()?`A guide for "${name}" needs Claude.`:'')}
 
 out.addEventListener('click',e=>{
+  const st=e.target.closest('[data-mkgo]');if(st){$('#mkSteps').mkSet(+st.dataset.mkgo);return}
   const m=e.target.closest('[data-make]');if(m&&!busy){guide(m.dataset.make,m.dataset.have||null);return}
   const i=e.target.closest('[data-inside]');if(i){location.hash='#reverse';setTimeout(()=>{const n=$('#reName');if(n){n.value=i.dataset.inside;n.focus()}},300)}});
 $('#mkForm').onsubmit=e=>{e.preventDefault();go()};
