@@ -337,7 +337,7 @@ caption: Temperatures along the oil cooler in the worked example. In parallel fl
   <text x="200" y="124" fill="#f0a173" font-size="14" font-weight="600">Hot oil</text>
   <text x="200" y="262" fill="#e4eeb2" font-size="14" font-weight="600">Cooling water</text>
   <text x="560" y="118" fill="#f0a173" font-size="14" font-weight="600">Hot oil</text>
-  <text x="470" y="262" fill="#e4eeb2" font-size="14" font-weight="600">Cooling water</text>
+  <text x="470" y="282" fill="#e4eeb2" font-size="14" font-weight="600">Cooling water</text>
   <g stroke="#eef3e2" stroke-width="2" stroke-dasharray="4 5">
     <line x1="92" y1="92" x2="92" y2="254"/><line x1="310" y1="182" x2="310" y2="214"/>
     <line x1="432" y1="90" x2="432" y2="214"/><line x1="650" y1="182" x2="650" y2="254"/>
