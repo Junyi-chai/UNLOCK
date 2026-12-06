@@ -1,7 +1,7 @@
 /* Engineering: university-level learning paths for students who want to go beyond school.
    Routes: #eng (all courses), #eng/<course>, #eng/<course>/<lesson>. Lesson data is built from content/eng by
    tools/build-eng.js into eng/index.js (the list, loaded on first visit) and eng/<course>.js (loaded on demand).
-   A course opens when its Foundations prerequisites are done; a lesson opens when the lessons it builds on are done;
+   Every course and lesson is open. Each one recommends the lessons it builds on, and a short test lets a student show they already know one;
    a lesson is done when at least 70% of its marked questions are right. Progress stays on this device. */
 (function () {
   const { $, $$, esc, toast } = U;
@@ -37,8 +37,9 @@
   const titleOf = k => { const t = byKey(k); return t ? short(t.title) : k; };
   // a lesson that is still being written cannot be completed, so it never blocks anything
   const ready = k => { const t = byKey(k); return !!t && !t.planned; };
-  const courseMissing = c => S.demo ? [] : c.requires.filter(k => ready(k) && !done(k));
-  const missing = (c, t) => S.demo ? [] : [...new Set([...courseMissing(c), ...t.prereq])].filter(k => ready(k) && !done(k));
+  // everything is open; these are the lessons we recommend finishing first
+  const courseMissing = c => c.requires.filter(k => ready(k) && !done(k));
+  const missing = (c, t) => [...new Set([...courseMissing(c), ...t.prereq])].filter(k => ready(k) && !done(k));
   const courseDone = c => c.topics.filter(t => done(K(c.id, t.id))).length;
   const live = c => c.topics.filter(t => !t.planned);
   const mins = c => c.topics.reduce((a, t) => a + t.minutes, 0);
@@ -73,7 +74,7 @@
     return out.sort((a, b) => b.s - a.s).slice(0, n);
   }
   const resultRow = r => { const m = missing(r.c, r.t);
-    return `<a class="eres" href="#eng/${r.c.id}/${r.t.id}"><span class="eres-c">${esc(r.c.title)}</span><b>${esc(r.t.title)}</b><span class="eres-s">${esc(r.t.summary)}</span>${r.why ? `<span class="eres-w">${esc(r.why)}</span>` : ''}<span class="eres-st">${done(K(r.c.id, r.t.id)) ? ICON.tick + 'Done' : m.length ? ICON.lock + 'Opens after ' + plural(m.length, 'lesson') : 'Open'}</span></a>`; };
+    return `<a class="eres" href="#eng/${r.c.id}/${r.t.id}"><span class="eres-c">${esc(r.c.title)}</span><b>${esc(r.t.title)}</b><span class="eres-s">${esc(r.t.summary)}</span>${r.why ? `<span class="eres-w">${esc(r.why)}</span>` : ''}<span class="eres-st">${done(K(r.c.id, r.t.id)) ? ICON.tick + 'Done' : m.length ? 'Recommended first: ' + esc(titleOf(m[0])) + (m.length > 1 ? ` and ${m.length - 1} more` : '') : 'Ready for you'}</span></a>`; };
 
   /* ---------- pages ---------- */
   const root = () => $('#engRoot');
@@ -113,13 +114,13 @@
         ${last ? (() => { const [c] = last.split('/'), t = byKey(last); return `<a class="econt card" href="#eng/${last}"><span>Continue where you left off</span><b>${esc(C(c).title)}: ${esc(short(t.title))}</b>${ICON.arrow}</a>`; })() : ''}
         <div class="eschool card pad"><div><h2>School student?</h2><p>The <a href="#explore">middle school</a> and <a href="#uni">build anything</a> tracks are where you follow your own project, with a mentor beside you. Engineering is the extra mile: the full theory behind what you are building, at university level. When the mentor mentions a topic, it links straight to the lesson here.</p></div></div>
         ${found ? `<section class="efound">
-          <div class="esec-head"><h2>Start here: Foundations</h2><p>Every field below needs some of these. Complete a lesson by getting ${Math.round(PASS * 100)}% of its questions right, and the courses that need it open.</p></div>
+          <div class="esec-head"><h2>Start here: Foundations</h2><p>Every field below builds on some of these. We recommend starting here, but every course is open. Already know a topic? Take its short test from any course page.</p></div>
           <a class="ecard wide" href="#eng/foundations"><div class="ecover night">${coverOf(found)}</div>
             <div class="ebody"><h3>${esc(found.title)}</h3><p>${esc(found.tagline)}</p>
               <ol class="emini">${found.topics.map(t => `<li class="${done(K('foundations', t.id)) ? 'ok' : t.planned ? 'soon' : ''}">${done(K('foundations', t.id)) ? ICON.tick : ''}${esc(short(t.title))}</li>`).join('')}</ol>
               ${meter(found)}</div></a></section>` : ''}
         <section>
-          <div class="esec-head"><h2>Choose a field</h2><p>Each course has six long lessons that build on each other. Locked courses show what to finish first.</p></div>
+          <div class="esec-head"><h2>Choose a field</h2><p>Each course has six long lessons that build on each other. Every course is open; each one shows what we recommend you know first.</p></div>
           <div class="egrid">${fields.map(card).join('')}</div>
         </section>
         <section class="ehow">
@@ -127,24 +128,22 @@
           <ol class="ehow-list">
             <li><b>Read and work through</b><span>Each lesson has full notes, derivations, worked examples, real-life cases and a live lab.</span></li>
             <li><b>Prove it</b><span>Answer the questions at the end. Numbers are checked as you type them; ${Math.round(PASS * 100)}% right completes the lesson.</span></li>
-            <li><b>Unlock the next step</b><span>Lessons open when the ones they build on are done, so you never meet an idea you have not been taught.</span></li>
+            <li><b>Follow the recommendations</b><span>Each lesson says which ones it builds on. Do those first, or take a six-question test to show you already know them. Nothing is locked.</span></li>
           </ol>
-          <label class="edemo"><input type="checkbox" id="engDemo" ${S.demo ? 'checked' : ''}> Preview mode for teachers and judges: open every lesson without completing the ones before it</label>
         </section>
       </div></div>`;
     const q = $('#engQ'), res = $('#engRes');
     const run = () => { const v = q.value.trim(); if (!v) { res.innerHTML = ''; return; } const r = find(v);
       res.innerHTML = r.length ? r.map(resultRow).join('') : `<p class="eres-none">No lesson matches "${esc(v)}" yet. Try the name of the thing you are building, or a word like "lift", "torque", "battery" or "PID".</p>`; };
     q.addEventListener('input', run); $('#engSearch').addEventListener('submit', e => { e.preventDefault(); run(); const a = res.querySelector('a'); if (a) a.focus(); });
-    $('#engDemo').addEventListener('change', e => { S.demo = e.target.checked; save(); toast(S.demo ? 'Preview mode on: every lesson is open' : 'Preview mode off'); hub(el); });
     if (U.engPrefill) { q.value = U.engPrefill; U.engPrefill = null; run(); }
   }
   function meter(c) { const n = courseDone(c), w = live(c).length, p = Math.round(100 * n / c.topics.length);
     return `<div class="emeter" role="img" aria-label="${n} of ${c.topics.length} lessons done"><i style="width:${p}%"></i></div><span class="emeter-t">${n} of ${c.topics.length} lessons done · ${w < c.topics.length ? `${w} ready, ${c.topics.length - w} being written` : hours(mins(c))}</span>`; }
   function card(c) { const m = courseMissing(c);
-    return `<a class="ecard ${m.length ? 'locked' : ''}" href="#eng/${c.id}"><div class="ecover night">${coverOf(c)}${m.length ? `<span class="elock">${ICON.lock}</span>` : ''}</div>
+    return `<a class="ecard" href="#eng/${c.id}"><div class="ecover night">${coverOf(c)}</div>
       <div class="ebody"><h3>${esc(c.title)}</h3><p>${esc(c.tagline)}</p>
-      ${m.length ? `<p class="eneeds">Opens after Foundations: ${m.map(k => esc(titleOf(k))).join(', ')}</p>` : ''}
+      ${m.length ? `<p class="erec">Recommended first: ${m.map(k => esc(titleOf(k))).join(', ')}</p>` : ''}
       ${meter(c)}</div></a>`; }
 
   function course(el, c) {
@@ -154,8 +153,8 @@
       <nav class="ecrumbs" aria-label="Breadcrumb"><a href="#eng">Engineering</a><span>/</span><b>${esc(c.title)}</b></nav>
       <header class="ecourse">
         <div class="ecourse-txt"><h1>${esc(c.title)}</h1><p class="lead">${esc(c.tagline)}</p><div class="eintro">${c.intro}</div>
-          ${c.requires.length ? `<div class="ereq"><h2>Before you start</h2><ul>${c.requires.map(k => `<li class="${done(k) ? 'ok' : ready(k) ? '' : 'soon'}">${done(k) ? ICON.tick : ready(k) ? ICON.lock : ''}<a href="#eng/${k}">Foundations: ${esc(titleOf(k))}</a>${ready(k) ? '' : '<small>being written</small>'}</li>`).join('')}</ul>
-            ${m.length && !S.demo ? `<p class="note">This course opens when these are done. You can read each lesson's first look now.</p>` : ''}</div>` : ''}
+          ${c.requires.length ? `<div class="ereq"><h2>Recommended before you start</h2><ul>${c.requires.map(k => `<li class="${done(k) ? 'ok' : ready(k) ? '' : 'soon'}">${done(k) ? ICON.tick : ''}<a href="#eng/${k}">Foundations: ${esc(titleOf(k))}</a>${!ready(k) ? '<small>being written</small>' : done(k) ? '' : `<button class="etest-btn" type="button" data-test="${k}">Test out</button>`}</li>`).join('')}</ul>
+            ${m.length ? `<p class="note">The whole course is open now. These are the Foundations lessons it uses. If you already know one, take its short test to mark it done.</p>` : ''}</div>` : ''}
           ${meter(c)}
         </div>
         <div class="ecover night big">${coverOf(c)}</div>
@@ -164,14 +163,15 @@
       ${c.builds && c.builds.length ? `<section class="ebuilds"><h2>Things people build with this</h2><div class="chips">${c.builds.map(b => `<button class="chip" type="button" data-q="${esc(b)}">${esc(b)}</button>`).join('')}</div></section>` : ''}
     </div></div>`;
     el.querySelectorAll('.ebuilds .chip').forEach(b => b.addEventListener('click', () => { U.engPrefill = b.dataset.q; location.hash = '#eng'; }));
+    wireTests(el, () => course(el, c));
   }
-  function row(c, t, n) { const k = K(c.id, t.id), m = missing(c, t), st = done(k) ? 'ok' : m.length ? 'locked' : 'open';
+  function row(c, t, n) { const k = K(c.id, t.id), m = t.prereq.filter(x => ready(x) && !done(x)), st = done(k) ? 'ok' : m.length ? 'rec' : 'open'; // the course page already lists the Foundations it uses
     if (t.planned) return `<div class="erow soon"><b class="erow-n">${n}</b><div class="erow-b"><h3>${esc(t.title)}</h3><p>${esc(t.summary)}</p>${t.prereq.length ? `<span class="erow-m">Builds on ${t.prereq.map(x => esc(titleOf(x))).join(', ')}</span>` : ''}</div><span class="erow-st">Being written</span></div>`;
     return `<a class="erow ${st}" href="#eng/${k}"><b class="erow-n">${st === 'ok' ? ICON.tick : n}</b>
       <div class="erow-b"><h3>${esc(t.title)}</h3><p>${esc(t.summary)}</p><span class="erow-real">${esc(t.real)}</span>
       <span class="erow-m">${t.minutes} min · ${plural(t.counts.sections, 'section')} · ${plural(t.counts.examples, 'worked example')} · ${plural(t.counts.questions, 'question')}</span>
-      ${st === 'locked' ? `<span class="erow-need">${ICON.lock}Needs ${m.map(x => esc(titleOf(x))).join(', ')}</span>` : ''}</div>
-      <span class="erow-st">${st === 'ok' ? 'Done' : st === 'locked' ? 'Locked' : 'Open'}</span></a>`; }
+      ${st === 'rec' ? `<span class="erow-need">Recommended first: ${m.map(x => esc(titleOf(x))).join(', ')}</span>` : ''}</div>
+      <span class="erow-st">${st === 'ok' ? 'Done' : 'Open'}</span></a>`; }
 
   /* ---------- a lesson ---------- */
   let spy = null, readBar = null;
@@ -180,19 +180,19 @@
     el.innerHTML = '<div class="wrap eng-wait"><p>Opening the lesson…</p></div>';
     let D; try { D = (await getCourse(c.id))[t.id]; } catch (e) { el.innerHTML = `<div class="wrap eng-wait"><p>This lesson could not be loaded. <a href="#eng/${c.id}">Back to ${esc(c.title)}</a></p></div>`; return; }
     if (location.hash.slice(1) !== 'eng/' + k) return; // the student moved on while it loaded
-    if (!m.length) { S.last = k; save(); }
+    S.last = k; save();
     const qs = D.questions, marked = qs.filter(q => q.type !== 'open'), heads = D.sections.map(s => s.title);
     const toc = [...heads.map((h, i) => [`s${i + 1}`, h]), ['lab', 'Explore it'], ['formulas', 'Formulas to know'], ['watch', 'Watch out'], ['questions', `Check yourself (${qs.length})`], ['terms', 'Key terms']];
     el.innerHTML = `<div class="eng elesson-wrap"><div class="elesson">
       <aside class="elnav" aria-label="${esc(c.title)} lessons"><a class="elnav-c" href="#eng/${c.id}">${esc(c.title)}</a>
-        <ol>${c.topics.map((x, i) => { const kk = K(c.id, x.id), st = done(kk) ? 'ok' : missing(c, x).length ? 'locked' : ''; if (x.planned) return `<li><span class="soon" title="Being written"><i>${i + 1}</i>${esc(short(x.title))}</span></li>`; return `<li><a class="${x === t ? 'on' : ''} ${st}" href="#eng/${kk}"><i>${st === 'ok' ? ICON.tick : st === 'locked' ? ICON.lock : i + 1}</i>${esc(short(x.title))}</a></li>`; }).join('')}</ol>
+        <ol>${c.topics.map((x, i) => { const kk = K(c.id, x.id), st = done(kk) ? 'ok' : ''; if (x.planned) return `<li><span class="soon" title="Being written"><i>${i + 1}</i>${esc(short(x.title))}</span></li>`; return `<li><a class="${x === t ? 'on' : ''} ${st}" href="#eng/${kk}"><i>${st === 'ok' ? ICON.tick : i + 1}</i>${esc(short(x.title))}</a></li>`; }).join('')}</ol>
         <a class="elnav-all" href="#eng">All courses</a></aside>
       <article class="elmain">
         <nav class="ecrumbs" aria-label="Breadcrumb"><a href="#eng">Engineering</a><span>/</span><a href="#eng/${c.id}">${esc(c.title)}</a><span>/</span><b>Lesson ${idx + 1}</b></nav>
         <header class="elhead"><span class="tag">${esc(t.stage)}</span><h1>${esc(t.title)}</h1>
           <p class="elmeta">${t.minutes} min · ${plural(D.sections.length, 'section')} · ${plural(t.counts.examples, 'worked example')} · ${plural(qs.length, 'question')} · live lab</p></header>
         <div class="efirst"><h2>First look</h2>${D.first}<p class="efirst-real"><b>Real world:</b> ${esc(t.real)}</p></div>
-        ${m.length ? gate(c, t, m, heads) : `
+        ${m.length ? recBox([...m.filter(x => t.prereq.includes(x)), ...m.filter(x => !t.prereq.includes(x))], c) : ''}
         <div class="eprog card" id="elProg"></div>
         ${D.sections.map((s, i) => `<section class="elsec" id="s${i + 1}"><h2><i>${i + 1}</i>${esc(s.title)}</h2>${s.html}</section>`).join('')}
         <section class="elsec" id="lab"><h2>Explore it</h2><p class="note">Live on your device. Drag the sliders and watch the numbers and the graph change.</p><div id="elLab"></div></section>
@@ -202,14 +202,14 @@
           <p class="note">${qs.length} questions, easiest first. Multiple-choice answers lock when you pick one. Numbers are checked within a small tolerance, and you can type a calculation such as <code>0.5*1.2*7^2</code>. Get ${Math.ceil(PASS * marked.length)} of the ${marked.length} marked questions right to complete the lesson.</p>
           <ol class="eqs" id="elQs"></ol>
           <div class="ecomplete card" id="elDone"></div></section>
-        <section class="elsec" id="terms"><h2>Key terms</h2><dl class="eterms">${D.terms.map(x => `<div><dt>${esc(x.term)}</dt><dd>${x.def}</dd></div>`).join('')}</dl></section>`}
+        <section class="elsec" id="terms"><h2>Key terms</h2><dl class="eterms">${D.terms.map(x => `<div><dt>${esc(x.term)}</dt><dd>${x.def}</dd></div>`).join('')}</dl></section>
         <nav class="eprevnext">${prev ? `<a href="#eng/${K(c.id, prev.id)}"><span>Previous</span><b>${esc(short(prev.title))}</b></a>` : '<span></span>'}${next ? `<a class="nx" href="#eng/${K(c.id, next.id)}"><span>Next</span><b>${esc(short(next.title))}</b></a>` : `<a class="nx" href="#eng/${c.id}"><span>Back to</span><b>${esc(c.title)}</b></a>`}</nav>
       </article>
-      ${m.length ? '' : `<aside class="eltoc" aria-label="In this lesson"><b>In this lesson</b><ol>${toc.map(([id, h]) => `<li><button type="button" data-go="${id}">${esc(h)}</button></li>`).join('')}</ol>
+      ${`<aside class="eltoc" aria-label="In this lesson"><b>In this lesson</b><ol>${toc.map(([id, h]) => `<li><button type="button" data-go="${id}">${esc(h)}</button></li>`).join('')}</ol>
         <button class="btn small ghost" type="button" data-go="questions">Jump to the questions</button></aside>`}
     </div></div>`;
     typeset(el);
-    if (m.length) return;
+    wireTests(el, () => lesson(el, c, t));
     el.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => { const s = document.getElementById(b.dataset.go); if (s) s.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }); }));
     $('#elLab').appendChild(makeLab(D.lab));
     drawQuestions(k, qs, marked);
@@ -221,11 +221,51 @@
     if (!readBar) { readBar = document.createElement('i'); readBar.className = 'eread'; document.body.appendChild(readBar);
       addEventListener('scroll', () => { const a = document.querySelector('.elmain'); if (!a || document.body.dataset.view !== 'eng') { readBar.style.transform = 'scaleX(0)'; return; } const r = a.getBoundingClientRect(); readBar.style.transform = `scaleX(${Math.min(1, Math.max(0, (innerHeight * 0.4 - r.top) / r.height)).toFixed(4)})`; }, { passive: true }); }
   }
-  function gate(c, t, m, heads) {
-    return `<div class="egate card pad"><span class="elock">${ICON.lock}</span><div><h2>This lesson opens after ${plural(m.length, 'lesson')}</h2>
-      <p>It builds on ideas taught in: ${needList(m)}. Complete those (${Math.round(PASS * 100)}% of their questions right) and it opens.</p>
-      <h3>What it covers</h3><ol class="egate-list">${heads.map(h => `<li>${esc(h)}</li>`).join('')}</ol>
-      <a class="btn" href="#eng/${m[0]}">Go to ${esc(titleOf(m[0]))}</a></div></div>`;
+  // what we recommend knowing first, with a way to show you already do
+  function recBox(m, c) {
+    return `<div class="erecbox"><div><b>Recommended first</b><p>This lesson builds on ${needList(m)}. You can read it now. If you already know ${m.length > 1 ? 'those topics' : 'that topic'}, take a short test to mark ${m.length > 1 ? 'them' : 'it'} done.</p></div>
+      <div class="erecbox-b">${m.slice(0, 3).map(k => `<button class="etest-btn" type="button" data-test="${k}">Test out of ${esc(titleOf(k))}</button>`).join('')}${m.length > 3 ? `<a class="elink" href="#eng/${c.id}">The other ${m.length - 3} on the course page</a>` : ''}</div></div>`;
+  }
+  function wireTests(scope, after) { scope.querySelectorAll('[data-test]').forEach(b => b.addEventListener('click', () => testOut(b.dataset.test, after))); }
+
+  /* ---------- test out: show you already know a lesson ---------- */
+  const TEST_N = 6, TEST_PASS = 5;
+  async function testOut(k, after) {
+    const [cid, tid] = k.split('/'), t = byKey(k); if (!t) return;
+    let D; try { D = (await getCourse(cid))[tid]; } catch (e) { toast('The test could not be loaded. Check your connection and try again.'); return; }
+    // spread the picks across the lesson so the test covers it from start to finish, easiest to hardest
+    const pool = D.questions.filter(q => q.type !== 'open'), pick = [];
+    for (let i = 0; i < Math.min(TEST_N, pool.length); i++) pick.push(pool[Math.floor((i + 0.5) * pool.length / Math.min(TEST_N, pool.length))]);
+    const need = Math.min(TEST_PASS, pick.length), ans = {};
+    const wrap = document.createElement('div'); wrap.className = 'etest-wrap';
+    wrap.innerHTML = `<div class="etest" role="dialog" aria-modal="true" aria-labelledby="etestH">
+      <header><div><span class="tag">Test out</span><h2 id="etestH">${esc(t.title)}</h2><p>${pick.length} questions from across the lesson. Get ${need} right and it counts as done, so the lessons that build on it stop recommending it. Each question has one try.</p></div>
+        <button class="etest-x" type="button" aria-label="Close the test">×</button></header>
+      <ol class="eqs">${pick.map((q, i) => `<li class="eqi" data-i="${i}" data-n="${q.n}"><div class="eq-top"><b>${i + 1}</b><span>${q.type === 'mcq' ? 'Multiple choice' : 'Calculate'}</span><em class="eq-res"></em></div><div class="eq-text">${q.text}</div>
+        ${q.type === 'mcq' ? `<div class="eopts">${q.opts.map((o, j) => `<button type="button" class="eopt" data-j="${j}"><i>${'ABCD'[j]}</i><span>${o.t}</span></button>`).join('')}</div>`
+          : `<form class="enum"><input type="text" inputmode="decimal" autocomplete="off" placeholder="Your answer" aria-label="Your answer to question ${i + 1}">${q.unit ? `<span class="eunit">${esc(q.unit)}</span>` : ''}<button class="btn small" type="submit">Submit</button><p class="enum-fb" aria-live="polite"></p></form>`}
+        <div class="ewhy" hidden><b>Solution</b>${q.why}</div></li>`).join('')}</ol>
+      <footer class="etest-foot" aria-live="polite"></footer></div>`;
+    document.body.appendChild(wrap); typeset(wrap);
+    const close = () => { wrap.remove(); removeEventListener('keydown', onKey); }, onKey = e => { if (e.key === 'Escape') close(); };
+    addEventListener('keydown', onKey); wrap.querySelector('.etest-x').onclick = close; wrap.addEventListener('click', e => { if (e.target === wrap) close(); });
+    const foot = wrap.querySelector('.etest-foot');
+    const mark = (i, ok) => { ans[i] = ok; const li = wrap.querySelector(`[data-i="${i}"]`); li.classList.add(ok ? 'right' : 'wrong'); li.querySelector('.eq-res').textContent = ok ? 'Right' : 'Not right'; li.querySelector('.ewhy').hidden = false; paint(); };
+    const paint = () => { const n = Object.keys(ans).length, right = Object.values(ans).filter(Boolean).length;
+      if (n < pick.length) { foot.innerHTML = `<span>${n} of ${pick.length} answered · ${right} right</span>`; return; }
+      if (right >= need) { S.done[k] = S.done[k] || Date.now(); S.tested = S.tested || {}; S.tested[k] = true; save();
+        foot.innerHTML = `<div><b>Passed: ${right} of ${pick.length}</b><p>${esc(short(t.title))} now counts as done.</p></div><button class="btn" type="button" data-close>Carry on</button>`; }
+      else foot.innerHTML = `<div><b>${right} of ${pick.length} right</b><p>You needed ${need}. Working through the lesson is the quickest way to fill the gaps.</p></div><a class="btn ghost" href="#eng/${k}" data-close>Go to the lesson</a><button class="elink" type="button" data-close>Close</button>`;
+      foot.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => { close(); if (after && b.tagName === 'BUTTON') after(); })); };
+    pick.forEach((q, i) => { const li = wrap.querySelector(`[data-i="${i}"]`);
+      if (q.type === 'mcq') li.querySelectorAll('.eopt').forEach(b => b.addEventListener('click', () => { if (i in ans) return; const j = +b.dataset.j;
+        li.querySelectorAll('.eopt').forEach((x, jj) => { x.disabled = true; x.classList.toggle('ok', q.opts[jj].ok); x.classList.toggle('picked', jj === j); }); mark(i, !!q.opts[j].ok); }));
+      else { const f = li.querySelector('form'), inp = f.querySelector('input'), fb = f.querySelector('.enum-fb');
+        f.addEventListener('submit', e => { e.preventDefault(); if (i in ans) return; const raw = inp.value.trim().replace(/,/g, '').replace(/×/g, '*').replace(/−/g, '-'); if (!raw) return;
+          let v; try { v = EngExpr.value(raw.replace(/\s*[a-zA-Z/%²³°Ωμ]+\s*$/, '') || raw, {}); } catch (x) { fb.textContent = 'Type a number, or a calculation using + - * / ^ and brackets.'; return; }
+          const ok = Math.abs(v - q.ans) <= q.tol * 1.0001; inp.disabled = true; f.querySelector('button').disabled = true;
+          fb.textContent = ok ? `Right: ${fmt(v)}${q.unit ? ' ' + q.unit : ''}.` : `Not right. The answer is ${fmt(q.ans)}${q.unit ? ' ' + q.unit : ''}.`; mark(i, ok); }); } });
+    paint(); const first = wrap.querySelector('.eopt, input'); if (first) first.focus();
   }
 
   /* ---------- questions ---------- */
@@ -250,10 +290,10 @@
       const pb = prog && prog.querySelector('[data-go2]'); if (pb) pb.onclick = () => document.getElementById('questions').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' });
       const box = $('#elDone');
       box.innerHTML = isDone ? `<div><b>Lesson complete</b><p>${unlockedBy(k)}</p></div><button class="elink" type="button" data-reset>Reset my answers</button>`
-        : right >= need ? `<div><b>You have passed: ${right} of ${marked.length} right</b><p>Complete the lesson to open the lessons that build on it.</p></div><button class="btn" type="button" data-complete>Complete lesson</button>`
+        : right >= need ? `<div><b>You have passed: ${right} of ${marked.length} right</b><p>Complete the lesson to record it. The lessons that build on it will stop recommending it.</p></div><button class="btn" type="button" data-complete>Complete lesson</button>`
           : `<div><b>${right} of ${need} right answers needed</b><p>Keep going. Every multiple-choice and calculation question counts.</p></div><button class="elink" type="button" data-reset>Reset my answers</button>`;
       const cb = box.querySelector('[data-complete]'); if (cb) cb.onclick = () => { const before = openKeys(); S.done[k] = Date.now(); save(); const now = openKeys().filter(x => !before.includes(x));
-        toast(now.length ? `Unlocked: ${titleOf(now[0])}${now.length > 1 ? ` and ${now.length - 1} more` : ''}` : 'Lesson complete'); paint(); refreshNav(); };
+        toast(now.length ? `Ready for you now: ${titleOf(now[0])}${now.length > 1 ? ` and ${now.length - 1} more` : ''}` : 'Lesson complete'); paint(); refreshNav(); };
       const rb = box.querySelector('[data-reset]'); if (rb) rb.onclick = () => { if (!confirm('Clear your answers to this lesson\'s questions?' + (isDone ? ' It stays complete.' : ''))) return; S.q[k] = {}; save(); drawQuestions(k, qs, marked); };
     };
     list.querySelectorAll('.eqi').forEach(li => { const q = qs.find(x => x.n === +li.dataset.n);
@@ -272,7 +312,7 @@
   }
   const openKeys = () => IDX.disciplines.flatMap(c => c.topics.filter(t => !t.planned && !missing(c, t).length).map(t => K(c.id, t.id)));
   function unlockedBy(k) { const opened = []; IDX.disciplines.forEach(c => c.topics.forEach(t => { if (!t.planned && (t.prereq.includes(k) || c.requires.includes(k)) && !missing(c, t).length && !done(K(c.id, t.id))) opened.push(K(c.id, t.id)); }));
-    return opened.length ? `Now open: ${opened.slice(0, 4).map(x => `<a href="#eng/${x}">${esc(byKey(x).title.split(':')[0])}</a> (${esc(C(x.split('/')[0]).title)})`).join(', ')}${opened.length > 4 ? ` and ${opened.length - 4} more` : ''}.` : 'Well done. Your progress is saved on this device.'; }
+    return opened.length ? `Ready for you now: ${opened.slice(0, 4).map(x => `<a href="#eng/${x}">${esc(byKey(x).title.split(':')[0])}</a> (${esc(C(x.split('/')[0]).title)})`).join(', ')}${opened.length > 4 ? ` and ${opened.length - 4} more` : ''}.` : 'Well done. Your progress is saved on this device.'; }
   function refreshNav() { const a = $('.elnav'); if (!a) return; const sub = location.hash.slice(5).split('/'), c = C(sub[0]); if (!c) return;
     a.querySelectorAll('li').forEach((li, i) => { const x = li.querySelector('a'), t = c.topics[i]; if (!x || !t) return; const kk = K(c.id, t.id); if (done(kk)) { x.classList.add('ok'); x.classList.remove('locked'); x.querySelector('i').innerHTML = ICON.tick; } }); }
 
@@ -325,7 +365,7 @@
   }
 
   /* ---------- links from the build mentor and the roadmap ---------- */
-  const sugBox = (rs, intro) => `<span class="who">${intro}</span>${rs.map(r => `<a href="#eng/${r.c.id}/${r.t.id}"><b>${esc(short(r.t.title))}</b><span>${esc(r.c.title)}${missing(r.c, r.t).length ? ' · locked until you finish its prerequisites' : ''}</span></a>`).join('')}`;
+  const sugBox = (rs, intro) => `<span class="who">${intro}</span>${rs.map(r => `<a href="#eng/${r.c.id}/${r.t.id}"><b>${esc(short(r.t.title))}</b><span>${esc(r.c.title)}${missing(r.c, r.t).length ? ' · recommended first: ' + esc(titleOf(missing(r.c, r.t)[0])) : ''}</span></a>`).join('')}`;
   // after the mentor answers, add the lessons that teach the theory behind the question
   U.engSuggest = async (q, chat, ctx) => {
     try { IDX = IDX || await getIndex(); } catch (e) { return; }

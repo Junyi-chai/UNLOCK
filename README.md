@@ -11,7 +11,7 @@ This is a working prototype: a static website with no server code. The only buil
 | Home | `#home` | Opening film, introduction, demo videos, the Discover → Learn → Experiment → Apply → Create → Reflect journey |
 | Middle school track | `#explore`, `#goal`, `#path`, `#learn`, `#build`, `#challenge` | Guided projects with a learning path, mentor and challenges |
 | University track | `#uni`, `#uni-build` | "Build anything": type a goal, get a step-by-step roadmap with topics, parts and build steps |
-| Engineering | `#eng`, `#eng/<course>`, `#eng/<course>/<lesson>` | Optional university-level courses for students who want to go beyond their project: Foundations plus nine fields (mechanical, electrical, aerospace, civil, robotics, computer, materials, energy, biomedical). Long lessons with worked examples, real-world cases, diagrams, a live lab and marked questions. Courses and lessons open when their prerequisites are done; the build mentor and roadmap link to the matching lesson |
+| Engineering | `#eng`, `#eng/<course>`, `#eng/<course>/<lesson>` | Optional university-level courses for students who want to go beyond their project: Foundations plus nine fields (mechanical, electrical, aerospace, civil, robotics, computer, materials, energy, biomedical). Long lessons with worked examples, real-world cases, diagrams, a live lab and marked questions. Every course is open; each lesson recommends what to do first, with a short test to show you already know it. The build mentor and roadmap link to the matching lesson |
 | Simulations | `#sims` | Six physics simulations using predict → change → observe → explain → new problem |
 | Reverse Engineering Studio | `#reverse` | Upload a photo; Claude identifies the object and its parts, and the page builds a 3D model with assembly and disassembly animation, materials, tools and step-by-step instructions |
 | Sign in and intro | `#join` | Onboarding wizard and a profile stored on this device |
@@ -38,7 +38,7 @@ node tools/build-eng.js
 
 The build checks every lesson (formulas, diagrams, labs, question answers, links and prerequisites) and writes `eng/index.js` plus one `eng/<course>.js` per course. Check one file or folder without writing anything with `node tools/build-eng.js --check content/eng/mechanical`. Syllabus lessons that are not written yet appear as "being written" and never block a student. To ship a snapshot while lessons are still in progress, `ENG_SKIP_BAD=1 node tools/build-eng.js` leaves out any lesson that does not pass its checks.
 
-Progress is stored on the device. A lesson is complete when 70% of its marked questions are right. The "Preview mode for teachers and judges" switch on the Engineering page opens every lesson.
+Every course and lesson is open to everyone. Each one shows the lessons we recommend doing first, and a student who already knows one can take a six-question test (five right to pass) to mark it done. Progress is stored on the device. A lesson is complete when 70% of its marked questions are right.
 
 ## Live AI versus the offline engine
 

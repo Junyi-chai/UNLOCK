@@ -321,3 +321,20 @@
 .ecover-list li{counter-increment:cl;display:flex;gap:12px;align-items:baseline;color:#c6d6cb;font-size:14px;line-height:1.3}
 .ecover-list li::before{content:counter(cl);font-family:var(--display);color:var(--lime);font-size:15px;min-width:16px}
 .ecover.big .ecover-list li{font-size:16px}
+
+/* recommendations and test-out (everything is open) */
+.erec{font-size:13.5px;color:var(--muted);margin:6px 0 0}
+.erow.rec .erow-st{background:var(--lime);color:var(--night)}
+.erow-need{color:var(--muted)!important}
+.ereq li .etest-btn{margin-left:8px}
+.etest-btn{font:inherit;font-size:12.5px;font-weight:600;padding:3px 10px;border-radius:999px;border:1px solid var(--fern);background:transparent;color:var(--fern);cursor:pointer}
+.etest-btn:hover{background:var(--fern);color:#fff}
+.erecbox{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin:18px 0 0;padding:16px 18px;border-radius:16px;border:1px solid var(--line);background:var(--card2)}
+.erecbox b{font-size:15px}.erecbox p{margin:4px 0 0;font-size:15px!important;max-width:60ch}.erecbox-b{display:flex;flex-wrap:wrap;gap:8px}
+.etest-wrap{position:fixed;inset:0;z-index:200;background:rgba(18,41,31,.55);display:grid;place-items:start center;overflow:auto;padding:clamp(12px,4vh,48px) 12px}
+.etest{width:min(760px,100%);background:var(--bg,#f3f7ef);border-radius:22px;padding:clamp(18px,3vw,30px);box-shadow:0 30px 60px -30px rgba(18,41,31,.6)}
+.etest header{display:flex;gap:16px;align-items:flex-start;justify-content:space-between}
+.etest h2{margin:8px 0 4px;font-size:clamp(22px,3vw,28px)}.etest header p{margin:0;color:var(--muted);font-size:15px}
+.etest-x{font-size:26px;line-height:1;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;flex:none}
+.etest-foot{position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-top:14px;padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.etest-foot p{margin:2px 0 0;font-size:14px;color:var(--muted)}
