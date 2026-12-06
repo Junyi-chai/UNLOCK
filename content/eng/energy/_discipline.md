@@ -5,7 +5,7 @@ order: 8
 requires: foundations/units, foundations/derivatives, foundations/integrals, foundations/energy, foundations/circuits
 builds: solar panel, wind turbine, battery pack, off-grid cabin, solar charger, heat pump, home battery, water wheel, micro hydro, solar car, power bank, greenhouse, solar oven, insulated house, ev charger, weather station, tiny house, camper van
 ---
-Energy and environmental engineers work out where energy comes from, where it goes and what it costs the planet. They size solar arrays and wind farms, design the storage that keeps supply and demand in step, cut the heat a building loses, and count the carbon in a product from mine to scrapyard. The Dinorwig pumped-storage station in Wales, an offshore turbine with blades about as long as a football pitch, and a heat pump warming an insulated house all come from this field. This course takes you from an energy ledger to a system you can size, cost and defend.
+Energy and environmental engineers work out where energy comes from, where it goes and what it costs the planet. They size solar arrays and wind farms, design the storage that keeps supply and demand in step, cut building heat loss, and count the carbon in a product from mine to scrapyard. The Dinorwig pumped-storage station in Wales, an offshore turbine with blades about as long as a football pitch, and a heat pump warming an insulated house all come from this field. This course takes you from an energy ledger to a system you can size, cost and defend.
 
 ```cover
 <svg viewBox="0 0 800 480">
