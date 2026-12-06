@@ -852,6 +852,29 @@ body[data-view="start"] .nav .links,body[data-view="start"] #navMenu,body[data-v
 body[data-view="start"] .navmode{display:none}
 body[data-view="ks3"] .navmode{background:linear-gradient(90deg,#f25c54,#f7b801,#43aa8b,#4d96ff,#9b5de5);color:#fff}body[data-view="ks3"] .navmode::after{content:"Spark"}
 body[data-view="ks4"] .navmode{background:#2f5f9e;color:#fff}body[data-view="ks4"] .navmode::after{content:"Ascend"}
+
+/* Make: three ways in, then one input panel and its results */
+.mk-pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.mk-card{display:flex;flex-direction:column;gap:12px;text-align:left;font:inherit;color:inherit;cursor:pointer;border-top:5px solid var(--fern);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.mk-card:nth-child(2){border-top-color:var(--gold)}.mk-card:nth-child(3){border-top-color:#2f5f9e}
+.mk-card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -40px rgba(18,41,31,.6)}
+.mk-n{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--forest);color:var(--lime);font-weight:900;font-size:20px}
+.mk-card h2{font-size:clamp(22px,2.2vw,30px)}.mk-card p{color:var(--muted);flex:1}.mk-card .btn{align-self:stretch;justify-content:center}
+#mkText{width:100%;font:inherit;font-size:17px;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);resize:vertical}
+.mk-row{gap:12px;flex-wrap:wrap}.mk-row #mkGo{margin-left:auto}
+.mk-thumbs{display:flex;gap:8px}.mk-thumbs figure{position:relative;margin:0}.mk-thumbs img{width:64px;height:64px;object-fit:cover;border-radius:10px;display:block}
+.mk-thumbs button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:0;background:var(--night);color:#fff;cursor:pointer;line-height:1}
+#mkPanel{display:grid;gap:20px}#mkPanel[hidden]{display:none}
+.mk-wait{display:flex;align-items:center;gap:12px}
+.mk-chips{display:flex;flex-wrap:wrap;gap:8px}.mk-chips .chip{font-size:16px;padding:10px 16px}
+.mk-h3{margin:4px 0 0}
+.mk-ideas{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.mk-idea{display:grid;gap:6px;text-align:left;font:inherit;color:inherit;cursor:pointer;align-content:start;transition:transform .25s,border-color .2s}
+.mk-idea:hover{transform:translateY(-4px);border-color:var(--fern)}.mk-idea b{font-size:19px}
+.mk-miss{color:#9a3f17}.mk-open{font-weight:700;color:var(--fern);margin-top:4px}
+.mk-lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.mk-guide ul{margin:6px 0 0;padding-left:20px;display:grid;gap:4px;font-size:15px}
+@media(max-width:900px){.mk-pick{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="eng.css">
 </head>
@@ -896,7 +919,7 @@ play(false);
       <a href="#uni" data-to="uni">University</a>
       <a href="#eng" data-to="eng">Engineering</a>
       <a href="#sims" data-to="sims">Simulations</a>
-      <a href="#reverse" data-to="reverse">Studio</a>
+      <a href="#make" data-to="reverse">Make</a>
       <a href="#afterbell" data-to="afterbell">Community</a>
       <a href="#progress" data-to="progress">Progress</a>
     </nav>
@@ -1283,6 +1306,28 @@ play(false);
 </section>
 
 <!-- ========== START: pick a track ========== -->
+<!-- ========== FORGE: Make ========== -->
+<section class="view band" id="v-make" hidden>
+  <div class="app">
+    <div class="apphead"><div><span class="tag">Make</span><h1 style="margin-top:12px">What do you want to do?</h1><p class="lead" style="margin-top:10px">Type it, or take a photo. Pick one to start.</p></div><span data-ai-badge></span></div>
+    <div class="mk-pick" id="mkPick">
+        <button class="card pad mk-card" data-mk="make"><span class="mk-n">1</span><h2>Make an object</h2><p>Name the thing you want, or photograph an object or your desk. The AI spots what is there and shows you how to make it.</p><span class="btn">Make something <span aria-hidden="true">→</span></span></button>
+        <button class="card pad mk-card" data-mk="from"><span class="mk-n">2</span><h2>Use what I have</h2><p>Tell us or photograph what you have. Get a list of things you could build from it.</p><span class="btn">See what I can make <span aria-hidden="true">→</span></span></button>
+        <button class="card pad mk-card" data-mk="inside"><span class="mk-n">3</span><h2>See how it is built</h2><p>Photograph or name an object and see exactly what it is made of and how it goes together, in 3D.</p><span class="btn">Take it apart <span aria-hidden="true">→</span></span></button>
+    </div>
+    <div id="mkPanel" hidden>
+      <form class="card pad stack" id="mkForm">
+        <div class="row" style="justify-content:space-between"><h2 id="mkH"></h2><button type="button" class="btn ghost small" id="mkBack">← All options</button></div>
+        <p class="muted" id="mkP"></p>
+        <textarea id="mkText" rows="2" aria-label="Describe it"></textarea>
+        <div class="row mk-row"><input type="file" id="mkFile" accept="image/jpeg,image/png,image/webp" capture="environment" multiple hidden><button type="button" class="btn ghost" id="mkCam">Take or add a photo</button><div class="re-thumbs mk-thumbs" id="mkThumbs"></div><button class="btn" id="mkGo">Go <span aria-hidden="true">→</span></button></div>
+        <p class="note">Photos are sent to Claude on your own account only when you press the button. Up to 3.</p>
+      </form>
+      <div class="stack" id="mkOut" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
 <section class="view band" id="v-ks3" hidden>
   <div class="app">
     <div class="card pad stack soon ks3"><span class="tag">KS3 · ages 11 to 14</span><h1>Spark is coming soon</h1>
@@ -1322,7 +1367,7 @@ play(false);
       <a class="tp uni pick" href="#uni" data-track="university">
         <span class="tp-art"><i class="sp a" aria-hidden="true">+</i><i class="sp b" aria-hidden="true">+</i><i class="sp c" aria-hidden="true">✦</i><i class="sp d" aria-hidden="true"></i><svg viewBox="0 0 320 150" aria-hidden="true"><g class="tp-drone"><path d="M70 70h180" stroke="#5d8a73" stroke-width="8" stroke-linecap="round"/><rect x="125" y="58" width="70" height="26" rx="9" fill="#2f6b54" stroke="#e4eeb2" stroke-opacity=".5"/><ellipse class="tp-prop" cx="70" cy="56" rx="40" ry="3" fill="#e4eeb2"/><ellipse class="tp-prop" cx="250" cy="56" rx="40" ry="3" fill="#e4eeb2"/><rect x="62" y="58" width="16" height="12" rx="3" fill="#d9bf7a"/><rect x="242" y="58" width="16" height="12" rx="3" fill="#d9bf7a"/></g><ellipse cx="160" cy="138" rx="70" ry="6" fill="#e4eeb2" opacity=".12"/></svg></span>
         <h2>Forge</h2>
-        <span class="tp-rec">Recommended for <b>Uni · ages 18 and up</b></span>
+        <span class="tp-rec">Recommended for <b>High school and university · ages 16 to 18</b></span>
         <span class="tp-age">What do you want to build?</span>
         <p>Engineering and more: describe any build and get a step-by-step roadmap, detailed steps, simulators, a parts list and an assembly film.</p>
         <span class="btn">Start a build <span aria-hidden="true">→</span></span>
@@ -1570,7 +1615,7 @@ const pathIds=()=>{const l=ORDER.filter(id=>!known(id));return l.length?l:['equi
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
 
 /* ---------- routing ---------- */
-const VIEWS=['ks3','ks4','eng','home','start','explore','goal','diagnostic','path','learn','lab','build','challenge','progress','studio','uni','uni-lab','uni-build','sims','join','afterbell','reverse'];
+const VIEWS=['make','ks3','ks4','eng','home','start','explore','goal','diagnostic','path','learn','lab','build','challenge','progress','studio','uni','uni-lab','uni-build','sims','join','afterbell','reverse'];
 const USTEPS=[['uni','Roadmap'],['uni-lab','Engineering lab'],['uni-build','Parts and build']];
 const extraDone={};
 const STEPS=[['goal','Goal'],['diagnostic','Quick check'],['path','Path'],['learn','Learn'],['lab','Lab'],['build','Build'],['challenge','Challenge'],['progress','Progress']];
@@ -1582,7 +1627,7 @@ function updSteps(v){v=v||location.hash.slice(1);const st=$('#steps');const SET=
 function route(){
   let v=location.hash.slice(1);if(/^eng\//.test(v))v='eng';if(!VIEWS.includes(v))v='home';if(v==='home')v='start';/* the track picker is the front page */
   $$('.view').forEach(e=>e.hidden=e.id!=='v-'+v);document.body.dataset.view=v;
-  const NAV={explore:'explore',goal:'explore',diagnostic:'explore',path:'explore',learn:'explore',build:'explore',challenge:'explore',uni:'uni','uni-build':'uni','uni-lab':'sims',lab:'sims',sims:'sims',afterbell:'afterbell',reverse:'reverse',studio:'reverse'};$$('.links a').forEach(a=>a.classList.toggle('on',a.dataset.to===(NAV[v]||v)));
+  const NAV={explore:'explore',goal:'explore',diagnostic:'explore',path:'explore',learn:'explore',build:'explore',challenge:'explore',uni:'uni','uni-build':'uni','uni-lab':'sims',lab:'sims',sims:'sims',afterbell:'afterbell',reverse:'reverse',studio:'reverse',make:'reverse'};$$('.links a').forEach(a=>a.classList.toggle('on',a.dataset.to===(NAV[v]||v)));
   updSteps(v);
   window.scrollTo(0,0);
   inits[v]&&inits[v]();
@@ -1948,6 +1993,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
 <script src="eng-expr.js"></script>
 <script src="eng.js"></script>
 <script src="tracks.js"></script>
+<script src="make.js"></script>
 <script type="module" src="assembly3d.js"></script>
 </body>
 </html>
