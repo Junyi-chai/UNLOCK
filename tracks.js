@@ -605,6 +605,7 @@ function drawBuild(){D.bchk=D.bchk||{};const p=proj();$('#bNone').hidden=!!p;$('
   $('#dsteps').innerHTML=p.build.map(([n,sp,t],i)=>{const x=TI(t),ok=x&&isDone(x);return `<li class="${D.bchk['s'+i]?'done':''}"><label class="ck"><input type="checkbox" data-b="s${i}"${D.bchk['s'+i]?' checked':''}><span><b>${esc(n)}</b><span class="small muted">${esc(sp)}</span></span></label>${x?`<a class="tag ${ok?'':'sun'}" href="#uni" data-learn="${t}">${ok?'Learned':'Learn first'}: ${esc(x.t)}</a>`:''}</li>`}).join('');
   $('#prefl').innerHTML=p.pre.map((q,i)=>`<li><label class="ck"><input type="checkbox" data-b="p${i}"${D.bchk['p'+i]?' checked':''}> ${esc(q)}</label></li>`).join('');
   const n=p.build.filter((_,i)=>D.bchk['s'+i]).length;$('#bProg').textContent=`${n} of ${p.build.length} build steps done`;
+  U.asmP=p;if(U.drawAssembly)U.drawAssembly(p);
 }
 $('#v-uni-build').addEventListener('change',e=>{const k=e.target.dataset.b;if(k){D.bchk[k]=e.target.checked;dsave();drawBuild()}});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-learn]');if(a){D.open=a.dataset.learn;dsave()}});
