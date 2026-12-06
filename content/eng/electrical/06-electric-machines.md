@@ -338,8 +338,8 @@ caption: Torque, output power and efficiency of the 12 V worked-example motor, e
   <circle cx="360" cy="67.8" r="6" fill="#f0a173"/>
   <circle cx="556.3" cy="132.4" r="6" fill="#eef3e2"/>
   <text x="103.5" y="63.8" fill="#e4eeb2" font-size="14" font-weight="600">torque: stall 0.117 N m</text>
-  <text x="360" y="112.2" fill="#f0a173" font-size="14" font-weight="600" text-anchor="middle">power: peak 17 W at half speed</text>
-  <text x="544.3" y="118.4" fill="#eef3e2" font-size="14" font-weight="600" text-anchor="end">efficiency: peak 71%</text>
+  <text x="384.8" y="54.8" fill="#f0a173" font-size="14" font-weight="600" text-anchor="middle">power: peak 17 W at half speed</text>
+  <text x="668" y="116.4" fill="#eef3e2" font-size="14" font-weight="600" text-anchor="end">efficiency: peak 71%</text>
   <text x="644.9" y="263.3" fill="#a9bfb2" font-size="13">no load</text>
 </svg>
 ```
