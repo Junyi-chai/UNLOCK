@@ -104,7 +104,7 @@ Figures sit on a dark forest-green panel, so draw in light lines. Rules (the che
     try: A task that makes the student predict, change something, and explain using the equations.
     ```
 
-2 to 5 sliders. Expressions use `+ - * / ^`, brackets, and `sqrt sin cos tan asin acos atan exp ln log abs min max deg rad`
+2 to 5 sliders. Expressions use `+ - * / ^`, brackets, and `sqrt sin cos tan asin acos atan sinh cosh tanh exp ln log abs min max deg rad`
 (angles in radians, `log` is base 10, `pi` is available). An `out` may use earlier `out`s. Every `out` must be a
 finite number over the whole range of every slider.
 

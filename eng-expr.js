@@ -1,7 +1,7 @@
 // A small, safe calculator for the Engineering labs and for marking typed answers. No eval: it parses
 // + - * / ^, brackets, numbers like 1.2e-3, named variables and a fixed list of functions (angles in radians).
 (function (root) {
-  const FN = { sqrt: Math.sqrt, sin: Math.sin, cos: Math.cos, tan: Math.tan, asin: Math.asin, acos: Math.acos, atan: Math.atan, exp: Math.exp, ln: Math.log,
+  const FN = { sqrt: Math.sqrt, sin: Math.sin, cos: Math.cos, tan: Math.tan, asin: Math.asin, acos: Math.acos, atan: Math.atan, sinh: Math.sinh, cosh: Math.cosh, tanh: Math.tanh, exp: Math.exp, ln: Math.log,
     log: Math.log10, abs: Math.abs, min: Math.min, max: Math.max, deg: x => x * 180 / Math.PI, rad: x => x * Math.PI / 180, round: Math.round };
   const CONST = { pi: Math.PI, e: Math.E };
   function compile(src) {
