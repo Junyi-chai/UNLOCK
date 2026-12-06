@@ -164,7 +164,7 @@ caption: Terminal voltage (pale) and delivered power (lime) against current for 
   <circle cx="366" cy="75.4" r="6" fill="#f0a173"/>
   <text x="375" y="346" fill="#a9bfb2" font-size="15" text-anchor="middle">Current (A)</text>
   <text x="34" y="170" fill="#a9bfb2" font-size="15" text-anchor="middle" transform="rotate(-90 34 170)">Terminal voltage (V)</text>
-  <text x="708" y="170" fill="#a9bfb2" font-size="15" text-anchor="middle" transform="rotate(90 708 170)">Power (kW)</text>
+  <text x="702" y="170" fill="#a9bfb2" font-size="15" text-anchor="middle" transform="rotate(90 702 170)">Power (kW)</text>
   <text x="90" y="322" fill="#a9bfb2" font-size="13" text-anchor="middle">0</text>
   <text x="205" y="322" fill="#a9bfb2" font-size="13" text-anchor="middle">100</text>
   <text x="320" y="322" fill="#a9bfb2" font-size="13" text-anchor="middle">200</text>

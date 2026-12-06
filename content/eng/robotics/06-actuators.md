@@ -80,7 +80,7 @@ caption: Torque-speed line and power curve of the 12 V motor in the worked examp
   <text x="645" y="332" fill="#a9bfb2" font-size="14" text-anchor="middle">942</text>
   <text x="370" y="358" fill="#a9bfb2" font-size="15" text-anchor="middle">Speed (rad/s)</text>
   <text x="24" y="180" fill="#e4eeb2" font-size="15" text-anchor="middle" transform="rotate(-90 24 180)">Torque (N m)</text>
-  <text x="708" y="180" fill="#f0a173" font-size="15" text-anchor="middle" transform="rotate(90 708 180)">Power (W)</text>
+  <text x="702" y="180" fill="#f0a173" font-size="15" text-anchor="middle" transform="rotate(90 702 180)">Power (W)</text>
 </svg>
 ```
 
