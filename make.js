@@ -8,6 +8,10 @@ const MODES={
   from:{h:'What can I make with what I have?',p:'List what you have, or take a photo of your desk. You get a set of things you could build from it.',ph:'e.g. cardboard, 2 AA batteries, a small motor, rubber bands, tape',go:'Show me what I can make'}
 };
 let mode=null,photos=[],busy=false;
+/* what you are making is kept on this device, so it is still there after a tab change or a reload, and Progress can list it */
+const KEY='unlock-make-v1',L=U.LEARN;let ST={cur:null,items:[]};
+try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&Array.isArray(x.items))ST={cur:x.cur||null,items:x.items.filter(i=>i&&i.g&&Array.isArray(i.g.steps)&&i.g.steps.length)}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}};
 
 /* offline: three small projects written by the team, so the page still works without Claude */
 const LIB=[
@@ -48,7 +52,7 @@ const ART={
  idea:svg('<path class="bulb a-glow" d="M100 18a30 30 0 0 1 18 54v10H82V72a30 30 0 0 1 18-54z"/><path class="tool" d="M86 90h28M90 98h20"/><path class="spark a-spark" d="M150 30l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>')
 };
 const out=$('#mkOut');
-const show=m=>{mode=m;$('#mkPick').hidden=!!m;$('#mkPanel').hidden=!m;out.innerHTML='';photos=[];thumbs();if(!m)return;
+const show=m=>{mode=m;ST.cur=null;save();$('#mkPick').hidden=!!m;$('#mkPanel').hidden=!m;$('#mkForm').hidden=false;out.innerHTML='';photos=[];thumbs();drawMine();if(!m)return;
   const M=MODES[m];$('#mkH').textContent=M.h;$('#mkP').textContent=M.p;$('#mkText').placeholder=M.ph;$('#mkText').value='';$('#mkGo').firstChild.textContent=M.go+' ';$('#mkText').focus()};
 $('#mkPick').onclick=e=>{const c=e.target.closest('[data-mk]');if(!c)return;if(c.dataset.mk==='inside'){location.hash='#reverse';return}show(c.dataset.mk)};
 $('#mkBack').onclick=()=>show(null);
@@ -110,43 +114,70 @@ async function guide(name,have){
     try{const r=await U.ai.json(`A high school or university student wants to make: "${name.slice(0,300)}".${have?` They have: "${have.slice(0,600)}". Use those where possible.`:''}
 Write a build guide for a home or school workshop version they can really make (a simplified working model if the real thing needs a factory). 5 to 9 steps. Each step: "do" is a short imperative title (2 to 5 words); "how" is at most 2 short sentences (under 35 words) saying exactly what to do with real sizes and numbers; "check" is one short phrase for how they know it worked; "kind" is the main action.
 ${SAFE}
-Reply with only JSON: {"name":"","summary":"one sentence on what they end up with","difficulty":"Easy|Medium|Hard","time":"","materials":["item with size or quantity"],"tools":[""],"steps":[{"do":"","how":"","check":"","kind":"cut|drill|measure|join|glue|wire|fold|pour|sand|paint|test|assemble"}],"safety":[""],"science":"the physics or engineering that makes it work, 2 to 3 sentences"}`,{modelTier:'default'});
+Reply with only JSON: {"name":"","summary":"one sentence on what they end up with","difficulty":"Easy|Medium|Hard","time":"","materials":["item with size or quantity"],"tools":[""],"steps":[{"do":"","how":"","check":"","kind":"cut|drill|measure|join|glue|wire|fold|pour|sand|paint|test|assemble"}],"safety":[""],"science":"the physics or engineering that makes it work, 2 to 3 sentences","topics":["up to 5 ids of the ideas this build really uses, chosen only from: ${L.topics.map(t=>t.id).join(', ')}"]}`,{modelTier:'default'});
       if(r&&r.refused){put(`<div class="box warn"><p class="small">${esc(V.str(r.refused,300)||'Claude declined that request.')}</p></div>`);return}
       g={name:V.str(r.name,80)||name,summary:V.str(r.summary,240)||'',difficulty:V.pick(r.difficulty,['Easy','Medium','Hard'])||'Medium',time:V.str(r.time,30)||'',materials:V.arr(r.materials,20).map(x=>V.str(x,160)).filter(Boolean),tools:V.arr(r.tools,12).map(x=>V.str(x,120)).filter(Boolean),
-        steps:V.arr(r.steps,10).map(s=>s&&[V.str(s.do,90),V.str(s.how,520)||'',V.str(s.check,160)||'',V.pick(s.kind,KINDS)]).filter(s=>s&&s[0]),safety:V.arr(r.safety,8).map(x=>V.str(x,240)).filter(Boolean),science:V.str(r.science,600)||'',ai:true};
+        steps:V.arr(r.steps,10).map(s=>s&&[V.str(s.do,90),V.str(s.how,520)||'',V.str(s.check,160)||'',V.pick(s.kind,KINDS)]).filter(s=>s&&s[0]),safety:V.arr(r.safety,8).map(x=>V.str(x,240)).filter(Boolean),science:V.str(r.science,600)||'',ai:true,topics:V.arr(r.topics,6).filter(x=>typeof x==='string'&&L.get(x))};
       if(g.steps.length<2)throw {code:'invalid_json'};
     }catch(e){put(`<div class="box warn"><p class="small">${esc(U.ai.why(e))}</p></div>`);return}
   }else{off=true;g=LIB.find(x=>x.name===name)||LIB.find(x=>x.kw.test(name))||LIB[0]}
-  const n=g.steps.length;
+  /* the ideas behind it: Claude's picks first, then any topic the guide's own words name */
+  const txt=[g.name,g.summary,g.learn,g.science,...g.steps.map(x=>x[0]+' '+x[1])].join(' ');
+  g.topics=[...new Set([...(g.topics||[]),...L.find(txt,5).map(t=>t.id)])].slice(0,5);
+  let it=ST.items.find(x=>x.g.name===g.name);
+  if(!it){it={g,ticks:[],step:0};ST.items.unshift(it);ST.items.length=Math.min(ST.items.length,12)}
+  else if(g.ai){it.g=g;it.ticks=[];it.step=0}
+  ST.cur=g.name;save();render(it,put);
+  if(off&&!$('.mk-off'))offlineNote(name&&g.name.toLowerCase()!==name.toLowerCase()?`A guide for "${name}" needs Claude.`:'')}
+
+function render(it,put){
+  const g=it.g,n=g.steps.length,tick=i=>it.ticks[i]?' checked':'';
   put(`<article class="mk-guide">
+   <div class="mk-top"><button class="btn ghost small" data-mknew>← Make something else</button><span class="note">Saved on this device. Find it again in Make or Progress.</span></div>
    <header class="mk-hero night"><div class="row" style="justify-content:space-between;gap:8px"><span class="mk-eyebrow">How to make</span>${g.ai?'<span class="tag aid">AI guide, unreviewed</span>':'<span class="tag rev">Written by the UNLOCK team</span>'}</div>
     <h2>${esc(g.name)}</h2>${g.summary?`<p>${esc(g.summary)}</p>`:''}
     <div class="mk-stats"><span><b>${esc(g.difficulty)}</b>level</span>${g.time?`<span><b>${esc(g.time)}</b>to build</span>`:''}<span><b>${n}</b>steps</span><span><b>${g.materials.length}</b>things needed</span></div></header>
    ${g.safety.length?`<div class="mk-safe"><b>Safety first</b>${g.safety.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}
-   <section class="mk-need"><h3>Gather these <span class="note">tick them off as you find them</span></h3><div class="mk-items">${g.materials.map(x=>`<label class="mk-item"><input type="checkbox"><i></i><span>${hi(x)}</span></label>`).join('')}${g.tools.map(x=>`<label class="mk-item tool"><input type="checkbox"><i></i><span>${hi(x)}</span></label>`).join('')}</div></section>
+   <section class="mk-need"><h3>Gather these <span class="note">tick them off as you find them</span></h3><div class="mk-items">${g.materials.map((x,i)=>`<label class="mk-item"><input type="checkbox"${tick(i)}><i></i><span>${hi(x)}</span></label>`).join('')}${g.tools.map((x,i)=>`<label class="mk-item tool"><input type="checkbox"${tick(g.materials.length+i)}><i></i><span>${hi(x)}</span></label>`).join('')}</div></section>
    <section><div class="mk-stephead"><h3>Build it, step by step</h3><div class="mk-nav"><button class="ib" data-mkgo="-1" aria-label="Previous step">←</button><span class="mk-count" id="mkCount">1 / ${n}</span><button class="ib" data-mkgo="1" aria-label="Next step">→</button></div></div>
     <div class="mk-bar"><i id="mkBarI"></i></div>
     <ol class="mk-steps" id="mkSteps" tabindex="0" aria-label="Build steps, scroll sideways">${g.steps.map((s,i)=>{const k=s[3]||kindOf(s[0]+' '+s[1]);return `<li class="mk-step k${i%4}${i?'':' on'}"><div class="mk-art">${ART[k]}<span class="mk-kind">${k}</span></div><span class="mk-num">${i+1}</span><h4>${esc(s[0])}</h4><p>${hi(s[1])}</p>${s[2]?`<p class="mk-check"><b>It worked if</b> ${hi(s[2])}</p>`:''}</li>`}).join('')}
      ${g.science?`<li class="mk-step mk-why night"><div class="mk-art">${ART.idea}</div><span class="mk-num">★</span><h4>Why it works</h4><p>${hi(g.science)}</p></li>`:''}</ol></section>
+   ${(g.topics||[]).some(L.get)?`<section class="mk-learn"><h3>Learn the ideas behind it</h3>${g.topics.map(L.get).filter(Boolean).map(t=>`<a class="mk-topic" href="#learning/${t.id}">${esc(t.name)}</a>`).join('')}</section>`:''}
    <div class="row"><button class="btn" data-inside="${esc(g.name)}">See how it fits together in 3D <span aria-hidden="true">→</span></button></div>
    ${g.ai?'<p class="note">Written by Claude for you. Check sizes and anything safety-related with a teacher or supervisor before you build.</p>':''}</article>`);
   /* one step is "on" at a time: its card is lit and its animation plays. Arrows, a click on a card, or a swipe on a phone move it */
   const strip=$('#mkSteps'),cards=[...strip.children];let cur=0;
   const set=(j,scroll)=>{cur=Math.max(0,Math.min(cards.length-1,j));cards.forEach((e,i)=>e.classList.toggle('on',i===cur));
     $('#mkCount').textContent=cur<n?`${cur+1} / ${n}`:'Why it works';$('#mkBarI').style.transform=`scaleX(${Math.min(1,(cur+1)/n)})`;
+    if(it.step!==cur){it.step=cur;save()}
     if(scroll)strip.scrollTo({left:cards[cur].offsetLeft-strip.offsetLeft-(strip.clientWidth-cards[cur].offsetWidth)/2,behavior:U.RM?'auto':'smooth'})};
   strip.mkSet=d=>set(cur+d,true);
   strip.addEventListener('click',e=>{const c=e.target.closest('.mk-step');if(c)set(cards.indexOf(c),true)});
   strip.addEventListener('scroll',()=>{if(strip.clientWidth>=cards[0].offsetWidth*2)return;const mid=strip.scrollLeft+strip.clientWidth/2;let j=0;cards.forEach((e,i)=>{if(e.offsetLeft-strip.offsetLeft<=mid)j=i});if(j!==cur)set(j)},{passive:true});
   strip.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();set(cur+(e.key==='ArrowRight'?1:-1),true)}});
-  set(0);
-  if(off&&!$('.mk-off'))offlineNote(name&&g.name.toLowerCase()!==name.toLowerCase()?`A guide for "${name}" needs Claude.`:'')}
+  const boxes=[...strip.closest('.mk-guide').querySelectorAll('.mk-item input')];
+  boxes.forEach((b,i)=>b.onchange=()=>{it.ticks[i]=b.checked;save()});
+  set(Math.min(it.step||0,cards.length-1),!!it.step)}
+
+/* saved makes: listed under the three options and on the Progress page; Open brings one back exactly as it was left */
+function drawMine(){
+  const h=ST.items.length?`<h3 style="margin-bottom:6px">Your makes</h3>${ST.items.map(it=>{const g=it.g,n=g.steps.length,need=g.materials.length+g.tools.length,got=(it.ticks||[]).filter(Boolean).length,st=Math.min((it.step||0)+1,n);
+    return `<div class="trow"><div><b>${esc(g.name)}</b><div class="note">${esc(g.difficulty)}${g.time?' · '+esc(g.time):''} · ${got} of ${need} things gathered</div></div><div><div class="meter"><i style="width:${st/n*100}%;background:var(--leaf)"></i></div><div class="note">step ${st} of ${n}</div></div><a class="btn small ghost" href="#make" data-mkopen="${esc(g.name)}">Open</a></div>`}).join('')}`:'';
+  $('#mkMine').innerHTML=h;$('#mkMine').hidden=!h||$('#mkPick').hidden;$('#pgMakes').innerHTML=h;$('#pgMakes').hidden=!h}
+function open(name){const it=ST.items.find(x=>x.g.name===name);if(!it)return;
+  mode=null;ST.cur=name;save();$('#mkPick').hidden=true;$('#mkMine').hidden=true;$('#mkPanel').hidden=false;$('#mkForm').hidden=true;render(it,h=>{out.innerHTML=h})}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-mkopen]');if(a)open(a.dataset.mkopen)});
 
 out.addEventListener('click',e=>{
+  if(e.target.closest('[data-mknew]')){show(null);return}
   const st=e.target.closest('[data-mkgo]');if(st){$('#mkSteps').mkSet(+st.dataset.mkgo);return}
   const m=e.target.closest('[data-make]');if(m&&!busy){guide(m.dataset.make,m.dataset.have||null);return}
   const i=e.target.closest('[data-inside]');if(i){location.hash='#reverse';setTimeout(()=>{const n=$('#reName');if(n){n.value=i.dataset.inside;n.focus()}},300)}});
 $('#mkForm').onsubmit=e=>{e.preventDefault();go()};
-U.inits.make=()=>{U.ai.paint();show(null)};
+/* coming back to Make leaves the page as it was; after a reload the make you had open comes back */
+U.inits.make=()=>{U.ai.paint();drawMine()};
+const dp=U.inits.progress;U.inits.progress=()=>{dp&&dp();drawMine()};
+drawMine();if(ST.cur)open(ST.cur);else show(null);
 if(location.hash==='#make')U.route();
 })();
