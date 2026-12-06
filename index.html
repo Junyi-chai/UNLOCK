@@ -1005,6 +1005,31 @@ a.mh-card:hover{transform:translateY(-5px);box-shadow:0 16px 32px rgba(18,41,31,
 .mh-card h3{font-size:24px}.mh-card p{color:var(--muted)}.mh-card .tag{justify-self:start}
 .mh-n{font-family:var(--display,Sora),sans-serif;font-weight:900;font-size:15px;letter-spacing:.1em;color:var(--gold)}
 #v-ks3 .mh-n{color:#f25c54}#v-ks4 .mh-n{color:#2f5f9e}
+
+/* Spark arcade */
+.sp-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.sp-tab{font:inherit;font-weight:800;padding:10px 20px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;transition:transform .15s}
+.sp-tab:hover{transform:translateY(-2px)}.sp-tab.on{background:linear-gradient(90deg,#f25c54,#f7b801,#43aa8b,#4d96ff,#9b5de5);color:#fff;border-color:transparent}
+.sp-sub h2{font-size:30px;margin-bottom:14px;display:flex;align-items:baseline;gap:10px}.sp-sub h2::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--sc);align-self:center}
+.sp-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.sp-card{position:relative;display:grid;border-radius:22px;overflow:hidden;background:#101a2e;color:#fff;text-decoration:none;box-shadow:0 8px 22px rgba(16,26,46,.2);transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s;border-bottom:5px solid var(--sc)}
+.sp-card:hover,.sp-card:focus-visible{transform:translateY(-8px) scale(1.02);box-shadow:0 20px 40px rgba(16,26,46,.35)}
+.sp-card img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;transition:transform .5s}.sp-card:hover img{transform:scale(1.08)}
+.sp-play{position:absolute;right:14px;top:14px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--sc);color:#fff;font-size:16px;box-shadow:0 4px 12px rgba(0,0,0,.35);padding-left:3px}
+.sp-meta{display:grid;gap:4px;padding:14px 16px 14px}.sp-meta b{font-family:var(--display,Sora),sans-serif;font-size:20px}.sp-meta span{font-size:13.5px;color:#b8c4d9}
+.sp-row{display:flex;justify-content:space-between;align-items:center;margin-top:4px}.sp-row em{font-style:normal;font-weight:800;font-size:13px;color:#ffe66d}
+.sp-stars i{font-style:normal;font-size:20px;color:rgba(255,255,255,.22)}.sp-stars i.on{color:#ffd23f;text-shadow:0 0 10px rgba(255,210,63,.6)}
+.sp-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}.sp-bar h2{font-size:clamp(20px,3vw,30px);text-align:center}
+.sp-stage{position:relative;max-width:1180px;margin:0 auto;border-radius:22px;overflow:hidden;background:#0b1030;box-shadow:0 20px 50px rgba(16,26,46,.35)}
+#spCv{display:block;width:100%;aspect-ratio:16/9;touch-action:none;cursor:crosshair}
+.sp-over{position:absolute;inset:0;display:grid;place-items:center;background:rgba(8,14,30,.72);backdrop-filter:blur(4px);padding:16px}
+.sp-panel{display:grid;gap:10px;justify-items:center;text-align:center;max-width:520px;padding:clamp(18px,4vw,34px);border-radius:24px;background:#fff;color:#142a23;box-shadow:0 20px 50px rgba(0,0,0,.4);animation:sppop .35s cubic-bezier(.2,1.4,.4,1)}
+.sp-panel h2{font-size:clamp(26px,4vw,40px)}.sp-panel .sp-stars i{font-size:38px;color:#d9dfe8}.sp-panel .sp-stars i.on{color:#f7b801}
+.sp-score{font-family:var(--display,Sora),sans-serif;font-weight:900;font-size:clamp(44px,8vw,72px);line-height:1;color:#f25c54}
+.sp-skill{font-weight:700;color:#4c6359}.sp-sub-tag{padding:4px 14px;border-radius:999px;color:#fff;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+.sp-go{font-size:20px;padding-inline:34px;background:linear-gradient(90deg,#f25c54,#f7b801);border-color:transparent;color:#fff}
+@keyframes sppop{from{transform:scale(.8);opacity:0}}
+@media(prefers-reduced-motion:reduce){.sp-panel{animation:none}.sp-card,.sp-card img{transition:none}}
 </style>
 <link rel="stylesheet" href="eng.css">
 </head>
@@ -1487,17 +1512,19 @@ play(false);
 </section>
 
 <section class="view band" id="v-ks3" hidden>
-  <div class="app stack" style="gap:26px">
-    <div class="mh mh-spark"><span class="tag">Spark · KS3 · ages 11 to 14</span>
-      <h1>Learn by playing.</h1>
-      <p class="lead">Games, puzzles and quick challenges that make science and maths something you want to come back to.</p>
-      <span class="mh-soon">Coming soon</span></div>
-    <div class="mh-grid">
-      <div class="card pad mh-card"><span class="mh-n">01</span><h3>Game arcade</h3><p>Lots of short games, each one built around an idea from your lessons.</p><span class="tag sun">Coming soon</span></div>
-      <div class="card pad mh-card"><span class="mh-n">02</span><h3>Daily challenge</h3><p>One new puzzle every day. Keep your streak going.</p><span class="tag sun">Coming soon</span></div>
-      <div class="card pad mh-card"><span class="mh-n">03</span><h3>Hands-on builds</h3><p>Paper bridges, balloon cars and other things to make and test.</p><span class="tag sun">Coming soon</span></div>
+  <div class="app stack" style="gap:22px">
+    <div id="spHub" class="stack" style="gap:22px">
+      <div class="mh mh-spark"><span class="tag">Spark · KS3 · ages 11 to 14</span>
+        <h1>Learn by playing.</h1>
+        <p class="lead">Twenty games across maths, physics, chemistry and biology. Earn up to three stars in each one.</p>
+        <span class="mh-soon" id="spTotal"></span></div>
+      <div class="sp-tabs" id="spTabs" role="group" aria-label="Subject"></div>
+      <div class="stack" id="spGrid" style="gap:30px"></div>
     </div>
-    <p class="muted">Spark is still being built. To change mode, press the UNLOCK logo at the top left.</p>
+    <div id="spPlay" hidden>
+      <div class="sp-bar"><a class="btn ghost small" href="#ks3">← All games</a><h2 id="spTitle"></h2><button class="btn ghost small" id="spMute" aria-pressed="false">Sound on</button></div>
+      <div class="sp-stage"><canvas id="spCv" width="960" height="540" aria-label="Game"></canvas><div class="sp-over" id="spOver" hidden></div></div>
+    </div>
   </div>
 </section>
 
@@ -1797,7 +1824,7 @@ function updSteps(v){v=v||location.hash.slice(1);const st=$('#steps');const SET=
   const dn=id=>extraDone[id]?extraDone[id]():doneStep(id);
   if(SET)st.innerHTML=SET.map(([id,n],i)=>`<a href="#${id}" class="${id===v?'on':''} ${dn(id)?'done':''}"><i>${dn(id)?'✓':i+1}</i>${n}</a>`).join('')}
 function route(){
-  let v=location.hash.slice(1);if(/^eng\//.test(v))v='eng';if(/^learning\//.test(v))v='learning';if(!VIEWS.includes(v))v='home';
+  let v=location.hash.slice(1);if(/^eng\//.test(v))v='eng';if(/^learning\//.test(v))v='learning';if(/^ks3\//.test(v))v='ks3';if(!VIEWS.includes(v))v='home';
   /* Home is the home of the mode you are in; the UNLOCK logo is the only way back to the mode picker */
   let mode=null;try{mode=localStorage.getItem('unlock-mode')}catch(e){}
   if(v==='home')v={spark:'ks3',ascend:'ks4',forge:'forge'}[mode]||'start';
@@ -2169,6 +2196,12 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)})
 <script src="eng-expr.js"></script>
 <script src="eng.js"></script>
 <script src="tracks.js"></script>
+<script src="spark.js"></script>
+<script src="spark-math.js"></script>
+<script src="spark-physics.js"></script>
+<script src="spark-chem.js"></script>
+<script src="spark-bio.js"></script>
+<script>SPARK.ready()</script>
 <script src="learning-notes.js"></script>
 <script src="learning.js"></script>
 <script src="make.js"></script>
