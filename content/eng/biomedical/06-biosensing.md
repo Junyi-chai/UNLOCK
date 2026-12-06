@@ -446,7 +446,7 @@ Even with perfect electronics, light arrives as separate photons and a photodiod
 
 $$i_n = \sqrt{2\,q\,I\,B}$$
 
-where $q = 1.60 \times 10^{-19}\ \text{C}$ is the charge of an electron, $I$ is the steady photocurrent and $B$ is the bandwidth. For $I = 2.0\ \mu\text{A}$ and $B = 10\ \text{Hz}$, $i_n = \sqrt{2 \times 1.60 \times 10^{-19} \times 2.0 \times 10^{-6} \times 10} = 2.5\ \text{pA}$. The 20 nA pulse ripple of the earlier example is 8000 times larger, so a fingertip sensor is nowhere near this limit. But the noise grows only as the square root of the light while the signal grows in proportion to it, so halving the LED current to save power lowers the signal-to-noise ratio by a factor of $\sqrt 2$. At the wrist, with dark skin, a weak pulse and a ripple of 0.1% on a photocurrent of 0.1 µA, the margin is a few hundred, and the designer is trading milliamperes of battery current directly against noise.
+where $q = 1.60 \times 10^{-19}\ \text{C}$ is the charge of an electron, $I$ is the steady photocurrent and $B$ is the bandwidth. For $I = 2.0\ \mu\text{A}$ and $B = 10\ \text{Hz}$, $i_n = \sqrt{2 \times 1.60 \times 10^{-19} \times 2.0 \times 10^{-6} \times 10} = 2.5\ \text{pA}$. The 20 nA pulse ripple of the earlier example is 8000 times larger, so a fingertip sensor is nowhere near this limit. But the noise grows only as the square root of the light while the signal grows in proportion to it, so halving the LED current to save power lowers the signal-to-noise ratio by a factor of $\sqrt 2$. At the wrist, with dark skin, a weak pulse and a ripple of 0.1% on a photocurrent of 0.1 µA, the margin falls to under two hundred, and the designer is trading milliamperes of battery current directly against noise.
 
 ### More wavelengths, more unknowns
 
