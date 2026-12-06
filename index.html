@@ -833,6 +833,16 @@ body.intro-on .hero *{animation-play-state:paused!important}
 
 /* the menu appears once a track is chosen: not on the picker or the coming-soon pages */
 body[data-view="start"] .nav .links,body[data-view="start"] #navMenu,body[data-view="ks3"] .nav .links,body[data-view="ks3"] #navMenu,body[data-view="ks4"] .nav .links,body[data-view="ks4"] #navMenu{display:none!important}
+
+/* start cards: bigger call-to-action buttons with a coloured glow, a sheen that sweeps across and an arrow badge */
+.tp.pick .btn{--glow:rgba(29,74,58,.55);position:relative;overflow:hidden;gap:12px;padding:20px 24px;font-size:19px;font-weight:800;border-radius:999px;border:0;box-shadow:0 16px 30px -14px var(--glow),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s}
+.tp.pick.middle .btn{--glow:rgba(155,93,229,.6)}.tp.pick.ks4 .btn{--glow:rgba(47,95,158,.65)}
+.tp.pick:hover .btn{transform:translateY(-3px) scale(1.03);box-shadow:0 24px 40px -14px var(--glow),inset 0 1px 0 rgba(255,255,255,.3)}
+.tp.pick .btn::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:sheen 4.5s ease-in-out infinite}
+.tp.pick.ks4 .btn::after{animation-delay:-1.5s}.tp.pick.uni .btn::after{animation-delay:-3s}
+@keyframes sheen{0%,55%{left:-60%}85%,100%{left:130%}}
+.tp.pick .btn span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.24);font-size:17px}
+@media(prefers-reduced-motion:reduce){.tp.pick .btn::after{animation:none}}
 </style>
 <link rel="stylesheet" href="eng.css">
 </head>
