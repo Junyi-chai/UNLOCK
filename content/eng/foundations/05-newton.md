@@ -314,7 +314,7 @@ caption: Speed against time for a 1.2 kg drone falling with its motors off. With
   <line x1="90" y1="122.7" x2="670" y2="122.7" stroke="#f0a173" stroke-width="2" stroke-dasharray="7 6"/>
   <text x="668" y="110" fill="#f0a173" font-size="15" font-weight="600" text-anchor="end">Terminal speed 21.9 m/s</text>
   <line x1="90" y1="320" x2="304" y2="50" stroke="#a9bfb2" stroke-width="2.5" stroke-dasharray="7 6"/>
-  <text x="300" y="72" fill="#a9bfb2" font-size="14" text-anchor="end">No drag: v = gt</text>
+  <text x="262" y="72" fill="#a9bfb2" font-size="14" text-anchor="end">No drag: v = gt</text>
   <path d="M90.0 320.0 L107.5 298.0 L125.0 276.6 L142.5 256.2 L160.0 237.2 L177.5 219.9 L195.0 204.4 L212.5 190.9 L230.0 179.2 L247.5 169.2 L265.0 160.8 L282.5 153.7 L300.0 147.9 L317.5 143.1 L335.0 139.2 L352.5 136.0 L370.0 133.4 L387.5 131.3 L405.0 129.6 L422.5 128.3 L440.0 127.2 L457.5 126.3 L475.0 125.6 L492.5 125.0 L510.0 124.5 L527.5 124.2 L545.0 123.9 L562.5 123.7 L580.0 123.5 L597.5 123.3 L615.0 123.2 L632.5 123.1 L650.0 123.0" fill="none" stroke="#e4eeb2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
   <circle cx="320.3" cy="142.4" r="6" fill="#e4eeb2"/>
   <text x="334" y="170" fill="#e4eeb2" font-size="14" font-weight="600">90% of terminal speed at 3.3 s</text>

@@ -198,12 +198,11 @@ caption: A roller-coaster car on a frictionless track. The bars show where its e
   <line x1="40" y1="330" x2="520" y2="330" stroke="#a9bfb2" stroke-width="2" stroke-dasharray="4 6"/>
   <path d="M50 90 L80 90 C170 90 190 330 300 330 L500 330" fill="none" stroke="#eef3e2" stroke-width="4" stroke-linecap="round"/>
   <circle cx="400" cy="258" r="72" fill="none" stroke="#eef3e2" stroke-width="4"/>
-  <path class="flow" d="M60 80 L84 80 C178 80 198 320 300 320 L330 320" fill="none" stroke="#e4eeb2" stroke-width="2"/>
+  <path class="flow" d="M80 90 C170 90 190 330 300 330 L328 330" fill="none" stroke="#e4eeb2" stroke-width="2"/>
   <circle cx="70" cy="90" r="8" fill="#e4eeb2"/>
   <circle cx="400" cy="330" r="8" fill="#e4eeb2"/>
   <circle cx="400" cy="186" r="8" fill="#e4eeb2"/>
-  <text x="70" y="58" fill="#e4eeb2" font-size="16" font-weight="600" text-anchor="middle">A</text>
-  <text x="112" y="120" fill="#a9bfb2" font-size="14">30 m, 2 m/s</text>
+  <text x="50" y="62" fill="#e4eeb2" font-size="16" font-weight="600">A: 30 m, 2 m/s</text>
   <text x="400" y="358" fill="#e4eeb2" font-size="16" font-weight="600" text-anchor="middle">B: 0 m, 24.3 m/s</text>
   <text x="400" y="168" fill="#e4eeb2" font-size="16" font-weight="600" text-anchor="middle">C: 18 m, 15.5 m/s</text>
   <line x1="400" y1="258" x2="472" y2="258" stroke="#a9bfb2" stroke-width="2" stroke-dasharray="5 5"/>
@@ -313,7 +312,7 @@ caption: Power needed at the wheel for a 95 kg rider and e-bike on a level road.
   <circle cx="451.4" cy="230" r="6" fill="#f0a173"/>
   <text x="110" y="218" fill="#f0a173" font-size="15" font-weight="600">200 W from rider and motor</text>
   <line x1="90" y1="320" x2="650" y2="279.7" stroke="#a9bfb2" stroke-width="2.5" stroke-dasharray="7 6"/>
-  <text x="664" y="296" fill="#a9bfb2" font-size="14" text-anchor="end">rolling resistance only</text>
+  <text x="664" y="306" fill="#a9bfb2" font-size="14" text-anchor="end">rolling resistance only</text>
   <path d="M90.0 320.0 L113.3 318.3 L136.7 316.5 L160.0 314.5 L183.3 312.2 L206.7 309.5 L230.0 306.2 L253.3 302.3 L276.7 297.8 L300.0 292.3 L323.3 286.0 L346.7 278.6 L370.0 270.1 L393.3 260.3 L416.7 249.2 L440.0 236.7 L463.3 222.6 L486.7 206.8 L510.0 189.3 L533.3 170.0 L556.7 148.6 L580.0 125.2 L603.3 99.7 L626.7 71.8 L650.0 41.6" fill="none" stroke="#e4eeb2" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
   <text x="560" y="96" fill="#e4eeb2" font-size="15" font-weight="600" text-anchor="end">Total: rolling + drag</text>
   <text x="250" y="110" fill="#eef3e2" font-size="14">Drag power grows as v³</text>

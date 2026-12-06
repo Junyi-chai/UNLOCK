@@ -220,7 +220,7 @@ caption: Hill's force-velocity curve for a muscle with a/F₀ = 0.25, and the po
   <text x="278" y="52" fill="#f0a173" font-size="15" font-weight="600">Power (peak at 0.31)</text>
   <text x="116" y="64" fill="#e4eeb2" font-size="15" font-weight="600">Force</text>
   <text x="420" y="250" fill="#eef3e2" font-size="14">Fast shortening, little force</text>
-  <text x="420" y="130" fill="#eef3e2" font-size="14">Power scaled to its peak</text>
+  <text x="282" y="182" fill="#eef3e2" font-size="14">Power, scaled to its peak</text>
 </svg>
 ```
 
