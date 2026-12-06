@@ -89,7 +89,7 @@ The Euler shape is a half sine wave between two points of zero bending moment. A
 $$P_{cr} = \frac{\pi^{2}EI}{L_e^{2}}, \qquad L_e = KL$$
 
 ```figure
-caption: Buckled shapes for four sets of end conditions. The effective length is the length of the half sine wave between points of zero moment, and the buckling load goes with one over its square.
+caption: Buckled shapes for four sets of end conditions. The lime part of each is the half sine wave between points of zero moment (the dots). Its length is the effective length, and the buckling load goes with one over its square.
 <svg viewBox="0 0 720 380">
   <defs>
     <marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f0a173"/></marker>
@@ -140,7 +140,6 @@ caption: Buckled shapes for four sets of end conditions. The effective length is
   <circle cx="291" cy="210" r="5" fill="#f0a173"/>
   <circle cx="460" cy="220" r="5" fill="#f0a173"/>
   <circle cx="460" cy="120" r="5" fill="#f0a173"/>
-  <text x="18" y="24" fill="#a9bfb2" font-size="14">Lime: the part that bends like a pin-ended column. Dots: points of zero moment.</text>
 </svg>
 ```
 
