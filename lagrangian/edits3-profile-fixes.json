@@ -1,0 +1,26 @@
+[
+{
+"old_text": ".lv{position:absolute;left:0;right:0;bottom:calc(var(--i)*var(--gap,40px));height:60px;",
+"new_text": ".lv{position:absolute;left:0;right:0;bottom:calc(12px + var(--i)*var(--gap,40px));height:var(--gap,40px);"
+},
+{
+"old_text": ".lt b{display:block;font-size:19px;font-weight:600;letter-spacing:-.02em;line-height:1.2}",
+"new_text": ".lv .plate{pointer-events:none}\n.lt{flex:1}\n.lt b{display:block;font-size:19px;font-weight:600;letter-spacing:-.02em;line-height:1.2}\n.levels.tight .lt{display:flex;align-items:baseline;gap:8px;white-space:nowrap}\n.levels.tight .lt b{display:inline}\n.levels.tight .lt small{overflow:hidden;text-overflow:ellipsis}"
+},
+{
+"old_text": "H=box.clientHeight||320; box.style.setProperty('--gap',Math.max(26,Math.min(48,(H-70)/(n-1)))+'px');",
+"new_text": "H=box.clientHeight||320, gap=Math.max(28,Math.min(56,(H-24)/n)); box.style.setProperty('--gap',gap+'px'); box.classList.toggle('tight',gap<46);"
+},
+{
+"old_text": "$('#obNext').textContent=step===STEPS.length-1?'Start the interview':'Continue';",
+"new_text": "$('#obNext').textContent=step===STEPS.length-1?(S.result?'Save and return to my plan':'Start the interview'):'Continue';"
+},
+{
+"old_text": "if(step<STEPS.length-1) goStep(step+1); else toChat(); });",
+"new_text": "if(step<STEPS.length-1) goStep(step+1); else if(S.result){ busy=true; Scene.globe.mode(null); Scene.globe.showUnis(false); toDash(); } else toChat(); });\n  window.addEventListener('resize',()=>{ if(S.screen==='onboard'&&STEPS[step]==='grade') renderGrades(); });"
+},
+{
+"old_text": "\n.sel{height:46px;border-radius:12px;",
+"new_text": "\nselect.sel{height:46px;border-radius:12px;"
+}
+]
