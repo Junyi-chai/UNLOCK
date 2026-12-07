@@ -7,11 +7,11 @@ const recolor=s=>{ WORDS.forEach(([a,b])=>{ s=s.replace(a,b); }); s=s.replace(/(
 fs.mkdirSync('eng',{recursive:true});
 for(const f of fs.readdirSync(SRC+'/eng')) if(f.endsWith('.js')) fs.writeFileSync('eng/'+f, recolor(fs.readFileSync(SRC+'/eng/'+f,'utf8')));
 fs.copyFileSync(SRC+'/eng-expr.js','eng/expr.js');
-// CSS: recolour, map the palette, scope every rule to #v-engineering
+// CSS: recolour, map the palette, scope every rule to #v-courses
 let css=recolor(fs.readFileSync(SRC+'/eng.css','utf8'))
   .replace(/#fbf1ea/g,'#fdf2ec').replace(/#e9f3e7/g,'#e8f1fc').replace(/#fffefa/g,'#fff').replace(/#f3f7ef/g,'#fff');
 css=css.replace(/\/\*[\s\S]*?\*\//g,'');
-const SC='#v-engineering';
+const SC='#v-courses';
 function scope(src){ let out='', i=0;
   while(i<src.length){ const b=src.indexOf('{',i); if(b<0) break; const sel=src.slice(i,b).trim();
     // find matching brace

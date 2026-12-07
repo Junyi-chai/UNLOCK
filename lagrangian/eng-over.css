@@ -1,108 +1,110 @@
 /* Lagrangian palette for the Engineering course */
-#v-engineering{--night:#1d1d1f;--lime:#5eaeff;--fern:var(--acc);--forest:var(--ink);--coral:#c4501a;--gold:#a26b00;--card:#fff;--card2:var(--fill);--muted:var(--ink2);--paper:#fff;--display:inherit}
-#v-engineering:has(.eng){max-width:none;padding:0}
-#v-engineering .eng{padding:clamp(28px,4vw,56px) var(--gx) 96px}
-#v-engineering .eng .wrap{max-width:1240px;margin:0 auto}
-#v-engineering .elesson-wrap{padding-top:clamp(20px,2.4vw,32px)}
-#v-engineering h1,#v-engineering h2,#v-engineering h3,#v-engineering h4{font-weight:600;letter-spacing:-.025em;margin:0}
-#v-engineering .eng h2{font-size:clamp(22px,2.3vw,28px)}
-#v-engineering .eng-wait{padding:80px var(--gx);color:var(--ink2)}
-#v-engineering .night{background:var(--night)}
-#v-engineering .card{background:#fff}
-#v-engineering .pad{padding:22px 24px}
-#v-engineering .note{font-size:14px;color:var(--ink2)}
-#v-engineering .btn.small{min-height:36px;padding:0 16px;font-size:14px}
-#v-engineering .btn.ghost{background:transparent}
-#v-engineering .btn:not(.ghost):not(.primary).small,#v-engineering .ecomplete .btn:not(.ghost),#v-engineering .etest-foot .btn:not(.ghost){background:var(--acc);border-color:var(--acc);color:#fff}
-#v-engineering .chip{font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid var(--line2);background:#fff;cursor:pointer;color:var(--ink)}
-#v-engineering .chip:hover{border-color:var(--acc);color:var(--acc)}
-#v-engineering .tag{display:inline-block}
-#v-engineering a{color:inherit}
-#v-engineering .ehero{background:var(--fill);color:var(--ink);border-radius:28px}
-#v-engineering .ehero h1{font-size:clamp(44px,5.6vw,72px);letter-spacing:-.045em;line-height:1.02;margin:12px 0 0}
-#v-engineering .ehero .lead{color:var(--ink2);max-width:46ch}
-#v-engineering .ehero .tag{background:#fff}
-#v-engineering .esearch input{background:#fff;color:var(--ink);border-color:var(--line2)}
-#v-engineering .esearch input::placeholder{color:var(--ink3)}
-#v-engineering .esearch input:focus{border-color:var(--acc);box-shadow:0 0 0 4px var(--acc2)}
-#v-engineering .esearch svg{stroke:var(--ink3)}
-#v-engineering .eres{background:#fff;border-color:var(--line);color:var(--ink)}
-#v-engineering .eres:hover{border-color:var(--acc)}
-#v-engineering .eres-c{color:var(--acc)}
-#v-engineering .eres-s,#v-engineering .eres-w,#v-engineering .eres-st,#v-engineering .eres-none{color:var(--ink2)}
-#v-engineering .estats{background:var(--line);border-radius:20px}
-#v-engineering .estats div{background:#fff}
-#v-engineering .estats dt{color:var(--ink2)}
-#v-engineering .estats dd{color:var(--ink);font-weight:600}
-#v-engineering .ecard{border-radius:22px}
-#v-engineering .ecard:hover,#v-engineering .ecard:focus-visible{transform:none;border-color:var(--line2);box-shadow:0 18px 40px -28px rgba(0,0,0,.35)}
-#v-engineering .erow.open .erow-st{background:var(--acc2);color:var(--acc)}
-#v-engineering .erow.rec .erow-st{background:var(--fill);color:var(--ink2)}
-#v-engineering .erow-n{font-weight:600}
-#v-engineering .elnav,#v-engineering .eltoc{top:20px;max-height:calc(100vh - 120px)}
-#v-engineering .elnav li a.on{background:var(--ink);color:#fff}
-#v-engineering .elmain{border-radius:28px}
-#v-engineering .elhead h1{font-size:clamp(32px,4vw,52px);letter-spacing:-.04em;line-height:1.05}
-#v-engineering .efirst{background:var(--fill);border-left:0;border-radius:20px}
-#v-engineering .eprog{top:12px;background:rgba(255,255,255,.94);backdrop-filter:blur(12px)}
-#v-engineering .elsec{scroll-margin-top:100px}
-#v-engineering .elsec>h2 i{color:var(--ink3);font-weight:500}
-#v-engineering .call.key{border-left:3px solid var(--acc);background:var(--fill)}
-#v-engineering .call.real{background:var(--night)}
-#v-engineering .call.real .call-k{color:#5eaeff}
-#v-engineering .elab-head b{background:#5eaeff;color:#1d1d1f}
-#v-engineering .eslider input{accent-color:#5eaeff}
-#v-engineering .elab-out dd{color:#fff}
-#v-engineering .elab-try b{color:#5eaeff}
-#v-engineering .eopt.ok{background:var(--acc2)}
-#v-engineering .ewhy{background:var(--fill)}
-#v-engineering .ewhy>b{color:var(--acc)}
-#v-engineering .ewatch li::before{background:var(--coral)}
-#v-engineering .etest-wrap{background:rgba(0,0,0,.4);backdrop-filter:blur(6px)}
-#v-engineering .etest{background:#fff;box-shadow:0 30px 80px -30px rgba(0,0,0,.45)}
-#v-engineering .ehint{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-top:18px}
-#v-engineering .ehint h2{font-size:20px!important;margin-bottom:4px}
-#v-engineering .ehint p{margin:0;color:var(--ink2);max-width:70ch}
-@media(max-width:760px){#v-engineering .eng{padding-left:16px;padding-right:16px}}
-#v-engineering svg text:not([stroke]){stroke:none;paint-order:normal}
+#v-courses{--night:#1d1d1f;--lime:#5eaeff;--fern:var(--acc);--forest:var(--ink);--coral:#c4501a;--gold:#a26b00;--card:#fff;--card2:var(--fill);--muted:var(--ink2);--paper:#fff;--display:inherit}
+#v-courses:has(.eng){max-width:none;padding:0}
+#v-courses .eng{padding:clamp(28px,4vw,56px) var(--gx) 96px}
+#v-courses .eng .wrap{max-width:1240px;margin:0 auto}
+#v-courses .elesson-wrap{padding-top:clamp(20px,2.4vw,32px)}
+#v-courses h1,#v-courses h2,#v-courses h3,#v-courses h4{font-weight:600;letter-spacing:-.025em;margin:0}
+#v-courses .eng h2{font-size:clamp(22px,2.3vw,28px)}
+#v-courses .eng-wait{padding:80px var(--gx);color:var(--ink2)}
+#v-courses .night{background:var(--night)}
+#v-courses .card{background:#fff}
+#v-courses .pad{padding:22px 24px}
+#v-courses .note{font-size:14px;color:var(--ink2)}
+#v-courses .btn.small{min-height:36px;padding:0 16px;font-size:14px}
+#v-courses .btn.ghost{background:transparent}
+#v-courses .btn:not(.ghost):not(.primary).small,#v-courses .ecomplete .btn:not(.ghost),#v-courses .etest-foot .btn:not(.ghost){background:var(--acc);border-color:var(--acc);color:#fff}
+#v-courses .chip{font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid var(--line2);background:#fff;cursor:pointer;color:var(--ink)}
+#v-courses .chip:hover{border-color:var(--acc);color:var(--acc)}
+#v-courses .tag{display:inline-block}
+#v-courses a{color:inherit}
+#v-courses .ehero{background:var(--fill);color:var(--ink);border-radius:28px}
+#v-courses .ehero h1{font-size:clamp(44px,5.6vw,72px);letter-spacing:-.045em;line-height:1.02;margin:12px 0 0}
+#v-courses .ehero .lead{color:var(--ink2);max-width:46ch}
+#v-courses .ehero .tag{background:#fff}
+#v-courses .esearch input{background:#fff;color:var(--ink);border-color:var(--line2)}
+#v-courses .esearch input::placeholder{color:var(--ink3)}
+#v-courses .esearch input:focus{border-color:var(--acc);box-shadow:0 0 0 4px var(--acc2)}
+#v-courses .esearch svg{stroke:var(--ink3)}
+#v-courses .eres{background:#fff;border-color:var(--line);color:var(--ink)}
+#v-courses .eres:hover{border-color:var(--acc)}
+#v-courses .eres-c{color:var(--acc)}
+#v-courses .eres-s,#v-courses .eres-w,#v-courses .eres-st,#v-courses .eres-none{color:var(--ink2)}
+#v-courses .estats{background:var(--line);border-radius:20px}
+#v-courses .estats div{background:#fff}
+#v-courses .estats dt{color:var(--ink2)}
+#v-courses .estats dd{color:var(--ink);font-weight:600}
+#v-courses .ecard{border-radius:22px}
+#v-courses .ecard:hover,#v-courses .ecard:focus-visible{transform:none;border-color:var(--line2);box-shadow:0 18px 40px -28px rgba(0,0,0,.35)}
+#v-courses .erow.open .erow-st{background:var(--acc2);color:var(--acc)}
+#v-courses .erow.rec .erow-st{background:var(--fill);color:var(--ink2)}
+#v-courses .erow-n{font-weight:600}
+#v-courses .elnav,#v-courses .eltoc{top:20px;max-height:calc(100vh - 120px)}
+#v-courses .elnav li a.on{background:var(--ink);color:#fff}
+#v-courses .elmain{border-radius:28px}
+#v-courses .elhead h1{font-size:clamp(32px,4vw,52px);letter-spacing:-.04em;line-height:1.05}
+#v-courses .efirst{background:var(--fill);border-left:0;border-radius:20px}
+#v-courses .eprog{top:12px;background:rgba(255,255,255,.94);backdrop-filter:blur(12px)}
+#v-courses .elsec{scroll-margin-top:100px}
+#v-courses .elsec>h2 i{color:var(--ink3);font-weight:500}
+#v-courses .call.key{border-left:3px solid var(--acc);background:var(--fill)}
+#v-courses .call.real{background:var(--night)}
+#v-courses .call.real .call-k{color:#5eaeff}
+#v-courses .elab-head b{background:#5eaeff;color:#1d1d1f}
+#v-courses .eslider input{accent-color:#5eaeff}
+#v-courses .elab-out dd{color:#fff}
+#v-courses .elab-try b{color:#5eaeff}
+#v-courses .eopt.ok{background:var(--acc2)}
+#v-courses .ewhy{background:var(--fill)}
+#v-courses .ewhy>b{color:var(--acc)}
+#v-courses .ewatch li::before{background:var(--coral)}
+#v-courses .etest-wrap{background:rgba(0,0,0,.4);backdrop-filter:blur(6px)}
+#v-courses .etest{background:#fff;box-shadow:0 30px 80px -30px rgba(0,0,0,.45)}
+#v-courses .ehint{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-top:18px}
+#v-courses .ehint h2{font-size:20px!important;margin-bottom:4px}
+#v-courses .ehint p{margin:0;color:var(--ink2);max-width:70ch}
+@media(max-width:760px){#v-courses .eng{padding-left:16px;padding-right:16px}}
+#v-courses svg text:not([stroke]){stroke:none;paint-order:normal}
 /* polish: Lagrangian's black headings, calm callouts, compact progress */
-#v-engineering .ecourse h1{font-size:clamp(40px,5vw,64px);line-height:1.03;letter-spacing:-.045em;margin:0 0 6px;max-width:14ch}
-#v-engineering .ecourse .lead{color:var(--ink2);margin:10px 0 18px}
-#v-engineering .ereq h2{font-size:20px!important;margin:26px 0 12px}
-#v-engineering .estage>h2{color:var(--ink);font-size:22px}
-#v-engineering .erow-n{background:var(--fill);color:var(--ink2)}
-#v-engineering .erow.ok .erow-n{background:var(--acc)}
-#v-engineering .erow-real{font-weight:500}
-#v-engineering .erow:hover,#v-engineering .erow:focus-visible{border-color:var(--line2)}
-#v-engineering .ehow-list li::before{color:var(--ink3);font-weight:500}
-#v-engineering .emini li svg{background:var(--acc)}
-#v-engineering .efirst h2{color:var(--ink)!important;font-size:13px!important;font-weight:600;letter-spacing:0}
-#v-engineering .ewatch li{background:var(--fill);border:0}
-#v-engineering .ewatch li::before{width:8px;height:8px;top:21px;left:20px;content:"";background:var(--coral)}
-#v-engineering .ewatch li{padding-left:40px}
-#v-engineering .call.watch{background:var(--fill);border:0;border-left:3px solid var(--coral)}
-#v-engineering .call.def{background:#fff}
-#v-engineering .call-k{letter-spacing:0}
-#v-engineering .wex{border-color:var(--line2)}
-#v-engineering .wex h4 i{color:var(--ink3);font-weight:500}
-#v-engineering .wex h4{font-size:19px}
-#v-engineering .eform .katex-display>.katex{text-align:left}
-#v-engineering .eform{padding:14px 20px}
-#v-engineering .eprog{top:10px;padding:8px 10px 8px 20px;gap:8px 16px;border-radius:999px;background:#fff;border-color:var(--line);box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
-#v-engineering .eprog div:first-child{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:2px 10px;min-width:0}
-#v-engineering .eprog b{font-size:14px;white-space:nowrap}
-#v-engineering .eprog .emeter{max-width:180px}
-#v-engineering .eprog .btn{min-height:32px;border:1px solid var(--line2)}
-#v-engineering .eltoc>.btn{margin-left:0;border:1px solid var(--line2)}
-#v-engineering .eltoc b{font-weight:600;color:var(--ink)}
-#v-engineering .elnav-c{font-weight:600}
-#v-engineering .elsec>h2{font-size:clamp(24px,2.4vw,30px);letter-spacing:-.03em}
-#v-engineering .elsec h4.sub{font-size:19px;letter-spacing:-.02em}
-#v-engineering .etable th{font-weight:600}
-#v-engineering .eterms dt{font-weight:600}
-#v-engineering .eq-top b{font-weight:600}
-#v-engineering .estats dd{letter-spacing:-.04em}
-@media(max-width:760px){#v-engineering .eprog{position:static;border-radius:18px;padding:12px 14px 12px 18px}#v-engineering .eprog .emeter{display:none}}
+#v-courses .ecourse h1{font-size:clamp(40px,5vw,64px);line-height:1.03;letter-spacing:-.045em;margin:0 0 6px;max-width:14ch}
+#v-courses .ecourse .lead{color:var(--ink2);margin:10px 0 18px}
+#v-courses .ereq h2{font-size:20px!important;margin:26px 0 12px}
+#v-courses .estage>h2{color:var(--ink);font-size:22px}
+#v-courses .erow-n{background:var(--fill);color:var(--ink2)}
+#v-courses .erow.ok .erow-n{background:var(--acc)}
+#v-courses .erow-real{font-weight:500}
+#v-courses .erow:hover,#v-courses .erow:focus-visible{border-color:var(--line2)}
+#v-courses .ehow-list li::before{color:var(--ink3);font-weight:500}
+#v-courses .emini li svg{background:var(--acc)}
+#v-courses .efirst h2{color:var(--ink)!important;font-size:13px!important;font-weight:600;letter-spacing:0}
+#v-courses .ewatch li{background:var(--fill);border:0}
+#v-courses .ewatch li::before{width:8px;height:8px;top:21px;left:20px;content:"";background:var(--coral)}
+#v-courses .ewatch li{padding-left:40px}
+#v-courses .call.watch{background:var(--fill);border:0;border-left:3px solid var(--coral)}
+#v-courses .call.def{background:#fff}
+#v-courses .call-k{letter-spacing:0}
+#v-courses .wex{border-color:var(--line2)}
+#v-courses .wex h4 i{color:var(--ink3);font-weight:500}
+#v-courses .wex h4{font-size:19px}
+#v-courses .eform .katex-display>.katex{text-align:left}
+#v-courses .eform{padding:14px 20px}
+#v-courses .eprog{top:10px;padding:8px 10px 8px 20px;gap:8px 16px;border-radius:999px;background:#fff;border-color:var(--line);box-shadow:0 10px 30px -18px rgba(0,0,0,.35)}
+#v-courses .eprog div:first-child{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:2px 10px;min-width:0}
+#v-courses .eprog b{font-size:14px;white-space:nowrap}
+#v-courses .eprog .emeter{max-width:180px}
+#v-courses .eprog .btn{min-height:32px;border:1px solid var(--line2)}
+#v-courses .eltoc>.btn{margin-left:0;border:1px solid var(--line2)}
+#v-courses .eltoc b{font-weight:600;color:var(--ink)}
+#v-courses .elnav-c{font-weight:600}
+#v-courses .elsec>h2{font-size:clamp(24px,2.4vw,30px);letter-spacing:-.03em}
+#v-courses .elsec h4.sub{font-size:19px;letter-spacing:-.02em}
+#v-courses .etable th{font-weight:600}
+#v-courses .eterms dt{font-weight:600}
+#v-courses .eq-top b{font-weight:600}
+#v-courses .estats dd{letter-spacing:-.04em}
+@media(max-width:760px){#v-courses .eprog{position:static;border-radius:18px;padding:12px 14px 12px 18px}#v-courses .eprog .emeter{display:none}}
 /* lesson links in Hamilton's answers */
 .md a.lnk-eng{color:var(--acc);text-decoration:none;font-weight:500}
 .md a.lnk-eng:hover{text-decoration:underline}
+
+#v-courses .elnav ol>li{flex:none}

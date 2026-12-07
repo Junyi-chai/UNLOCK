@@ -1,5 +1,5 @@
 /* Engineering for Lagrangian: university-level courses for students who want to go beyond school.
-   Routes: #engineering (all courses), #engineering/<course>, #engineering/<course>/<lesson>. Lesson data is built from content/eng by
+   Routes: #courses (all courses), #courses/<course>, #courses/<course>/<lesson>. Lesson data is built from content/eng by
    tools/build-eng.js into eng/index.js (the list, loaded on first visit) and eng/<course>.js (loaded on demand).
    Every course and lesson is open. Each one recommends the lessons it builds on, and a short test lets a student show they already know one;
    a lesson is done when at least 70% of its marked questions are right. Progress stays on this device. */
@@ -9,7 +9,7 @@
   // the page passes in its toast, confirm box and saved state through LgEng.init; these work without it too
   const B = { toast: t => console.log(t), confirm: (t, b) => Promise.resolve(window.confirm(t + '\n' + b)), state: null, save: null, changed: null };
   const toast = t => B.toast(t);
-  const R0 = '#engineering', HP = 'engineering';
+  const R0 = '#courses', HP = 'courses';
   const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const KEY = 'unlock-eng-v1', PASS = 0.7;
   // progress lives in the page's saved state (so it follows the student's account) or, without it, on this device
@@ -62,7 +62,7 @@
     arrow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
   };
   const coverOf = c => c.cover || `<ol class="ecover-list" aria-hidden="true">${c.topics.map(t => `<li>${esc(short(t.title))}</li>`).join('')}</ol>`;
-  const needList = ks => ks.map(k => `<a href="#engineering/${k}">${esc(titleOf(k))}</a>`).join(', ');
+  const needList = ks => ks.map(k => `<a href="#courses/${k}">${esc(titleOf(k))}</a>`).join(', ');
 
   /* ---------- search: find the lesson for what a student is building or stuck on ---------- */
   const STOP = new Set('a an and are as at be but by can do does for from get got how i if in is it its make making me my need of on or so that the this to too use using want what when where which why will with you your build building built wont doesnt dont keeps keep help'.split(' '));
@@ -84,16 +84,16 @@
     return out.sort((a, b) => b.s - a.s).slice(0, n);
   }
   const resultRow = r => { const m = missing(r.c, r.t);
-    return `<a class="eres" href="#engineering/${r.c.id}/${r.t.id}"><span class="eres-c">${esc(r.c.title)}</span><b>${esc(r.t.title)}</b><span class="eres-s">${esc(r.t.summary)}</span>${r.why ? `<span class="eres-w">${esc(r.why)}</span>` : ''}<span class="eres-st">${done(K(r.c.id, r.t.id)) ? ICON.tick + 'Done' : m.length ? 'Recommended first: ' + esc(titleOf(m[0])) + (m.length > 1 ? ` and ${m.length - 1} more` : '') : 'Ready for you'}</span></a>`; };
+    return `<a class="eres" href="#courses/${r.c.id}/${r.t.id}"><span class="eres-c">${esc(r.c.title)}</span><b>${esc(r.t.title)}</b><span class="eres-s">${esc(r.t.summary)}</span>${r.why ? `<span class="eres-w">${esc(r.why)}</span>` : ''}<span class="eres-st">${done(K(r.c.id, r.t.id)) ? ICON.tick + 'Done' : m.length ? 'Recommended first: ' + esc(titleOf(m[0])) + (m.length > 1 ? ` and ${m.length - 1} more` : '') : 'Ready for you'}</span></a>`; };
 
   /* ---------- pages ---------- */
-  const root = () => $('#v-engineering');
+  const root = () => $('#v-courses');
   async function render() {
     const el = root(); if (!el) return;
     sync();
-    const sub = (location.hash.slice(1).match(/^engineering\/?(.*)$/) || [])[1] || '';
+    const sub = (location.hash.slice(1).match(/^courses\/?(.*)$/) || [])[1] || '';
     if (!IDX) { el.innerHTML = '<div class="wrap eng-wait"><p>Opening the Engineering courses…</p></div>';
-      try { IDX = await getIndex(); } catch (e) { setTimeout(() => { const r = el.querySelector('[data-retry]'); if (r) r.onclick = ev => { ev.preventDefault(); render(); }; }); el.innerHTML = `<div class="wrap eng-wait"><p>The Engineering courses could not be loaded. Check your connection, then <a href="#engineering" data-retry>try again</a>.</p></div>`; return; } }
+      try { IDX = await getIndex(); } catch (e) { setTimeout(() => { const r = el.querySelector('[data-retry]'); if (r) r.onclick = ev => { ev.preventDefault(); render(); }; }); el.innerHTML = `<div class="wrap eng-wait"><p>The Engineering courses could not be loaded. Check your connection, then <a href="#courses" data-retry>try again</a>.</p></div>`; return; } }
     const [cid, tid] = sub.split('/');
     if (cid && C(cid) && tid && T(cid, tid) && T(cid, tid).planned) { toast(`"${short(T(cid, tid).title)}" is still being written. Here is the rest of the course.`); return course(el, C(cid)); }
     if (cid && C(cid) && tid && T(cid, tid)) return lesson(el, C(cid), T(cid, tid));
@@ -111,7 +111,7 @@
         <div class="ehero night">
           <div class="ehero-txt">
             <span class="tag">Go beyond school</span>
-            <h1>Engineering</h1>
+            <h1>Engineering courses</h1>
             <p class="lead">University-level courses for students who want to go further than their school projects. Start with Foundations, then open the field you love. Every lesson ties the theory to real machines, structures and devices, and every question is marked as you go.</p>
             <form class="esearch" id="engSearch" role="search" autocomplete="off">
               ${ICON.search}<input id="engQ" type="search" placeholder="What are you building, or stuck on?" aria-label="Search the Engineering lessons">
@@ -123,11 +123,11 @@
             <div><dt>Worked examples</dt><dd>${sum('examples')}</dd></div><div><dt>Marked questions</dt><dd>${sum('questions')}</dd></div>
           </dl>
         </div>
-        ${last ? (() => { const [c] = last.split('/'), t = byKey(last); return `<a class="econt card" href="#engineering/${last}"><span>Continue where you left off</span><b>${esc(C(c).title)}: ${esc(short(t.title))}</b>${ICON.arrow}</a>`; })() : ''}
+        ${last ? (() => { const [c] = last.split('/'), t = byKey(last); return `<a class="econt card" href="#courses/${last}"><span>Continue where you left off</span><b>${esc(C(c).title)}: ${esc(short(t.title))}</b>${ICON.arrow}</a>`; })() : ''}
         <div class="ehint card"><div><h2>Stuck, or not sure where to start?</h2><p>Ask Hamilton. It knows every lesson here and your progress, can explain a step another way, and can open the right lesson for what you are building.</p></div><button class="btn small" type="button" data-askham>Ask Hamilton</button></div>
         ${found ? `<section class="efound">
           <div class="esec-head"><h2>Start here: Foundations</h2><p>Every field below builds on some of these. We recommend starting here, but every course is open. Already know a topic? Take its short test from any course page.</p></div>
-          <a class="ecard wide" href="#engineering/foundations"><div class="ecover night">${coverOf(found)}</div>
+          <a class="ecard wide" href="#courses/foundations"><div class="ecover night">${coverOf(found)}</div>
             <div class="ebody"><h3>${esc(found.title)}</h3><p>${esc(found.tagline)}</p>
               <ol class="emini">${found.topics.map(t => `<li class="${done(K('foundations', t.id)) ? 'ok' : t.planned ? 'soon' : ''}">${done(K('foundations', t.id)) ? ICON.tick : ''}${esc(short(t.title))}</li>`).join('')}</ol>
               ${meter(found)}</div></a></section>` : ''}
@@ -154,7 +154,7 @@
   function meter(c) { const n = courseDone(c), w = live(c).length, p = Math.round(100 * n / c.topics.length);
     return `<div class="emeter" role="img" aria-label="${n} of ${c.topics.length} lessons done"><i style="width:${p}%"></i></div><span class="emeter-t">${n} of ${c.topics.length} lessons done · ${w < c.topics.length ? `${w} ready, ${c.topics.length - w} being written` : hours(mins(c))}</span>`; }
   function card(c) { const m = courseMissing(c);
-    return `<a class="ecard" href="#engineering/${c.id}"><div class="ecover night">${coverOf(c)}</div>
+    return `<a class="ecard" href="#courses/${c.id}"><div class="ecover night">${coverOf(c)}</div>
       <div class="ebody"><h3>${esc(c.title)}</h3><p>${esc(c.tagline)}</p>
       ${m.length ? `<p class="erec">Recommended first: ${m.map(k => esc(titleOf(k))).join(', ')}</p>` : ''}
       ${meter(c)}</div></a>`; }
@@ -163,10 +163,10 @@
     const m = courseMissing(c), stages = []; c.topics.forEach(t => { const s = stages[stages.length - 1]; if (s && s.name === t.stage) s.list.push(t); else stages.push({ name: t.stage, list: [t] }); });
     let n = 0;
     el.innerHTML = `<div class="eng"><div class="wrap">
-      <nav class="ecrumbs" aria-label="Breadcrumb"><a href="#engineering">Engineering</a><span>/</span><b>${esc(c.title)}</b></nav>
+      <nav class="ecrumbs" aria-label="Breadcrumb"><a href="#courses">Courses</a><span>/</span><b>${esc(c.title)}</b></nav>
       <header class="ecourse">
         <div class="ecourse-txt"><h1>${esc(c.title)}</h1><p class="lead">${esc(c.tagline)}</p><div class="eintro">${c.intro}</div>
-          ${c.requires.length ? `<div class="ereq"><h2>Recommended before you start</h2><ul>${c.requires.map(k => `<li class="${done(k) ? 'ok' : ready(k) ? '' : 'soon'}">${done(k) ? ICON.tick : ''}<a href="#engineering/${k}">Foundations: ${esc(titleOf(k))}</a>${!ready(k) ? '<small>being written</small>' : done(k) ? '' : `<button class="etest-btn" type="button" data-test="${k}">Test out</button>`}</li>`).join('')}</ul>
+          ${c.requires.length ? `<div class="ereq"><h2>Recommended before you start</h2><ul>${c.requires.map(k => `<li class="${done(k) ? 'ok' : ready(k) ? '' : 'soon'}">${done(k) ? ICON.tick : ''}<a href="#courses/${k}">Foundations: ${esc(titleOf(k))}</a>${!ready(k) ? '<small>being written</small>' : done(k) ? '' : `<button class="etest-btn" type="button" data-test="${k}">Test out</button>`}</li>`).join('')}</ul>
             ${m.length ? `<p class="note">The whole course is open now. These are the Foundations lessons it uses. If you already know one, take its short test to mark it done.</p>` : ''}</div>` : ''}
           ${meter(c)}
         </div>
@@ -180,7 +180,7 @@
   }
   function row(c, t, n) { const k = K(c.id, t.id), m = t.prereq.filter(x => ready(x) && !done(x)), st = done(k) ? 'ok' : m.length ? 'rec' : 'open'; // the course page already lists the Foundations it uses
     if (t.planned) return `<div class="erow soon"><b class="erow-n">${n}</b><div class="erow-b"><h3>${esc(t.title)}</h3><p>${esc(t.summary)}</p>${t.prereq.length ? `<span class="erow-m">Builds on ${t.prereq.map(x => esc(titleOf(x))).join(', ')}</span>` : ''}</div><span class="erow-st">Being written</span></div>`;
-    return `<a class="erow ${st}" href="#engineering/${k}"><b class="erow-n">${st === 'ok' ? ICON.tick : n}</b>
+    return `<a class="erow ${st}" href="#courses/${k}"><b class="erow-n">${st === 'ok' ? ICON.tick : n}</b>
       <div class="erow-b"><h3>${esc(t.title)}</h3><p>${esc(t.summary)}</p><span class="erow-real">${esc(t.real)}</span>
       <span class="erow-m">${t.minutes} min · ${plural(t.counts.sections, 'section')} · ${plural(t.counts.examples, 'worked example')} · ${plural(t.counts.questions, 'question')}</span>
       ${st === 'rec' ? `<span class="erow-need">Recommended first: ${m.map(x => esc(titleOf(x))).join(', ')}</span>` : ''}</div>
@@ -191,18 +191,18 @@
   async function lesson(el, c, t) {
     const k = K(c.id, t.id), m = missing(c, t), idx = c.topics.indexOf(t), prev = c.topics.slice(0, idx).reverse().find(x => !x.planned), next = c.topics.slice(idx + 1).find(x => !x.planned);
     el.innerHTML = '<div class="wrap eng-wait"><p>Opening the lesson…</p></div>';
-    let D; try { D = (await getCourse(c.id))[t.id]; } catch (e) { el.innerHTML = `<div class="wrap eng-wait"><p>This lesson could not be loaded. <a href="#engineering/${c.id}">Back to ${esc(c.title)}</a></p></div>`; return; }
+    let D; try { D = (await getCourse(c.id))[t.id]; } catch (e) { el.innerHTML = `<div class="wrap eng-wait"><p>This lesson could not be loaded. <a href="#courses/${c.id}">Back to ${esc(c.title)}</a></p></div>`; return; }
     try { await getExpr(); } catch (e) { }
     if (location.hash.slice(1) !== HP + '/' + k) return; // the student moved on while it loaded
     S.last = k; save();
     const qs = D.questions, marked = qs.filter(q => q.type !== 'open'), heads = D.sections.map(s => s.title);
     const toc = [...heads.map((h, i) => [`s${i + 1}`, h]), ['lab', 'Explore it'], ['formulas', 'Formulas to know'], ['watch', 'Watch out'], ['questions', `Check yourself (${qs.length})`], ['terms', 'Key terms']];
     el.innerHTML = `<div class="eng elesson-wrap"><div class="elesson">
-      <aside class="elnav" aria-label="${esc(c.title)} lessons"><a class="elnav-c" href="#engineering/${c.id}">${esc(c.title)}</a>
-        <ol>${c.topics.map((x, i) => { const kk = K(c.id, x.id), st = done(kk) ? 'ok' : ''; if (x.planned) return `<li><span class="soon" title="Being written"><i>${i + 1}</i>${esc(short(x.title))}</span></li>`; return `<li><a class="${x === t ? 'on' : ''} ${st}" href="#engineering/${kk}"><i>${st === 'ok' ? ICON.tick : i + 1}</i>${esc(short(x.title))}</a></li>`; }).join('')}</ol>
-        <a class="elnav-all" href="#engineering">All courses</a></aside>
+      <aside class="elnav" aria-label="${esc(c.title)} lessons"><a class="elnav-c" href="#courses/${c.id}">${esc(c.title)}</a>
+        <ol>${c.topics.map((x, i) => { const kk = K(c.id, x.id), st = done(kk) ? 'ok' : ''; if (x.planned) return `<li><span class="soon" title="Being written"><i>${i + 1}</i>${esc(short(x.title))}</span></li>`; return `<li><a class="${x === t ? 'on' : ''} ${st}" href="#courses/${kk}"><i>${st === 'ok' ? ICON.tick : i + 1}</i>${esc(short(x.title))}</a></li>`; }).join('')}</ol>
+        <a class="elnav-all" href="#courses">All courses</a></aside>
       <article class="elmain">
-        <nav class="ecrumbs" aria-label="Breadcrumb"><a href="#engineering">Engineering</a><span>/</span><a href="#engineering/${c.id}">${esc(c.title)}</a><span>/</span><b>Lesson ${idx + 1}</b></nav>
+        <nav class="ecrumbs" aria-label="Breadcrumb"><a href="#courses">Courses</a><span>/</span><a href="#courses/${c.id}">${esc(c.title)}</a><span>/</span><b>Lesson ${idx + 1}</b></nav>
         <header class="elhead"><span class="tag">${esc(t.stage)}</span><h1>${esc(t.title)}</h1>
           <p class="elmeta">${t.minutes} min · ${plural(D.sections.length, 'section')} · ${plural(t.counts.examples, 'worked example')} · ${plural(qs.length, 'question')} · live lab</p></header>
         <div class="efirst"><h2>First look</h2>${D.first}<p class="efirst-real"><b>Real world:</b> ${esc(t.real)}</p></div>
@@ -217,7 +217,7 @@
           <ol class="eqs" id="elQs"></ol>
           <div class="ecomplete card" id="elDone"></div></section>
         <section class="elsec" id="terms"><h2>Key terms</h2><dl class="eterms">${D.terms.map(x => `<div><dt>${esc(x.term)}</dt><dd>${x.def}</dd></div>`).join('')}</dl></section>
-        <nav class="eprevnext">${prev ? `<a href="#engineering/${K(c.id, prev.id)}"><span>Previous</span><b>${esc(short(prev.title))}</b></a>` : '<span></span>'}${next ? `<a class="nx" href="#engineering/${K(c.id, next.id)}"><span>Next</span><b>${esc(short(next.title))}</b></a>` : `<a class="nx" href="#engineering/${c.id}"><span>Back to</span><b>${esc(c.title)}</b></a>`}</nav>
+        <nav class="eprevnext">${prev ? `<a href="#courses/${K(c.id, prev.id)}"><span>Previous</span><b>${esc(short(prev.title))}</b></a>` : '<span></span>'}${next ? `<a class="nx" href="#courses/${K(c.id, next.id)}"><span>Next</span><b>${esc(short(next.title))}</b></a>` : `<a class="nx" href="#courses/${c.id}"><span>Back to</span><b>${esc(c.title)}</b></a>`}</nav>
       </article>
       ${`<aside class="eltoc" aria-label="In this lesson"><b>In this lesson</b><ol>${toc.map(([id, h]) => `<li><button type="button" data-go="${id}">${esc(h)}</button></li>`).join('')}</ol>
         <button class="btn small ghost" type="button" data-go="questions">Jump to the questions</button></aside>`}
@@ -237,7 +237,7 @@
   // what we recommend knowing first, with a way to show you already do
   function recBox(m, c) {
     return `<div class="erecbox"><div><b>Recommended first</b><p>This lesson builds on ${needList(m)}. You can read it now. If you already know ${m.length > 1 ? 'those topics' : 'that topic'}, take a short test to mark ${m.length > 1 ? 'them' : 'it'} done.</p></div>
-      <div class="erecbox-b">${m.slice(0, 3).map(k => `<button class="etest-btn" type="button" data-test="${k}">Test out of ${esc(titleOf(k))}</button>`).join('')}${m.length > 3 ? `<a class="elink" href="#engineering/${c.id}">The other ${m.length - 3} on the course page</a>` : ''}</div></div>`;
+      <div class="erecbox-b">${m.slice(0, 3).map(k => `<button class="etest-btn" type="button" data-test="${k}">Test out of ${esc(titleOf(k))}</button>`).join('')}${m.length > 3 ? `<a class="elink" href="#courses/${c.id}">The other ${m.length - 3} on the course page</a>` : ''}</div></div>`;
   }
   function wireTests(scope, after) { scope.querySelectorAll('[data-test]').forEach(b => b.addEventListener('click', () => testOut(b.dataset.test, after))); }
 
@@ -269,7 +269,7 @@
       if (n < pick.length) { foot.innerHTML = `<span>${n} of ${pick.length} answered · ${right} right</span>`; return; }
       if (right >= need) { S.done[k] = S.done[k] || Date.now(); S.tested = S.tested || {}; S.tested[k] = true; save();
         foot.innerHTML = `<div><b>Passed: ${right} of ${pick.length}</b><p>${esc(short(t.title))} now counts as done.</p></div><button class="btn" type="button" data-close>Carry on</button>`; }
-      else foot.innerHTML = `<div><b>${right} of ${pick.length} right</b><p>You needed ${need}. Working through the lesson is the quickest way to fill the gaps.</p></div><a class="btn ghost" href="#engineering/${k}" data-close>Go to the lesson</a><button class="elink" type="button" data-close>Close</button>`;
+      else foot.innerHTML = `<div><b>${right} of ${pick.length} right</b><p>You needed ${need}. Working through the lesson is the quickest way to fill the gaps.</p></div><a class="btn ghost" href="#courses/${k}" data-close>Go to the lesson</a><button class="elink" type="button" data-close>Close</button>`;
       foot.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => { close(); if (after && b.tagName === 'BUTTON') after(); })); };
     pick.forEach((q, i) => { const li = wrap.querySelector(`[data-i="${i}"]`);
       if (q.type === 'mcq') li.querySelectorAll('.eopt').forEach(b => b.addEventListener('click', () => { if (i in ans) return; const j = +b.dataset.j;
@@ -326,7 +326,7 @@
   }
   const openKeys = () => IDX.disciplines.flatMap(c => c.topics.filter(t => !t.planned && !missing(c, t).length).map(t => K(c.id, t.id)));
   function unlockedBy(k) { const opened = []; IDX.disciplines.forEach(c => c.topics.forEach(t => { if (!t.planned && (t.prereq.includes(k) || c.requires.includes(k)) && !missing(c, t).length && !done(K(c.id, t.id))) opened.push(K(c.id, t.id)); }));
-    return opened.length ? `Ready for you now: ${opened.slice(0, 4).map(x => `<a href="#engineering/${x}">${esc(byKey(x).title.split(':')[0])}</a> (${esc(C(x.split('/')[0]).title)})`).join(', ')}${opened.length > 4 ? ` and ${opened.length - 4} more` : ''}.` : 'Well done. Your progress is saved.'; }
+    return opened.length ? `Ready for you now: ${opened.slice(0, 4).map(x => `<a href="#courses/${x}">${esc(byKey(x).title.split(':')[0])}</a> (${esc(C(x.split('/')[0]).title)})`).join(', ')}${opened.length > 4 ? ` and ${opened.length - 4} more` : ''}.` : 'Well done. Your progress is saved.'; }
   function refreshNav() { const a = $('.elnav'); if (!a) return; const sub = location.hash.slice(HP.length + 2).split('/'), c = C(sub[0]); if (!c) return;
     a.querySelectorAll('li').forEach((li, i) => { const x = li.querySelector('a'), t = c.topics[i]; if (!x || !t) return; const kk = K(c.id, t.id); if (done(kk)) { x.classList.add('ok'); x.classList.remove('locked'); x.querySelector('i').innerHTML = ICON.tick; } }); }
 
@@ -384,11 +384,11 @@
   window.LgEng = {
     init(o) { Object.assign(B, o || {}); if (!this._pre) { this._pre = 1; setTimeout(() => ensure().catch(() => { }), 1200);
       // a lesson link in Hamilton's answer: on a phone, close the panel so the lesson is visible
-      document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('#ham a[href^="#engineering"]'); if (a && innerWidth < 760) { const x = document.getElementById('hamX'); if (x) x.click(); } }); } },
+      document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('#ham a[href^="#courses"]'); if (a && innerWidth < 760) { const x = document.getElementById('hamX'); if (x) x.click(); } }); } },
     // a short text for the site's other AI prompts
     brief() {
-      if (!IDX) { ensure().catch(() => { }); return 'Courses: ' + COURSES + '. Lesson keys are still loading; point the student to the Engineering tab (#engineering).'; }
-      return IDX.disciplines.map(c => `${c.title}: ${c.topics.filter(t => !t.planned).map(t => `[${short(t.title)}](#engineering/${K(c.id, t.id)})`).join(', ')}`).join('\n');
+      if (!IDX) { ensure().catch(() => { }); return 'Courses: ' + COURSES + '. Lesson keys are still loading; point the student to the Courses tab (#courses).'; }
+      return IDX.disciplines.map(c => `${c.title}: ${c.topics.filter(t => !t.planned).map(t => `[${short(t.title)}](#courses/${K(c.id, t.id)})`).join(', ')}`).join('\n');
     },
     render,
     load: () => ensure().catch(() => null),
@@ -396,9 +396,9 @@
     context() {
       if (!IDX) { ensure().catch(() => { }); return { note: 'The Engineering course list is still loading.' }; }
       sync();
-      const h = location.hash.slice(1), m = h.match(/^engineering\/([^/]+)\/([^/]+)/), open = m && T(m[1], m[2]) ? K(m[1], m[2]) : null;
+      const h = location.hash.slice(1), m = h.match(/^courses\/([^/]+)\/([^/]+)/), open = m && T(m[1], m[2]) ? K(m[1], m[2]) : null;
       return {
-        about: 'University-level Engineering courses in the Engineering tab: Foundations first, then nine fields. Every lesson has notes, worked examples, a live lab and marked questions; 70% right completes it. Everything is open; each lesson recommends what to know first.',
+        about: 'University-level Engineering courses in the Courses tab: Foundations first, then nine fields. Every lesson has notes, worked examples, a live lab and marked questions; 70% right completes it. Everything is open; each lesson recommends what to know first.',
         lessonOnScreen: open ? `${open} | ${C(m[1]).title}: ${byKey(open).title}` : null,
         lastOpened: S.last && byKey(S.last) ? S.last : null,
         done: Object.keys(S.done).filter(k => byKey(k)).map(k => `${k} ${titleOf(k)}`),
