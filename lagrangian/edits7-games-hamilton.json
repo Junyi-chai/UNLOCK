@@ -1,0 +1,7 @@
+[
+ {"old_text":"<link rel=\"stylesheet\" href=\"make-games.css\">","new_text":"<link rel=\"stylesheet\" href=\"make-games.css\">\n<link rel=\"stylesheet\" href=\"spark-learn.css\">"},
+ {"old_text":"<script src=\"spark-bio.js\"></script>","new_text":"<script src=\"spark-bio.js\"></script>\n<script src=\"spark-learn.js\"></script>"},
+ {"old_text":"const QP={overview:","new_text":"const QP={games:['What should I practise today?','Explain the idea behind my last mistake'],overview:"},
+ {"old_text":"courses:window.LgEng?.context()||null,","new_text":"courses:window.LgEng?.context()||null,\n      games:window.LgGames?.context()||null,"},
+ {"old_text":"The Games tab has twenty short learning games in maths, physics, chemistry and biology.","new_text":"The Games tab has twenty short learning games in maths, physics, chemistry and biology. \"games\" in the data lists them as \"id | subject | title | skill\", with the student's results, recent mistakes and the games due for review.\n- When a question touches a game's topic, you may suggest it as [Game title](#games/id), with an id from that list. When games are due, suggest [today's practice](#games).\n- When the student asks about a mistake from a game, explain the idea behind it, then give one similar question and let them try it before you give the answer."}
+]

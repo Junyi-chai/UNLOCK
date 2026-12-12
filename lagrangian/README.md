@@ -31,3 +31,15 @@ page change; `eng-lg.js` and the CSS are scoped to `#v-courses` so they never to
 
 - Recall checks now take their cues from four sources: bold ideas, key-idea boxes, sub-headings, and the lesson's key terms used in the section. Derivation steps and labels such as "Step 1" are left out. Coverage rose from 63% to 93% of sections across all 10 courses. The rest are short sections made mostly of worked examples.
 - Written-answer questions in the review show a text box, the mark scheme and a self-check, instead of a number box.
+
+## Games tab study tools (12 Dec 2026)
+
+`spark-learn.js` and `spark-learn.css` sit on top of the twenty Spark games without changing the game files (they wrap each game's `init` and `update`). `edits7-games-hamilton.json` holds the page edits that load them and give Hamilton the games data.
+
+- Warm-up guess on each game's start screen (pretesting).
+- During play: every mistake is logged with the game's own message, plus the rule where the game does not say it. A Pause button, also P or Esc, pauses the game. Screen shake is off for reduced motion.
+- After play, under the game: the percentage right, your mistakes, "say the rule in your own words" before you see it, a 3-question quick check with sure-or-guessing confidence, and the next review date.
+- Spaced replays: a game comes back after 1, 3, 7, 14, 30 or 60 days, and tomorrow if it went badly.
+- Hub: "Today's practice", with due games and an 8-question review that mixes the subjects. Each game card shows its accuracy and review date. There is also a research section and a comparison table.
+- On phones, the start and end screens sit under the canvas instead of being clipped.
+- `window.LgGames.context()` feeds Hamilton the results, recent mistakes and the games that are due.

@@ -1,0 +1,87 @@
+/* Games tab study tools (spark-learn.js). Scoped to #v-games; the games' own styles live in make-games.css. */
+#v-games .sl-plan{margin-top:22px;padding:20px 22px;border:1px solid var(--line);border-radius:18px;background:#fff;display:grid;gap:8px}
+#v-games .sl-pt{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px}
+#v-games .sl-plan h2,#v-games .sl-deb h2,#v-games .sl-how h2{font-size:22px}
+#v-games .sl-stat,#v-games .sl-hint,#v-games .sl-cite,#v-games .sl-note,#v-games .sl-qn,#v-games .sl-from,#v-games .sl-quiet{color:var(--ink2);font-size:14px}
+#v-games .sl-plan p,#v-games .sl-deb p{max-width:72ch}
+#v-games .sl-due{display:inline-block;margin:2px 4px 2px 0;padding:3px 11px;border-radius:999px;background:var(--acc2);color:#004a99;font-size:14px;font-weight:500}
+#v-games .sl-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+#v-games :is(.sl-plan,.sl-deb) .btn.ghost{border:1px solid var(--line2)}
+#v-games .sl-card{font-size:13px;color:#a1a1a6;margin-top:2px}
+#v-games .sl-card.due{color:#8fc2ff}
+/* quiz */
+#v-games .sl-quiz{margin-top:8px;padding:18px 0 0;border-top:1px solid var(--line);display:grid;gap:12px}
+#v-games .sl-qt{font-size:18px;font-weight:600;line-height:1.4}
+#v-games .sl-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px}
+#v-games .sl-opt{font:inherit;text-align:left;padding:11px 14px;border-radius:12px;border:1.5px solid var(--line2);background:#fff;color:var(--ink);cursor:pointer;line-height:1.35}
+#v-games .sl-opt:hover:not(:disabled){border-color:var(--acc)}
+#v-games .sl-opt[aria-pressed=true]{border-color:var(--acc);background:var(--acc2)}
+#v-games .sl-opt.ok{border-color:#1e7a35;background:#eaf6ec}
+#v-games .sl-opt.no{border-color:#b3261e;background:#fbecea}
+#v-games .sl-opt:disabled{cursor:default;color:var(--ink)}
+#v-games .sl-opt:focus-visible,#v-games .sl-plan a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#v-games .sl-check{display:flex;flex-wrap:wrap;gap:10px}
+#v-games .sl-fb{display:grid;gap:8px}
+#v-games .sl-fb:empty{display:none}
+#v-games .sl-fb .btn{justify-self:start}
+#v-games .sl-res{font-weight:600}
+#v-games .sl-res.ok{color:#1e7a35}
+#v-games .sl-res.no{color:#b3261e}
+#v-games .sl-hyper{padding:10px 14px;border-radius:12px;background:#fff7e6;border:1px solid #f3d9a4;font-size:15px}
+#v-games .sl-end{gap:8px}
+#v-games .sl-end .btn{justify-self:start}
+/* debrief under the game */
+#v-games .sl-deb{max-width:1180px;margin:18px auto 0;padding:22px;border:1px solid var(--line);border-radius:18px;background:#fff;display:grid;gap:16px;scroll-margin-top:16px}
+#v-games .sl-dhead{display:grid;gap:6px}
+#v-games .sl-score b{font-size:22px;color:var(--acc)}
+#v-games .sl-next{color:var(--ink2)}
+#v-games .sl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+#v-games .sl-box{padding:16px;border-radius:14px;background:var(--fill);display:grid;gap:8px;align-content:start}
+#v-games .sl-box h3{font-size:17px}
+#v-games .sl-mist{margin:0;padding-left:20px;display:grid;gap:6px;font-size:15px}
+#v-games .sl-n{color:var(--ink2);font-size:13px}
+#v-games .sl-box textarea{min-height:64px;font-size:15px}
+#v-games .sl-box .btn{justify-self:start}
+#v-games .sl-rule{padding:10px 14px;border-radius:12px;background:#fff;border:1px solid var(--line);font-weight:500}
+#v-games .sl-deb .sl-quiz{border-top:0;padding-top:0}
+/* warm-up on the game's start screen */
+#v-games .sl-warm{width:100%;display:grid;gap:8px;padding:12px;border-radius:14px;background:var(--fill);text-align:left}
+#v-games .sl-wl{font-size:13px;font-weight:600;color:var(--ink2)}
+#v-games .sl-wq{font-weight:600;font-size:15px;line-height:1.35}
+#v-games .sl-wo{display:flex;flex-wrap:wrap;gap:6px}
+#v-games .sl-wo .sl-opt{padding:7px 11px;font-size:14px;border-radius:10px}
+#v-games .sl-wf{font-size:14px;color:var(--ink2)}
+#v-games .sl-wf:empty{display:none}
+/* the game's own start and end screens: scroll when they are taller than the stage, and sit under the canvas on phones */
+#v-games .sp-over{overflow:auto;place-items:start center}
+#v-games .sp-over .sp-panel{margin-block:auto}
+@media(max-width:700px){#v-games .sp-over{position:static;backdrop-filter:none;padding:12px}#v-games .sp-over .sp-panel{max-width:none;width:100%}}
+/* pause */
+#v-games .sl-barr{display:flex;gap:8px}
+#v-games .sl-pause{position:absolute;inset:0;display:grid;place-items:center;background:rgba(8,14,30,.6)}
+#v-games .sl-pause>div{display:grid;gap:12px;justify-items:center;padding:20px 28px;border-radius:18px;background:#fff}
+#v-games .sl-pause p{font-size:22px;font-weight:600}
+/* how the games teach, and the comparison */
+#v-games .sl-how{margin-top:40px;display:grid;gap:14px}
+#v-games .sl-lead{color:var(--ink2);max-width:70ch}
+#v-games .sl-hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+#v-games .sl-hgrid>div{padding:16px;border:1px solid var(--line);border-radius:14px;background:#fff;display:grid;gap:6px;align-content:start}
+#v-games .sl-hgrid h3{font-size:16px}
+#v-games .sl-hgrid p{font-size:14.5px;line-height:1.5}
+#v-games .sl-h2b{margin-top:16px}
+#v-games .sl-twrap{overflow-x:auto}
+#v-games .sl-cmp{width:100%;border-collapse:collapse;font-size:14.5px;background:#fff;border:1px solid var(--line);border-radius:14px}
+#v-games .sl-cmp th,#v-games .sl-cmp td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+#v-games .sl-cmp thead th{font-weight:600}
+#v-games .sl-cmp tbody th{font-weight:500;width:30%}
+#v-games .sl-cmp td.y{color:#1e7a35;font-weight:500}
+#v-games .sl-cmp td:nth-child(2){background:var(--acc2)}
+@media(max-width:700px){
+  #v-games .sl-cmp thead{display:none}
+  #v-games .sl-cmp,#v-games .sl-cmp tbody,#v-games .sl-cmp tr,#v-games .sl-cmp th,#v-games .sl-cmp td{display:block;width:auto}
+  #v-games .sl-cmp tr{padding:10px 0;border-bottom:1px solid var(--line)}
+  #v-games .sl-cmp tbody th{border:0;padding:4px 12px 6px;font-weight:600;width:auto}
+  #v-games .sl-cmp td{border:0;padding:3px 12px;display:flex;gap:10px}
+  #v-games .sl-cmp td::before{content:attr(data-l);flex:0 0 42%;color:var(--ink2)}
+  #v-games .sl-cmp td:nth-child(2){background:none}
+}
