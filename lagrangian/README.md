@@ -55,3 +55,12 @@ page change; `eng-lg.js` and the CSS are scoped to `#v-courses` so they never to
 - Competitions: results show 24 at a time with "Show more", which moves focus to the first new card. This list was 23,000 px tall on a phone. Changing a filter starts again at 24.
 - Your chance: the small factor labels are 11.5 px instead of 10.5 px.
 - Preparation, Week review (`edits10-week-review.json`): three short boxes for what got done, what got in the way, and an if–then plan for next week (implementation intentions, Gollwitzer and Sheeran 2006). Last week's plan shows at the top. Notes are saved on the device for each week, kept for 8 weeks (`S.prepReview`), and passed to Hamilton as `profile.weekReview`.
+
+## Roadmaps (12 Dec 2026)
+
+`edits11-roadmaps.json` holds the page edits.
+
+- "Next up" card above the timeline: the three open actions due soonest, each with a tick box and an add-to-checklist button, plus a count of what is left and what is overdue. The research behind it: near sub-goals (Bandura and Schunk 1981) and the planning fallacy (Buehler, Griffin and Ross 1994).
+- Actions whose month has passed and that are still open are marked overdue, in red, in "Phases and actions".
+- On phones the lane filter chips scroll in one row instead of taking three.
+- Hamilton's roadmap context lists up to six overdue actions for each roadmap.
