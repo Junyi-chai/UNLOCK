@@ -380,7 +380,7 @@
       return {
         about: 'Twenty short games in the Games tab, five each in maths, physics, chemistry and biology. After each game the student sees their mistakes and the rule, can take a quick check, and the game comes back for spaced review. Link a game as [Title](#games/id) and the review as [today\'s practice](#games).',
         list: SP.games.map(g => `${g.id} | ${subj(g)} | ${g.title} | ${g.skill}`),
-        onScreen: (location.hash.match(/^#games\/(.+)/) || [])[1] || null,
+        onScreen: (id => game(id) ? id : null)((location.hash.match(/^#games\/(.+)/) || [])[1]),   // only a real game id, never raw text from the link
         played: pl.map(g => { const r = D.g[g.id]; return { id: g.id, title: g.title, plays: r.plays, percentRight: acc(r), recent: r.hist, quizRight: r.qn ? `${r.qr}/${r.qn}` : null, nextReview: r.due ? whenDay(r.due) : null, recentMistakes: (r.mist || []).slice(0, 3).map(x => x.t) }; }),
         dueToday: dueIds().map(id => game(id).title)
       };
