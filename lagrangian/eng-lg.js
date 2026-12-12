@@ -302,7 +302,7 @@
     if (pq) wirePre(k, pq);
     const ws = el.querySelector('[data-wexstep]'); if (ws) ws.onclick = () => { S.wexAll = false; save(); lesson(el, c, t); };
     tryFirst(el, t);
-    recallChecks(el);
+    recallChecks(el, D.terms);
     drawQuestions(k, qs, marked);
     // which section is on screen
     if (spy) spy.disconnect();
@@ -354,20 +354,25 @@
     });
   }
   // after each section: write what you remember, then tick the key ideas you got (free recall)
-  function recallChecks(el) {
+  function recallChecks(el, terms) {
     el.querySelectorAll('.elsec').forEach(sec => {
       if (!/^s\d+$/.test(sec.id)) return;
-      const seen = new Set(), ideas = [];
-      sec.querySelectorAll('b').forEach(b => { if (b.closest('.wex, .call, figure, .etable, table, h2, h4')) return; const t = b.textContent.trim(), key = t.toLowerCase();
-        if (t.length < 3 || t.length > 48 || /[.:,]$/.test(t) || seen.has(key)) return; seen.add(key); ideas.push(b); });
-      if (ideas.length < 3) return;
-      const list = ideas.slice(0, 8), title = (sec.querySelector('h2') || {}).textContent || '';
+      // cues, best first: the section's bold ideas, key-idea boxes, its sub-headings, then the lesson's key terms it uses
+      const seen = new Set(), ideas = [], txt = sec.textContent.toLowerCase();
+      const add = (label, target) => { const t = label.replace(/\s+/g, ' ').trim().replace(/[.:]$/, ''), key = t.toLowerCase();
+        if (t.length < 3 || t.length > 64 || /[,;]$/.test(t) || /^(key idea|in real life|try it|watch out|note|example|set up)$|^(stage|rule|step|case|part) \w+\b/i.test(t) || seen.has(key) || [...seen].some(x => x.includes(key) || key.includes(x))) return; seen.add(key); ideas.push({ t, el: target }); };
+      sec.querySelectorAll('b').forEach(b => { if (b.closest('.wex, figure, .etable, table, h2, h4') || b.classList.contains('call-k')) return; const call = b.closest('.call'); if (call && !call.matches('.key, .def')) return; add(b.textContent, b); });
+      sec.querySelectorAll('h4.sub').forEach(h => add(h.textContent.split(':')[0], h));
+      (terms || []).forEach(x => { const term = x.term.toLowerCase(); if (!txt.includes(term)) return;
+        const where = [...sec.querySelectorAll('p, li')].find(e => !e.closest('.wex, .erecall') && e.textContent.toLowerCase().includes(term)); if (where) add(x.term, where); });
+      if (ideas.length < 2) return;
+      const list = ideas.slice(0, 7), title = (sec.querySelector('h2') || {}).textContent || '';
       const box = document.createElement('div'); box.className = 'erecall';
       box.innerHTML = `<div class="erecall-h"><b>Recall check</b><span>Look away and write the main ideas of this section from memory. Pulling them out of memory makes them stick far better than reading them again.</span></div>
         <button class="btn small ghost" type="button" data-r0>Try it, about a minute</button>
         <div class="erecall-b" hidden><textarea rows="3" placeholder="What do you remember about ${esc(title.replace(/^\d+/, ''))}?" aria-label="What you remember"></textarea>
           <button class="btn small" type="button" data-r1>Compare with the section</button>
-          <div class="erecall-l" hidden><p>Tick the ideas you wrote down.</p><ul>${list.map((b, i) => `<li><label><input type="checkbox" data-i="${i}"> ${esc(b.textContent.trim())}</label><button class="elink" type="button" data-see="${i}">See it</button></li>`).join('')}</ul><p class="erecall-r" aria-live="polite"></p></div></div>`;
+          <div class="erecall-l" hidden><p>Tick the ideas you wrote down.</p><ul>${list.map((b, i) => `<li><label><input type="checkbox" data-i="${i}"> ${esc(b.t)}</label><button class="elink" type="button" data-see="${i}">See it</button></li>`).join('')}</ul><p class="erecall-r" aria-live="polite"></p></div></div>`;
       sec.appendChild(box);
       const body = box.querySelector('.erecall-b'), res = box.querySelector('.erecall-r');
       box.querySelector('[data-r0]').onclick = e => { e.target.remove(); body.hidden = false; body.querySelector('textarea').focus(); };
@@ -375,7 +380,7 @@
       const tally = () => { const n = box.querySelectorAll('input:checked').length;
         res.textContent = n === list.length ? `All ${n}. That section is yours.` : `${n} of ${list.length}. Use "See it" to reread the ones you missed, then try again tomorrow.`; };
       box.querySelectorAll('input[type=checkbox]').forEach(c => c.onchange = tally);
-      box.querySelectorAll('[data-see]').forEach(b => b.onclick = () => { const t = list[+b.dataset.see]; t.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' }); t.classList.add('eflash'); setTimeout(() => t.classList.remove('eflash'), 2400); });
+      box.querySelectorAll('[data-see]').forEach(b => b.onclick = () => { const t = list[+b.dataset.see].el; t.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'center' }); t.classList.add('eflash'); setTimeout(() => t.classList.remove('eflash'), 2400); });
     });
   }
   // what we recommend knowing first, with a way to show you already do
@@ -532,6 +537,16 @@
         card.querySelector('textarea').focus({ preventScroll: true }); return;
       }
       const q = it.q;
+      if (q.type === 'open') {
+        card.innerHTML = `<article class="eqi erv-q"><div class="eq-top"><b>${i + 1}</b><span>Explain, from ${from}</span><em class="eq-res"></em></div><div class="eq-text">${q.text}</div>
+          <textarea rows="4" placeholder="Write your answer, then compare it with the mark scheme" aria-label="Your answer"></textarea><div class="eopen"><button class="btn small ghost" type="button" data-show>Show the mark scheme</button></div>
+          <div class="ewhy" hidden><b>Mark scheme</b>${q.why}</div><div class="erv-next"></div></article>`;
+        typeset(card);
+        card.querySelector('[data-show]').onclick = e => { card.querySelector('.ewhy').hidden = false; const r = e.target.parentNode; r.innerHTML = '<div class="eself"><span>Did you make the main points?</span><button class="chip" type="button" data-y>Yes</button><button class="chip" type="button" data-n>Not yet</button></div>';
+          const fin = ok => { schedule(it.id, ok); save(); r.innerHTML = ''; const li = card.querySelector('.eqi'); li.classList.add(ok ? 'right' : 'wrong'); li.querySelector('.eq-res').textContent = ok ? 'You marked it right' : 'Back tomorrow'; next(ok); };
+          r.querySelector('[data-y]').onclick = () => fin(true); r.querySelector('[data-n]').onclick = () => fin(false); };
+        card.querySelector('textarea').focus({ preventScroll: true }); return;
+      }
       card.innerHTML = `<article class="eqi erv-q"><div class="eq-top"><b>${i + 1}</b><span>From ${from}</span><em class="eq-res"></em></div><div class="eq-text">${q.text}</div>${confRow()}
         ${q.type === 'mcq' ? `<div class="eopts">${q.opts.map((o, j) => `<button type="button" class="eopt" data-j="${j}"><i>${'ABCD'[j]}</i><span>${o.t}</span></button>`).join('')}</div>`
           : `<form class="enum"><input type="text" inputmode="decimal" autocomplete="off" placeholder="Your answer" aria-label="Your answer">${q.unit ? `<span class="eunit">${esc(q.unit)}</span>` : ''}<button class="btn small" type="submit">Check</button><p class="enum-fb" aria-live="polite"></p></form>`}

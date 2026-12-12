@@ -134,7 +134,7 @@
 #v-courses .erecall-l li{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:15px;margin:0}
 #v-courses .erecall-l label{display:flex;align-items:center;gap:8px;cursor:pointer}
 #v-courses .erecall-r{color:var(--ink2);margin-top:8px!important}
-#v-courses b.eflash{background:var(--acc2);border-radius:4px;box-shadow:0 0 0 3px var(--acc2)}
+#v-courses .eflash{background:var(--acc2);border-radius:6px;box-shadow:0 0 0 4px var(--acc2)}
 #v-courses .econf{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 2px;font-size:13.5px;color:var(--ink2)}
 #v-courses .econf span{margin-right:4px}
 #v-courses .econf .chip{font-size:13px;padding:4px 12px}

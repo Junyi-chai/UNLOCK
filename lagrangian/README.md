@@ -26,3 +26,8 @@ page change; `eng-lg.js` and the CSS are scoped to `#v-courses` so they never to
 - **Mixed practice** at `#courses/review/<course>`: 10 questions shuffled across the lessons you have worked on (interleaving).
 - **Hamilton**: an "Ask Hamilton for a hint" button on each question. Hamilton's context includes the review state, and `edits5-hamilton-tutor.json` tells it to hint before giving the answer.
 - **Courses page**: the hub explains the research behind each tool and compares the courses with MIT OpenCourseWare, Khan Academy, Brilliant and Coursera.
+
+### Every course (learn6-every-course.py)
+
+- Recall checks now take their cues from four sources: bold ideas, key-idea boxes, sub-headings, and the lesson's key terms used in the section. Derivation steps and labels such as "Step 1" are left out. Coverage rose from 63% to 93% of sections across all 10 courses. The rest are short sections made mostly of worked examples.
+- Written-answer questions in the review show a text box, the mark scheme and a self-check, instead of a number box.
