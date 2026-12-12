@@ -13,3 +13,16 @@ The artifact is served with `index.html`, `eng-lg.js`, `eng-lg.css` and the `eng
 A teammate turned Lagrangian's Engineering tab into the Make workshop, so the courses now live in their own
 Courses tab at `#courses/<course>/<lesson>`, rendered into `#v-courses`. `edits4-courses-tab.py` is the
 page change; `eng-lg.js` and the CSS are scoped to `#v-courses` so they never touch `#v-engineering` (Make) or Games.
+
+## Study tools from learning research (Courses tab)
+
+`learn5-study-tools.py` patches `eng-lg.js`; the new styles are at the end of `eng-over.css`.
+
+- **Make a guess first**: each lesson opens with one question to try before reading (pretesting).
+- **Recall checks**: after each section, write what you remember, then tick the key ideas you got (free recall).
+- **Worked examples**: the solution opens one step at a time, with a prompt to predict each step (self-explanation).
+- **Confidence ratings**: Guessing, Fairly sure or Certain before answering. If you were certain and wrong, a note flags it and it comes back first in review (hypercorrection).
+- **Spaced review** at `#courses/review`: every marked answer is scheduled. Wrong answers come back the next day; right answers come back after 3, 7, 14, 30 and 60 days. Sessions are 10 questions, one from each lesson in turn. Key terms join as definition cards once a lesson is done.
+- **Mixed practice** at `#courses/review/<course>`: 10 questions shuffled across the lessons you have worked on (interleaving).
+- **Hamilton**: an "Ask Hamilton for a hint" button on each question. Hamilton's context includes the review state, and `edits5-hamilton-tutor.json` tells it to hint before giving the answer.
+- **Courses page**: the hub explains the research behind each tool and compares the courses with MIT OpenCourseWare, Khan Academy, Brilliant and Coursera.

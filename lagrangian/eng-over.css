@@ -108,3 +108,83 @@
 .md a.lnk-eng:hover{text-decoration:underline}
 
 #v-courses .elnav ol>li{flex:none}
+/* ---------- study tools: guess first, step-by-step examples, recall checks, confidence, review ---------- */
+#v-courses [hidden]{display:none!important}
+#v-courses .ehow-list cite{font-style:normal;font-size:13px;color:var(--ink3)}
+#v-courses .epre{margin-top:18px;padding-top:18px;border-top:1px solid var(--line2)}
+#v-courses .epre-h,#v-courses .erecall-h{display:flex;flex-direction:column;gap:2px;margin-bottom:10px}
+#v-courses .epre-h b,#v-courses .erecall-h b{font-size:15px}
+#v-courses .epre-h span,#v-courses .erecall-h span{font-size:14.5px;color:var(--ink2);max-width:70ch}
+#v-courses .epre .eq-text p{font-size:16px!important}
+#v-courses .epre .eopt{background:#fff}
+#v-courses .epre .eopt.picked{border-color:var(--acc);background:var(--acc2)}
+#v-courses .epre-fb{font-size:14.5px!important;color:var(--ink2);margin:10px 0 0!important}
+#v-courses .epre-fb a{color:var(--acc);font-weight:600}
+#v-courses .ewex-bar{margin-top:14px;padding-top:14px;border-top:1px dashed var(--line2);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px}
+#v-courses .ewex-bar p{margin:0!important;font-size:14.5px;color:var(--ink2)}
+#v-courses .ewex-b{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#v-courses .ewex-b .btn span{margin-left:8px;opacity:.75;font-weight:500}
+#v-courses .ewex-pref{flex-basis:100%;font-size:13.5px;color:var(--ink2);display:flex;align-items:center;gap:8px}
+#v-courses .wex>[tabindex="-1"]:focus{outline:none}
+#v-courses .erecall{margin:28px 0 6px;padding:16px 20px;border-radius:16px;background:var(--fill)}
+#v-courses .erecall textarea{width:100%;margin:4px 0 10px;border-radius:12px;border:1.5px solid var(--line);padding:10px 12px;font:inherit;font-size:15px;background:#fff;resize:vertical}
+#v-courses .erecall-l{margin-top:12px}
+#v-courses .erecall-l p{margin:0 0 6px!important;font-size:14.5px}
+#v-courses .erecall-l ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:4px 16px}
+#v-courses .erecall-l li{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:15px;margin:0}
+#v-courses .erecall-l label{display:flex;align-items:center;gap:8px;cursor:pointer}
+#v-courses .erecall-r{color:var(--ink2);margin-top:8px!important}
+#v-courses b.eflash{background:var(--acc2);border-radius:4px;box-shadow:0 0 0 3px var(--acc2)}
+#v-courses .econf{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 2px;font-size:13.5px;color:var(--ink2)}
+#v-courses .econf span{margin-right:4px}
+#v-courses .econf .chip{font-size:13px;padding:4px 12px}
+#v-courses .econf .chip[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:#fff}
+#v-courses .econf .chip:disabled{cursor:default}
+#v-courses .econf .chip:disabled:not([aria-pressed="true"]){opacity:.5}
+#v-courses .ehyper{margin:12px 0 0!important;padding:10px 14px;border-radius:12px;background:#fdf2ec;color:var(--coral);font-size:14.5px!important}
+#v-courses .ehint-q{display:block;margin-top:8px;padding-left:0}
+#v-courses .erv-card{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-top:18px}
+#v-courses .erv-card h2{font-size:20px!important;margin-bottom:4px}
+#v-courses .erv-card p{margin:0;color:var(--ink2);max-width:70ch}
+#v-courses .erv-cal{font-size:14px;margin-top:6px!important}
+#v-courses .emix{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:16px;font-size:14.5px;color:var(--ink2)}
+#v-courses .erv{max-width:820px}
+#v-courses .erv-head{margin:10px 0 22px}
+#v-courses .erv-head h1{font-size:clamp(30px,4vw,44px);margin:0 0 8px}
+#v-courses .erv-head .btn{margin-top:14px}
+#v-courses .erv-bar{display:flex;align-items:center;gap:14px;margin-bottom:16px;font-size:14px;color:var(--ink2)}
+#v-courses .erv-bar .emeter{flex:1;margin:0}
+#v-courses .erv-q{list-style:none}
+#v-courses .erv-q textarea{width:100%;margin-top:12px}
+#v-courses .erv-q .eq-top a{color:var(--acc);font-weight:600;text-decoration:none}
+#v-courses .erv-next{margin-top:14px}
+#v-courses .erv-next:empty{display:none}
+#v-courses .erv-end{padding:24px 26px}
+#v-courses .erv-end h2{margin:0 0 8px;outline:none}
+#v-courses .erv-end p{color:var(--ink2);margin:6px 0}
+#v-courses .erv-end a{color:var(--acc)}
+#v-courses .erv-end-b{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+#v-courses .erv-end-b a.btn{color:inherit}
+#v-courses .ecmp{margin-top:clamp(40px,5vw,64px)}
+#v-courses .ecmp-scroll{overflow-x:auto;border:1px solid var(--line2);border-radius:18px;background:#fff}
+#v-courses .ecmp-t{width:100%;border-collapse:collapse;font-size:15px;min-width:640px}
+#v-courses .ecmp-t th,#v-courses .ecmp-t td{text-align:left;vertical-align:top;padding:14px 18px;border-bottom:1px solid var(--line2)}
+#v-courses .ecmp-t thead th{font-size:13px;font-weight:600;color:var(--ink2)}
+#v-courses .ecmp-t tbody th{font-weight:600;white-space:nowrap}
+#v-courses .ecmp-t td{color:var(--ink2)}
+#v-courses .ecmp-t tr:last-child>*{border-bottom:0}
+#v-courses .ecmp-t tr.us{background:var(--fill)}
+#v-courses .ecmp-t tr.us td{color:var(--ink)}
+#v-courses .ecmp .note{margin-top:12px;max-width:80ch}
+#v-courses .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:640px){#v-courses .ewex-bar{flex-direction:column;align-items:flex-start}#v-courses .erecall{padding:14px 16px}}
+#v-courses .erecall-l [data-see]{white-space:nowrap}
+@media (max-width:640px){
+  #v-courses .ecmp-scroll{border:0;background:none;overflow:visible}
+  #v-courses .ecmp-t{min-width:0}
+  #v-courses .ecmp-t thead{display:none}
+  #v-courses .ecmp-t,#v-courses .ecmp-t tbody,#v-courses .ecmp-t tr,#v-courses .ecmp-t th,#v-courses .ecmp-t td{display:block}
+  #v-courses .ecmp-t tr{border:1px solid var(--line2);border-radius:16px;background:#fff;padding:6px 0;margin-bottom:10px}
+  #v-courses .ecmp-t th,#v-courses .ecmp-t td{border:0;padding:6px 16px}
+  #v-courses .ecmp-t td::before{content:attr(data-l);display:block;font-size:12.5px;font-weight:600;color:var(--ink3)}
+}
