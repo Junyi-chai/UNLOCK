@@ -43,3 +43,14 @@ page change; `eng-lg.js` and the CSS are scoped to `#v-courses` so they never to
 - Hub: "Today's practice", with due games and an 8-question review that mixes the subjects. Each game card shows its accuracy and review date. There is also a research section and a comparison table.
 - On phones, the start and end screens sit under the canvas instead of being clipped.
 - `window.LgGames.context()` feeds Hamilton the results, recent mistakes and the games that are due.
+
+## Preparation, Competitions and Your chance (12 Dec 2026)
+
+`edits9-other-tabs.json` holds the page edits. They work alongside the weekly planner a teammate added to Preparation and change none of its code.
+
+- Preparation: the headline hours, "Where the hours go" and the week now use one total, taken from the scheduled sessions (before this they could say 3, 4 and 4.5). The split keeps its proportions.
+- Preparation: the legend swatches show each session's colour instead of all grey. On phones the week is a list of days instead of being cut off after Wednesday.
+- Preparation: "Make the hours count" gives one research-based tip for each kind of session in the week, plus spacing. The sources are retrieval practice, interleaving, error logs, implementation intentions, self-explanation and sleep.
+- The Overview tile and Hamilton's context use the same weekly total.
+- Competitions: results show 24 at a time with "Show more", which moves focus to the first new card. This list was 23,000 px tall on a phone. Changing a filter starts again at 24.
+- Your chance: the small factor labels are 11.5 px instead of 10.5 px.
