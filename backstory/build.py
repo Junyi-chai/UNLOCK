@@ -27,6 +27,7 @@ import {{MeshSurfaceSampler}} from 'three/addons/math/MeshSurfaceSampler.js';
 const LAND_B64="{land}";
 {(B/'data.js').read_text()}
 {(B/'film.js').read_text()}
+{(B/'sound.js').read_text()}
 {(B/'app.js').read_text()}
 </script>
 </body></html>'''

@@ -689,7 +689,7 @@ function createFilm(view,{low=false}={}){
     const S=st.stages;const add=(sh,meta)=>{sh.dur=sh.dur||meta.dur||5;Object.assign(sh,meta);shots.push(sh);};
     add(shotOpen(E,st,photo),{kind:'open',title:st.object.name,tag:st.object.kind,detail:st.object.summary});
     add(shotRewind(E,st),{kind:'rewind',title:'Rewind',tag:st.parts.length+' parts',detail:'Take it apart and follow every piece back to where it started.'});
-    add(shotGlobe(E,st,stats),{kind:'globe',title:'The trail',tag:stats.km.toLocaleString()+' km',detail:'Traced backwards from you to '+stats.raws+' raw material'+(stats.raws===1?'':'s')+'.'});
+    add(shotGlobe(E,st,stats),{kind:'globe',n:stats.edges.length,title:'The trail',tag:stats.km.toLocaleString()+' km',detail:'Traced backwards from you to '+stats.raws+' raw material'+(stats.raws===1?'':'s')+'.'});
     const ext=S.filter(s=>s.kind==='extract').slice(0,4),ref=S.filter(s=>s.kind==='refine').slice(0,4);
     const ordered=S.filter(s=>(s.kind==='extract'&&ext.includes(s))||(s.kind==='refine'&&ref.includes(s))||s.kind==='make'||s.kind==='ship');
     let makes=0,ships=0;
@@ -698,17 +698,18 @@ function createFilm(view,{low=false}={}){
       else if(s.kind==='refine'){sh={smelt:shotSmelt,mill:shotMill,kiln:shotKiln,polymer:shotPolymer,spin:shotSpin}[m.proc](E,s,m,st);}
       else if(s.kind==='make'){if(makes++>=2)continue;sh=shotMake(E,st,s);}
       else if(s.kind==='ship'){if(s.mode!=='sea'||ships++)continue;sh=shotShip(E,s);}
-      add(sh,{kind:s.kind,stage:s,title:s.title,place:s.place,prov:s.prov,detail:s.detail,stat:s.stat,dur:s.kind==='make'?6:5.2});}
+      add(sh,{kind:s.kind,env:s.kind==='extract'?m.cls:s.kind==='refine'?m.proc:null,stage:s,title:s.title,place:s.place,prov:s.prov,detail:s.detail,stat:s.stat,dur:s.kind==='make'?6:5.2});}
     const asm=S.find(s=>s.kind==='assemble');
-    add(shotAssemble(E,st),{kind:'assemble',stage:asm,title:asm?asm.title:'Put together',place:asm?asm.place:'',prov:asm?asm.prov:null,detail:asm?asm.detail:'Every piece comes home.'});
+    add(shotAssemble(E,st),{kind:'assemble',n:st.parts.length,stage:asm,title:asm?asm.title:'Put together',place:asm?asm.place:'',prov:asm?asm.prov:null,detail:asm?asm.detail:'Every piece comes home.'});
     const use=S[S.length-1];
     add(shotEnd(E,st),{kind:'end',stage:use,title:st.object.name,place:use.place,detail:use.detail,stat:use.stat});
-    let acc=0;shots.forEach(s=>{s.t0=acc;acc+=s.dur;});dur=acc;T=0;
+    shots.forEach(s=>{s.base=s.dur;});retime(null);T=0;
     // compile everything once so playback doesn't stutter
     shots.forEach(s=>{try{s.update(0,0);gl.compile(s.scene,s.camera);}catch(e){console.warn(e);}});
     draw();return chapters();
   }
-  function chapters(){return shots.map((s,i)=>({i,t0:s.t0,dur:s.dur,kind:s.kind,title:s.title,place:s.place||'',prov:s.prov||null,detail:s.detail||'',stat:s.stat||''}));}
+  function retime(fn){let acc=0;shots.forEach((s,i)=>{s.dur=fn?Math.max(s.base,fn(s,i)):s.base;s.t0=acc;acc+=s.dur;});dur=acc;}
+  function chapters(){return shots.map((s,i)=>({i,t0:s.t0,dur:s.dur,kind:s.kind,env:s.env||null,n:s.n||0,title:s.title,place:s.place||'',prov:s.prov||null,detail:s.detail||'',stat:s.stat||''}));}
   const KLABEL={open:'Scan',rewind:'Rewind',globe:'Trail',extract:'Raw material',refine:'Processing',make:'Making',ship:'Shipping',assemble:'Assembly',end:'Today'};
   function shotAt(t){let i=shots.length-1;for(let k=0;k<shots.length;k++){if(t<shots[k].t0+shots[k].dur){i=k;break;}}return i;}
   const v3=new THREE.Vector3();
@@ -789,7 +790,7 @@ function createFilm(view,{low=false}={}){
   }
   function frame(now){if(!playing)return;const dt=Math.min(.1,(now-last)/1000);last=now;T+=dt;if(T>=dur){T=dur-.001;playing=false;draw();onEnd();return;}draw();requestAnimationFrame(frame);}
   return {
-    load,chapters,get duration(){return dur;},get time(){return T;},get playing(){return playing;},get stats(){return stats;},
+    load,chapters,retime(fn){const f=dur?T/dur:0;const k=shotAt(T),lt=shots[k]?(T-shots[k].t0)/shots[k].dur:0;retime(fn);T=shots[k]?shots[k].t0+lt*shots[k].dur:f*dur;draw();return chapters();},get duration(){return dur;},get time(){return T;},get playing(){return playing;},get stats(){return stats;},
     play(){if(!shots.length||playing)return;if(T>=dur-.01)T=0;playing=true;last=performance.now();requestAnimationFrame(frame);},
     pause(){playing=false;},seek(t){T=clamp(t,0,Math.max(0,dur-.001));draw();},
     set onTime(f){onTime=f;},set onEnd(f){onEnd=f;},canvas:view,W,H,

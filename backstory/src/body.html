@@ -50,10 +50,13 @@
           <span class="time" id="time">0:00 / 0:00</span>
           <div class="scrub" id="scrub" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="rail"></div><div class="fill" id="fill"></div><div id="ticks"></div><div class="knob" id="knob"></div></div>
           <span class="rec">Recording</span>
+          <button class="pill dark" id="snd" aria-pressed="true">Sound on</button>
+          <button class="pill dark" id="narr" aria-pressed="false" hidden>Narrator off</button>
           <button class="pill" id="save" hidden>Save video</button>
           <button class="pill dark" id="fs">Full screen</button>
         </div>
       </div>
+      <p class="pnote" id="pnote" hidden></p>
       <div class="chaps"><h3 id="chT">HB pencil</h3><p class="sum" id="chS"></p><ol class="chlist" id="chL"></ol>
         <form class="fix" id="fix" hidden><input id="fixIn" maxlength="300" placeholder="Not quite right? Tell Claude what to fix, e.g. it’s glass, not plastic"><button class="pill dark" type="submit">Fix it</button></form>
       </div>

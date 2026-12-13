@@ -31,16 +31,44 @@ const fmt=s=>{s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%6
 })();
 
 // ---------- film player ----------
-let film=null,current=null,currentPhoto=null,isAI=false;
+let film=null,current=null,currentPhoto=null,isAI=false,chaps=[];
 const player=$('#player'),scrub=$('#scrub');
+// ---------- sound & narrator ----------
+const sound=createSound();
+let narr=null,narrOn=false,lastSpoken=-1;
+function soundLabel(){$('#snd').textContent=sound.on?'Sound on':'Sound off';$('#snd').setAttribute('aria-pressed',String(sound.on));}
+soundLabel();
+$('#snd').onclick=()=>{sound.resume();sound.setOn(!sound.on);soundLabel();};
+useCap('tts').then(t=>{narr=t;if(!t)return;$('#narr').hidden=false;try{t.onState(({state})=>sound.duck(state==='speaking'));}catch(e){}}).catch(()=>{});
+const KL={open:'Scan',rewind:'Rewind',globe:'Trail',extract:'Raw material',refine:'Processing',make:'Making',ship:'Shipping',assemble:'Assembly',end:'Today'};
+function narrText(c){
+  if(!current||!c)return '';const st=film&&film.stats;
+  if(c.kind==='open')return `This is ${current.object.name.toLowerCase().startsWith('a ')?'':'a '}${current.object.name}. ${current.object.summary}`;
+  if(c.kind==='rewind')return 'Let’s take it apart, and follow every piece back to where it started.';
+  if(c.kind==='globe')return st?`Traced backwards, that is about ${st.km.toLocaleString()} kilometres, from you to ${st.raws} raw material${st.raws===1?'':'s'}.`:c.detail;
+  if(c.kind==='end')return st?`${current.object.name}. Roughly ${st.km.toLocaleString()} kilometres, ${st.places} places, and ${st.raws} raw material${st.raws===1?'':'s'}, to end up with you.`:c.title;
+  return `${c.title}. ${c.place&&c.place!=='Unknown'?c.place+'. ':''}${c.detail}`;
+}
+const narrEst=c=>narrText(c).split(/\s+/).length/2.75+1.3;
+function drawTicks(){$('#ticks').innerHTML=chaps.slice(1).map(c=>`<span class="tick" style="left:${c.t0/film.duration*100}%"></span>`).join('');
+  document.querySelectorAll('#chL button').forEach((b,k)=>{if(chaps[k])b.dataset.t=chaps[k].t0;});}
+function applyNarr(){if(!film||!chaps.length)return;const old=chaps;chaps=film.retime(narrOn?(sh,i)=>narrEst(old[i]):null);drawTicks();}
+$('#narr').onclick=()=>{narrOn=!narrOn;$('#narr').textContent=narrOn?'Narrator on':'Narrator off';$('#narr').setAttribute('aria-pressed',String(narrOn));
+  if(!narrOn&&narr){try{narr.stop();}catch(e){}}lastSpoken=-1;applyNarr();};
+function speakChapter(i){if(!narrOn||!narr||!chaps[i])return;lastSpoken=i;narr.speak(narrText(chaps[i]),{rate:1.08}).catch(e=>{if(e&&e.code==='not_granted'){narrOn=false;$('#narr').hidden=true;}});}
+
 function ensureFilm(){if(!film){film=createFilm($('#filmCv'),{low:LOW});
   film.onTime=(t,d,i)=>{$('#time').textContent=fmt(t)+' / '+fmt(d);const p=d?t/d*100:0;$('#fill').style.width=p+'%';$('#knob').style.left=p+'%';scrub.setAttribute('aria-valuenow',Math.round(p));
-    document.querySelectorAll('#chL li').forEach((li,k)=>li.classList.toggle('cur',k===i));};
+    document.querySelectorAll('#chL li').forEach((li,k)=>li.classList.toggle('cur',k===i));
+    sound.update(t,film.playing,i,chaps);
+    if(film.playing&&narrOn&&i!==lastSpoken)speakChapter(i);};
   film.onEnd=()=>{setPlaying(false);if(recorder)recorder.stop();};}
   return film;}
 function setPlaying(on){player.classList.toggle('playing',on);$('#pp').setAttribute('aria-label',on?'Pause':'Play');
-  $('#ppIcon').innerHTML=on?'<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>':'<path d="M5 3l16 9-16 9z"/>';}
-function toggle(){if(!film)return;if(film.playing){film.pause();setPlaying(false);}else{film.play();setPlaying(true);}}
+  $('#ppIcon').innerHTML=on?'<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>':'<path d="M5 3l16 9-16 9z"/>';
+  if(!on){sound.stop();if(narr&&lastSpoken>=0){try{narr.stop();}catch(e){}}lastSpoken=-1;}}
+function startPlay(){if(!film)return;sound.resume();film.play();setPlaying(true);}
+function toggle(){if(!film)return;if(film.playing){film.pause();setPlaying(false);}else startPlay();}
 $('#pp').onclick=toggle;$('#bigplay').onclick=toggle;
 $('#filmCv').addEventListener('click',toggle);
 function seekFrom(e){const r=scrub.getBoundingClientRect();const p=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));film&&film.seek(p*film.duration);}
@@ -53,12 +81,11 @@ function showStory(story,photo,ai){
   player.classList.add('busy');
   return new Promise(res=>setTimeout(()=>{
     const f=ensureFilm();film.pause();setPlaying(false);
-    let ch;try{ch=f.load(story,photo);}catch(e){console.error(e);player.classList.remove('busy');showErr('The film could not be built from this answer. Try again, or add a clearer photo.');return res(false);}
+    try{chaps=f.load(story,photo);}catch(e){console.error(e);player.classList.remove('busy');showErr('The film could not be built from this answer. Try again, or add a clearer photo.');return res(false);}
     player.classList.remove('busy');
-    $('#ticks').innerHTML=ch.slice(1).map(c=>`<span class="tick" style="left:${c.t0/f.duration*100}%"></span>`).join('');
     $('#chT').textContent=story.object.name;$('#chS').textContent=story.object.summary||'';
-    const KL={open:'Scan',rewind:'Rewind',globe:'Trail',extract:'Raw material',refine:'Processing',make:'Making',ship:'Shipping',assemble:'Assembly',end:'Today'};
-    $('#chL').innerHTML=ch.map(c=>`<li><button data-t="${c.t0}"><span class="k"><span class="n">${String(c.i+1).padStart(2,'0')} ${esc(KL[c.kind]||'')}</span>${c.place?`<span class="place">${esc(c.place)}</span>`:''}${c.prov&&PROV[c.prov]?`<span class="prov" style="color:${PROV[c.prov].c}">${esc(PROV[c.prov].label)}</span>`:''}</span><b>${esc(c.title)}</b><small>${esc(c.detail)}</small></button></li>`).join('');
+    $('#chL').innerHTML=chaps.map(c=>`<li><button data-t="${c.t0}"><span class="k"><span class="n">${String(c.i+1).padStart(2,'0')} ${esc(KL[c.kind]||'')}</span>${c.place?`<span class="place">${esc(c.place)}</span>`:''}${c.prov&&PROV[c.prov]?`<span class="prov" style="color:${PROV[c.prov].c}">${esc(PROV[c.prov].label)}</span>`:''}</span><b>${esc(c.title)}</b><small>${esc(c.detail)}</small></button></li>`).join('');
+    if(narrOn)applyNarr();else drawTicks();
     $('#fix').hidden=!ai;
     res(true);
   },30));
@@ -69,15 +96,18 @@ $('#chL').addEventListener('click',e=>{const b=e.target.closest('button[data-t]'
 let recorder=null,downloads=null;
 useCap('downloads').then(d=>{downloads=d;$('#save').hidden=!d||typeof MediaRecorder==='undefined';}).catch(()=>{});
 $('#save').onclick=async()=>{
-  if(!film||recorder)return;
-  const types=['video/mp4;codecs=avc1','video/webm;codecs=vp9','video/webm;codecs=vp8','video/webm'];const type=types.find(t=>MediaRecorder.isTypeSupported?.(t))||'';
-  const stream=$('#filmCv').captureStream(30);const chunks=[];
+  if(!film||recorder)return;sound.resume();
+  const types=['video/mp4;codecs=avc1,mp4a.40.2','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];const type=types.find(t=>MediaRecorder.isTypeSupported?.(t))||'';
+  const vs=$('#filmCv').captureStream(30);const tracks=[...vs.getVideoTracks()];
+  if(sound.on&&sound.stream)tracks.push(...sound.stream.getAudioTracks());
+  const stream=new MediaStream(tracks);const chunks=[];
   try{recorder=new MediaRecorder(stream,type?{mimeType:type,videoBitsPerSecond:8e6}:{});}catch(e){showErr('This browser can’t record video.');return;}
+  const pn=$('#pnote');pn.hidden=false;pn.textContent='Recording in real time, so it takes as long as the film. '+(sound.on?'Music and sound effects are included':'Sound is off, so the video will be silent')+(narrOn?'. The narrator’s voice can’t be recorded.':'.');
   recorder.ondataavailable=e=>e.data.size&&chunks.push(e.data);
-  recorder.onstop=async()=>{player.classList.remove('recording');const blob=new Blob(chunks,{type:recorder.mimeType||'video/webm'});recorder=null;
+  recorder.onstop=async()=>{player.classList.remove('recording');pn.hidden=true;const blob=new Blob(chunks,{type:recorder.mimeType||'video/webm'});recorder=null;
     const ext=blob.type.includes('mp4')?'mp4':'webm';const name='backstory-'+current.object.name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.'+ext;
     try{await downloads.save({filename:name,data:blob});}catch(e){if(e&&e.code!=='cancelled')showErr('The video wasn’t saved: '+(e.message||'the download was declined')+'.');}};
-  player.classList.add('recording');film.pause();film.seek(0);recorder.start(500);film.play();setPlaying(true);
+  player.classList.add('recording');film.pause();setPlaying(false);film.seek(0);recorder.start(500);startPlay();
 };
 
 // ---------- samples & saved films ----------
@@ -97,7 +127,7 @@ renderRails();
 document.addEventListener('click',async e=>{const b=e.target.closest('.film');if(!b)return;
   const s=b.dataset.s!=null?SAMPLES[+b.dataset.s]:loadMine()[+b.dataset.m]?.story;if(!s)return;
   $('#make').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
-  if(await showStory(s,null,false)){film.play();setPlaying(true);}});
+  if(await showStory(s,null,false))startPlay();});
 // load the pencil when the studio comes near
 new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();document.fonts.ready.then(()=>showStory(SAMPLES[0],null,false));}},{rootMargin:'600px'}).observe($('#make'));
 
@@ -207,13 +237,13 @@ $('#form').addEventListener('submit',async e=>{e.preventDefault();if(busy)return
   if(!photos.length&&!notes.what){showErr('Add a photo, or say what the object is.');return;}
   busy=true;$('#trace').disabled=true;
   try{const story=await ask(notes);const photo=photos[0]?photos[0].canvas:null;
-    if(await showStory(story,photo,true)){film.play();setPlaying(true);setTimeout(()=>{try{saveMine(story,film.snapshot(film.duration-1));}catch(e){}},50);}
+    if(await showStory(story,photo,true)){startPlay();setTimeout(()=>{try{saveMine(story,film.snapshot(film.duration-1));}catch(e){}},50);}
   }catch(err){console.error(err);showErr(claudeErr(err));$('#status').classList.remove('on');}
   finally{busy=false;$('#trace').disabled=false;}
 });
 $('#fix').addEventListener('submit',async e=>{e.preventDefault();const fx=$('#fixIn').value.trim();if(!fx||busy||!current||!sample)return;hideErr();busy=true;
   try{const notes={what:$('#what').value.trim(),where:$('#where').value.trim(),more:$('#more').value.trim()};
     const {id,tint,...prev}=current;const story=await ask(notes,prev,fx);$('#fixIn').value='';
-    if(await showStory(story,currentPhoto,true)){film.play();setPlaying(true);saveMine(story,film.snapshot(film.duration-1));}
+    if(await showStory(story,currentPhoto,true)){startPlay();saveMine(story,film.snapshot(film.duration-1));}
   }catch(err){showErr(claudeErr(err));}finally{busy=false;}
 });

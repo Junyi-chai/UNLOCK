@@ -106,6 +106,8 @@ section[id]{scroll-margin-top:70px}
 .pill{border:0;border-radius:99px;padding:10px 16px;background:#fff;color:#000;font-weight:500;font-size:14px;cursor:pointer;white-space:nowrap}
 .pill.dark{background:#20243a;color:#fff}
 .pill[hidden]{display:none}
+.pnote{margin:10px 20px 0;font-size:14px;color:#4a4f60}
+.pnote[hidden]{display:none}
 .rec{display:none;align-items:center;gap:8px;color:#ff8f86;font:600 14px var(--b)}
 .player.recording .rec{display:flex}
 .rec:before{content:"";width:10px;height:10px;border-radius:50%;background:#ff4d40}
