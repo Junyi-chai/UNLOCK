@@ -1,6 +1,6 @@
 // ---------- materials ----------
 // cls: which extract scene, proc: which refine scene
-const MATS = {
+export const MATS = {
   wood:      {label:'Wood',      color:'#b9844f', rough:.72, metal:0,   cls:'forest',  proc:'mill'},
   paper:     {label:'Paper',     color:'#efe9dc', rough:.9,  metal:0,   cls:'forest',  proc:'mill'},
   steel:     {label:'Steel',     color:'#aeb4bc', rough:.32, metal:1,   cls:'mine',    proc:'smelt', ore:'#8c3b22'},
@@ -22,9 +22,9 @@ const MATS = {
   paint:     {label:'Paint',     color:'#f0c030', rough:.5,  metal:0,   cls:'oil',     proc:'polymer'},
   other:     {label:'Material',  color:'#bbbbbb', rough:.6,  metal:0,   cls:'quarry',  proc:'kiln'}
 };
-const SHAPES = ['box','cylinder','tube','sphere','cone','torus','capsule','cup'];
-const KINDS = ['extract','refine','make','ship','assemble','use'];
-const PROV = {
+export const SHAPES = ['box','cylinder','tube','sphere','cone','torus','capsule','cup'];
+export const KINDS = ['extract','refine','make','ship','assemble','use'];
+export const PROV = {
   observed:{label:'Seen in photo', c:'#1f9d55'},
   documented:{label:'Documented', c:'#2440f0'},
   inferred:{label:'Inferred', c:'#c27c0e'},
@@ -33,7 +33,7 @@ const PROV = {
 
 // ---------- samples (hand-checked, typical examples) ----------
 // sizes and positions in cm, y up, object resting on y=0
-const SAMPLES = [
+export const SAMPLES = [
 {
   id:'pencil', sample:true, tint:'#f2b705',
   object:{name:'HB pencil', kind:'Stationery', summary:'A typical yellow wood-cased pencil: graphite and clay core, cedar casing, brass ferrule and rubber eraser.', confidence:'Typical example'},

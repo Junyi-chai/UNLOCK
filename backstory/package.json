@@ -1,0 +1,12 @@
+{
+  "name": "backstory",
+  "private": true,
+  "description": "Backstory film site and Lagrangian tab",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "esbuild": "^0.24.2",
+    "three": "^0.170.0"
+  }
+}
