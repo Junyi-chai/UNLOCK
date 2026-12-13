@@ -1,5 +1,6 @@
 import base64,pathlib
-B=pathlib.Path('build');F=pathlib.Path('dl')
+# dl/ = unpacked `npm pack @fontsource/big-shoulders-display @fontsource/instrument-sans`
+B=pathlib.Path('src');F=pathlib.Path('dl')
 def f64(p):return base64.b64encode(p.read_bytes()).decode()
 fonts=''
 for fam,path,w in [('Big Shoulders Display',F/'fontsource-big-shoulders-display-5.3.1/package/files/big-shoulders-display-latin-900-normal.woff2',900),
@@ -29,6 +30,5 @@ const LAND_B64="{land}";
 {(B/'app.js').read_text()}
 </script>
 </body></html>'''
-pathlib.Path('out').mkdir(exist_ok=True)
-pathlib.Path('out/index.html').write_text(html)
+pathlib.Path('index.html').write_text(html)
 print(len(html))
