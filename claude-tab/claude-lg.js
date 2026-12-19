@@ -35,8 +35,18 @@ function inlineMd(s){ // fallback when the page's md() is not there
   for(const ln of esc(s).split('\n')){const m=ln.match(/^\s*[-*•]\s+(.*)/);
     if(m){if(!list){h+='<ul>';list=true;}h+=`<li>${fmt(m[1])}</li>`;}else{if(list){h+='</ul>';list=false;}if(ln.trim())h+=`<p>${fmt(ln)}</p>`;}}
   return h+(list?'</ul>':'');}
-function render(s){const parts=String(s??'').split(/```([^\n`]*)\n?([\s\S]*?)(?:```|$)/);let h='';
-  for(let i=0;i<parts.length;i+=3){const t=parts[i];if(t&&t.trim())h+=typeof window.md==='function'?window.md(t):inlineMd(t);
+// The page's md() escapes its input before formatting; check that before trusting it, and clean every result anyway.
+let mdOK=null;
+function pageMd(){if(mdOK===null){mdOK=false;try{if(typeof window.md==='function'){const o=String(window.md('<img src=x onerror=1> <b>"a"</b>'));mdOK=!/<img|<b>"/i.test(o);}}catch(e){}}return mdOK;}
+const BAD=new Set(['SCRIPT','IFRAME','OBJECT','EMBED','STYLE','LINK','META','BASE','FORM','INPUT','TEXTAREA','SELECT','IMG','VIDEO','AUDIO','SOURCE','FRAME','FRAMESET','TEMPLATE','FOREIGNOBJECT','ANIMATE','SET','USE','IMAGE']);
+function clean(html){const t=document.createElement('template');t.innerHTML=html;const walk=n=>{for(const c of [...n.children]){
+    if(BAD.has(c.tagName.toUpperCase())){c.remove();continue;}
+    for(const a of [...c.attributes]){const k=a.name.toLowerCase(),v=a.value.trim().toLowerCase();
+      if(k.startsWith('on')||k==='srcdoc'||k==='formaction'||((k==='href'||k==='xlink:href'||k==='src'||k==='action')&&!v.startsWith('#')))c.removeAttribute(a.name);}
+    walk(c);}};walk(t.content);return t.innerHTML;}
+function render(s){return clean(renderRaw(s));}
+function renderRaw(s){const parts=String(s??'').split(/```([^\n`]*)\n?([\s\S]*?)(?:```|$)/);let h='';
+  for(let i=0;i<parts.length;i+=3){const t=parts[i];if(t&&t.trim())h+=pageMd()?window.md(t):inlineMd(t);
     if(i+2<parts.length){const lang=(parts[i+1]||'').trim();h+=`<div class="cx-pre"><div class="cx-pre-h"><span>${esc(lang||'code')}</span><button type="button" class="cx-cp">Copy</button></div><pre><code>${esc(parts[i+2].replace(/\n$/,''))}</code></pre></div>`;}}
   return h;}
 function texScan(root){const k=window.katex;if(!k?.render)return;for(const el of root.querySelectorAll('.tx[data-tex]')){const src=el.dataset.tex,d=el.dataset.d==='1';el.removeAttribute('data-tex');
