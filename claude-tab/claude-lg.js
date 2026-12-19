@@ -283,7 +283,7 @@ function install(){
   if(!view){const views=document.querySelectorAll('section.view');const last=views[views.length-1];if(!last)return;
     view=document.createElement('section');view.className='view';view.dataset.v='claude';view.id='v-claude';view.hidden=true;last.after(view);}
   const tabs=document.querySelector('.tabs');
-  if(tabs&&!tabs.querySelector('.tab[data-v="claude"]')){const a=document.createElement('a');a.className='tab';a.setAttribute('role','tab');a.dataset.v='claude';a.href='#claude';a.textContent='Claude';a.setAttribute('aria-selected','false');tabs.append(a);}
+  if(tabs&&!tabs.querySelector('.tab[data-v="claude"]')){const a=document.createElement('a');a.className='tab';a.setAttribute('role','tab');a.dataset.v='claude';a.href='#claude';a.textContent='Claude';a.setAttribute('aria-selected','false');const ov=tabs.querySelector('.tab[data-v="overview"]');if(ov)ov.after(a);else tabs.prepend(a);}
   const ours=()=>location.hash.slice(1).split('/')[0]==='claude';
   // The page's router does not know this view: show it ourselves after the router has run, and take it back
   // whenever the router hides it while the address is ours.
